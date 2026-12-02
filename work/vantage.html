@@ -108,34 +108,69 @@
     </div>
   </section>
 
-  <section class="sec alt" id="screens">
+    <section class="chap" id="decisions">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="設計決策">Decisions</div>
+      <div class="body">
+        <h2 class="big" data-zh="四個階段，三個不讓步的決定。">Four stages, three decisions I would not compromise.</h2>
+        <ol class="decs">
+          <li>
+            <span class="tag-letter">A</span>
+            <div>
+              <h3 data-zh="品牌色與漲跌色分開">Brand colour stays apart from market colours</h3>
+              <p class="copy" data-zh="品牌識別色只出現在識別與主要操作，漲跌訊號用獨立色票。開戶、入金、看盤、下單四個階段都守同一條線。">The brand colour appears only in identity and primary actions. Market up and down signals use their own palette, and the rule holds across account opening, funding, watching and ordering.</p>
+              <div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="讓品牌色接近漲色或跌色，雖然省事，但使用者會把品牌元素誤讀成行情訊號。">Letting the brand colour sit close to the up or down colour. It saves effort, and users start reading brand elements as market signals.</p></div>
+            </div>
+          </li>
+          <li>
+            <span class="tag-letter">B</span>
+            <div>
+              <h3 data-zh="四個階段共用一套確認模式">One confirmation pattern across all four stages</h3>
+              <p class="copy" data-zh="每一步的確認與回饋方式一致。牽涉金錢的動作，流程越一致，使用者在關鍵步驟越不容易出錯。">Confirmation and feedback work the same way at every step. When money is involved, a flow the user has already learned is a flow they are less likely to get wrong.</p>
+              <div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="每個階段照各自的業務邏輯設計確認，單看每一步都合理，串起來使用者每一步都要重新學。">Designing each stage's confirmation around its own business logic. Each step looks reasonable alone; together they make users relearn the flow four times.</p></div>
+            </div>
+          </li>
+          <li>
+            <span class="tag-letter">C</span>
+            <div>
+              <h3 data-zh="跟單先給來源與風險，再給績效">Copy Trading shows source and risk before performance</h3>
+              <p class="copy" data-zh="看盤階段的跟單畫面，先呈現跟隨對象與風險資訊，績效數字排在後面。先看懂在跟誰、風險在哪，再決定要不要跟。">In the watching stage, Copy Trading screens present who is being followed and the risk involved before performance numbers. Understand the source and the risk first, then decide.</p>
+              <div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="用績效數字當第一眼賣點，短期吸睛，但使用者在不了解風險的情況下進場，後面的信任成本更高。">Leading with performance numbers. It draws the eye, and it puts users in positions they do not understand, which costs far more trust later.</p></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+<section class="sec alt" id="screens">
     <div class="wrap">
       <div class="sec-h">
         <h2 data-zh="六張由開戶到交易紀錄的實機畫面">Six screens from sign-up to activity history</h2>
         <span class="mono" data-zh="左右捲動檢視完整流程 · 帳號與單號均已遮蔽">Scroll sideways to inspect full sequence · Account &amp; order IDs masked</span>
       </div>
-      <div class="strip" role="group" tabindex="0" aria-label="Vantage mobile screens sequence" data-zh-label="Vantage 六張手機畫面，可左右捲動">
-        <figure>
+      <div class="screen-stack">
+        <figure class="screen-shot">
           <img src="../assets/img/vg-set-password.webp" width="1016" height="2236" alt="Vantage Set Password screen with real-time validation checks" loading="lazy" decoding="async">
           <figcaption class="mono" data-zh="設定密碼 · 即時驗證">Set Password</figcaption>
         </figure>
-        <figure>
+        <figure class="screen-shot">
           <img src="../assets/img/vg-account.webp" width="1016" height="2236" alt="Vantage Account Management screen with Copy Trading, Live, and Demo tiers and account IDs masked" loading="lazy" decoding="async">
           <figcaption class="mono" data-zh="帳戶管理，帳號已遮蔽">Account Management, masked</figcaption>
         </figure>
-        <figure>
+        <figure class="screen-shot">
           <img src="../assets/img/vg-watchlist.webp" width="1016" height="2236" alt="Vantage Copy Trading watchlist screen with XAUUSD and forex pairs" loading="lazy" decoding="async">
           <figcaption class="mono" data-zh="Copy Trading 自選清單">Copy Trading Watchlist</figcaption>
         </figure>
-        <figure>
+        <figure class="screen-shot">
           <img src="../assets/img/vg-instrument.webp" width="1016" height="2120" alt="Vantage instrument detail screen with live chart" loading="lazy" decoding="async">
           <figcaption class="mono" data-zh="商品詳情與走勢">Instrument Detail</figcaption>
         </figure>
-        <figure>
+        <figure class="screen-shot">
           <img src="../assets/img/vg-order.webp" width="1016" height="2120" alt="Vantage Orders screen with batch close controls and order IDs masked" loading="lazy" decoding="async">
           <figcaption class="mono" data-zh="持倉與批次平倉，單號已遮蔽">Orders, masked</figcaption>
         </figure>
-        <figure>
+        <figure class="screen-shot">
           <img src="../assets/img/vg-history.webp" width="1016" height="2120" alt="Vantage Activity History screen in dark mode with order IDs masked" loading="lazy" decoding="async">
           <figcaption class="mono" data-zh="交易活動紀錄，單號已遮蔽">Activity History, masked</figcaption>
         </figure>

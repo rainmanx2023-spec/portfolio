@@ -195,3 +195,57 @@
     });
   }
 })();
+
+/* Lightbox for case screens: click any screen to view it full size */
+(function () {
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.screen-shot img'));
+  if (!shots.length) return;
+  var lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML = '<button class="lb-x" aria-label="Close">\u00d7</button>' +
+    '<button class="lb-p" aria-label="Previous">\u2039</button>' +
+    '<div class="lb-scroll"><img alt=""><p class="lb-cap mono"></p></div>' +
+    '<button class="lb-n" aria-label="Next">\u203a</button>';
+  document.body.appendChild(lb);
+  var img = lb.querySelector('img'), cap = lb.querySelector('.lb-cap'), sc = lb.querySelector('.lb-scroll');
+  var idx = 0;
+  function captionFor(el) {
+    var f = el.closest('figure');
+    var c = f ? f.querySelector('figcaption') : null;
+    return c ? c.textContent.trim() : (el.getAttribute('alt') || '');
+  }
+  function show(i) {
+    idx = (i + shots.length) % shots.length;
+    img.src = shots[idx].currentSrc || shots[idx].src;
+    img.alt = shots[idx].alt || '';
+    cap.textContent = captionFor(shots[idx]);
+    sc.scrollTop = 0;
+  }
+  function open(i) { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  shots.forEach(function (s, i) {
+    s.setAttribute('tabindex', '0');
+    s.addEventListener('click', function () { open(i); });
+    s.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(i); });
+  });
+  lb.querySelector('.lb-x').addEventListener('click', close);
+  lb.querySelector('.lb-p').addEventListener('click', function () { show(idx - 1); });
+  lb.querySelector('.lb-n').addEventListener('click', function () { show(idx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === sc) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var tx = null;
+  lb.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 48) show(idx + (dx < 0 ? 1 : -1));
+    tx = null;
+  }, { passive: true });
+})();
