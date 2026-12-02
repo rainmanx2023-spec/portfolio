@@ -88,7 +88,7 @@
   /* ---------- Selected Work: the fixed preview slot follows whichever row is hovered or focused (no floating UI) ---------- */
   const slot = $('#work-slot');
   if (slot && fine && wide) {
-    const rows = $$('.work-row');
+    const rows = $$('a.work-row');
     rows.forEach((row, i) => {
       const on = () => { slot.dataset.active = row.dataset.i || String(i); };
       row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
