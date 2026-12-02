@@ -205,11 +205,13 @@
   lb.setAttribute('role', 'dialog');
   lb.setAttribute('aria-modal', 'true');
   lb.innerHTML = '<button class="lb-x" aria-label="Close">\u00d7</button>' +
+    '<p class="lb-count mono" aria-live="polite"></p>' +
     '<button class="lb-p" aria-label="Previous">\u2039</button>' +
     '<div class="lb-scroll"><img alt=""><p class="lb-cap mono"></p></div>' +
     '<button class="lb-n" aria-label="Next">\u203a</button>';
   document.body.appendChild(lb);
-  var img = lb.querySelector('img'), cap = lb.querySelector('.lb-cap'), sc = lb.querySelector('.lb-scroll');
+  var img = lb.querySelector('img'), cap = lb.querySelector('.lb-cap'), sc = lb.querySelector('.lb-scroll'), count = lb.querySelector('.lb-count');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
   var idx = 0;
   function captionFor(el) {
     var f = el.closest('figure');
@@ -221,10 +223,11 @@
     img.src = shots[idx].currentSrc || shots[idx].src;
     img.alt = shots[idx].alt || '';
     cap.textContent = captionFor(shots[idx]);
+    count.textContent = pad(idx + 1) + ' / ' + pad(shots.length);
     sc.scrollTop = 0;
   }
-  function open(i) { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
-  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  function open(i) { show(i); lb.classList.add('open'); document.documentElement.classList.add('lb-open'); document.body.style.overflow = 'hidden'; }
+  function close() { lb.classList.remove('open'); document.documentElement.classList.remove('lb-open'); document.body.style.overflow = ''; }
   shots.forEach(function (s, i) {
     s.setAttribute('tabindex', '0');
     s.addEventListener('click', function () { open(i); });

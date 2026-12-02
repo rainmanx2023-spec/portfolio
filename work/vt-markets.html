@@ -104,7 +104,7 @@
       <div>
         <p class="mono u-mb12" data-zh="明暗實機對照">Light &amp; Dark comparison</p>
         <h2 class="big" data-zh="這套設計系統支援亮色與暗色兩種模式。">The design system supports light and dark modes.</h2>
-        <p class="copy u-mt16" data-zh="拖曳滑桿比較同一個 VT Markets 資產與平倉頁：高密度損益數字、按鈕與頁籤在兩種底色下維持同等對比階層。">Scrub the slider to compare the same VT Markets assets and closed-orders screen across modes while keeping P&amp;L hierarchy consistent.</p>
+        <p class="copy u-mt16" data-zh="拖曳滑桿比較同一個 VT Markets 資產與平倉頁：高密度損益數字、按鈕與頁籤在兩種底色下維持同等對比階層。">Scrub the slider to compare the same VT Markets assets and closed-orders screen across modes.</p>
       </div>
       <div class="wwrap">
         <div class="whead mono" aria-hidden="true"><span data-zh="亮色">Light</span><span data-zh="暗色">Dark</span></div>
@@ -121,41 +121,6 @@
           <input type="range" min="4" max="96" value="50" aria-label="Compare light and dark mode on VT Markets orders" data-zh-label="比較 VT Markets 明暗模式">
           <span data-zh="暗色">Dark</span>
         </label>
-      </div>
-    </div>
-  </section>
-
-    <section class="chap" id="decisions">
-    <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="設計決策">Decisions</div>
-      <div class="body">
-        <h2 class="big" data-zh="三個讓系統站得住的決定。">Three decisions that keep the system coherent.</h2>
-        <ol class="decs">
-          <li>
-            <span class="tag-letter">A</span>
-            <div>
-              <h3 data-zh="三個平台共用一套系統邏輯">One system logic across three platforms</h3>
-              <p class="copy" data-zh="iOS、Android 與 Web 共用同一套元件與行為邏輯，平台差異只留在各平台自己的陰影與格線慣例。">iOS, Android and Web share one set of components and behaviour. Platform differences stay where they belong, in each platform's own shadow and grid conventions.</p>
-              <div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="三端各維護一套，改版時版本必然漂移，最後全部回到設計端重工。">Maintaining three separate sets. Every release drifts further apart, and the rework lands back on design.</p></div>
-            </div>
-          </li>
-          <li>
-            <span class="tag-letter">B</span>
-            <div>
-              <h3 data-zh="元件採中英雙語命名">Components named in English and Chinese</h3>
-              <p class="copy" data-zh="274 個元件按 8 個類別整理，命名同時給英文與中文。團隊跨語言工作，找得到元件，系統才真的會被用。">274 components organised into 8 categories, named in both English and Chinese. The team works across languages; a system people cannot search is a system they stop using.</p>
-              <div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="只用單一語言命名，等於把另一種搜尋習慣的人排除在外，久了大家就各自重做。">Single-language naming. It locks out half the team's search habits, and people quietly rebuild what already exists.</p></div>
-            </div>
-          </li>
-          <li>
-            <span class="tag-letter">C</span>
-            <div>
-              <h3 data-zh="色彩分四層，模式只換值不換結構">Four colour layers; modes swap values, not structure</h3>
-              <p class="copy" data-zh="背景、表面、文字、訊號分層定義，亮色與暗色共用同一套結構。切換模式時版面不動，損益資訊的優先級在兩種模式下一致。">Background, surface, text and signal are defined as separate layers, and light and dark modes share one structure. Switching modes moves nothing on the page, and profit and loss keeps the same priority in both.</p>
-              <div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="為暗色模式另畫一套版面，維護量直接翻倍，兩種模式遲早長得不一樣。">Designing a separate layout for dark mode. Maintenance doubles, and the two modes drift apart within a few releases.</p></div>
-            </div>
-          </li>
-        </ol>
       </div>
     </div>
   </section>

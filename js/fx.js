@@ -142,7 +142,7 @@
 
   /* ---------- masked reveals on the way down: each block opens once, 600ms ---------- */
   if (!reduce && !isStatic && 'IntersectionObserver' in window) {
-    const blocks = $$('.feature-card .stage, .work-row, #about .wrap > :not(.sec-h), #services .wrap > :not(.sec-h), #contact .wrap > :not(.sec-h)');
+    const blocks = $$('.feature-card .stage, .work-row, #about .wrap > :not(.sec-h), #services .wrap > :not(.sec-h), #contact .wrap > :not(.sec-h), .screen-shot, .chap .big, .decs > li');
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       const el = e.target; io.unobserve(el); el.classList.add('in');
@@ -154,6 +154,12 @@
       el.classList.add('mk'); io.observe(el);
     });
   }
+
+  /* ---------- case pages: a running total for the single-screen numbers ---------- */
+  $$('.screen-stack').forEach((st) => {
+    const shots = $$('.screen-shot', st);
+    shots.forEach((f) => { f.dataset.total = String(shots.length).padStart(2, '0'); });
+  });
 
   /* ---------- hero: tilted real screens (pointer + scroll) and the light ring ---------- */
   const stage = $('#hero-stage');
@@ -185,10 +191,20 @@
       onScroll();
     }
 
+    let cycleSet = null;
+    const ctl = $('.stage-ctl');
+    if (ctl) {
+      const btns = $$('button', ctl);
+      const mark = () => btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.focus === stage.dataset.focus)));
+      btns.forEach((b) => b.addEventListener('click', () => { stage.dataset.focus = b.dataset.focus; if (cycleSet) cycleSet(Number(b.dataset.focus)); mark(); }));
+      new MutationObserver(mark).observe(stage, { attributes: true, attributeFilter: ['data-focus'] });
+      mark();
+    }
     /* ---- 7s loop: light chart, dark chart, watchlist take the front in turn (desktop mouse only; pauses on hover, hidden tab, off-screen) ---- */
     if (fine && wide && !isStatic) {
       const order = [1, 2, 0];
       let k = 0, timer = 0, hover = false;
+      cycleSet = (f) => { const i = order.indexOf(f); if (i >= 0) k = i; if (!halted && !hover) { clearTimeout(timer); timer = setTimeout(step, 7000); } };
       const step = () => { timer = 0; if (halted || d.hidden || !visible || hover) return; k = (k + 1) % order.length; stage.dataset.focus = String(order[k]); arm(); };
       const arm = () => { clearTimeout(timer); timer = setTimeout(step, 7000); };
       setTimeout(() => { if (!timer) arm(); }, 2600);
