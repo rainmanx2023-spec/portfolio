@@ -332,8 +332,10 @@ input[type="range"]::-moz-range-thumb{width:14px;height:22px;background:var(--ac
 .strip img{width:100%;border-radius:20px;border:1px solid var(--line2)}
 .strip figcaption{padding-top:10px}
 
-.loupe-wrap{margin-top:24px;border:1px solid var(--line2);background:var(--surface);padding:clamp(12px,1.8vw,20px);overflow-x:auto}
-.loupe-wrap img{width:100%;min-width:600px;border-radius:10px}
+.screen-stack{display:grid;gap:clamp(28px,5vw,72px);margin-top:24px}
+.screen-shot{margin:0;border-top:1px solid var(--line2);padding-top:clamp(14px,2vw,24px)}
+.screen-shot img{width:min(100%,760px);margin-inline:auto;border:1px solid var(--line2);background:var(--surface)}
+.screen-shot figcaption{max-width:760px;margin:12px auto 0;color:var(--mute)}
 
 .ledger{border-top:1px solid var(--line2);margin-top:18px}
 .ledger li{display:grid;grid-template-columns:clamp(118px,14vw,185px) 1fr;gap:var(--pad);align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -391,10 +393,14 @@ input[type="range"]::-moz-range-thumb{width:14px;height:22px;background:var(--ac
 @media (max-width:560px){
   .hdr-r{gap:6px}
   .theme-btn span{display:none}
+  .ctl-group button:not([aria-pressed="true"]){display:none}
+  .brand{font-size:15px}
+  .hero-h{overflow-wrap:anywhere}
   .spec>div,.now-grid>div,.why{grid-template-columns:86px 1fr}
   .decs>li{grid-template-columns:1fr;gap:6px}
   .phases{grid-template-columns:1fr 1fr}
-  .ledger li{grid-template-columns:108px 1fr}
+  .ledger li{grid-template-columns:1fr;gap:4px;align-items:start;padding:16px 0}
+  .ledger b{white-space:normal}
 }
 
 @view-transition{navigation:auto}
@@ -417,8 +423,7 @@ input[type="range"]::-moz-range-thumb{width:14px;height:22px;background:var(--ac
 body.menu-open{overflow:hidden}
 
 /* ===================== v5: grampixel-led (dark, light, thin weights, four corners) + sunvillage hairline grid ===================== */
-@font-face{font-family:"Newsreader Display";src:url(../fonts/NewsreaderDisplay.woff2) format("woff2");font-weight:300 500;font-display:swap}
-:root{--serif:"Newsreader Display","Noto Sans TC","PingFang TC","Hiragino Sans",Georgia,serif;--st:60ms}
+:root{--st:60ms}
 html[lang="zh-Hant"]{--st:22ms}
 
 /* smooth scroll (Lenis) */
@@ -454,10 +459,10 @@ html.cur-big .cur-dot{opacity:0}
 @media (hover:hover) and (pointer:fine){html.cur,html.cur body,html.cur a,html.cur button{cursor:none}html.cur input,html.cur .wipe{cursor:ew-resize}}
 @media (hover:none),(pointer:coarse){.cur-dot,.cur-ring{display:none}}
 
-/* display type: a light serif for the big titles only, grotesk everywhere else */
-.hero-h,.mega,.c-title,.next-title{font-family:var(--serif);font-weight:300;letter-spacing:-.02em}
-.mega{font-size:clamp(46px,8.2vw,128px);font-weight:400;letter-spacing:-.03em}
-.c-title{font-size:clamp(44px,9.6vw,148px);font-weight:400;letter-spacing:-.03em}
+/* Display type stays sans-serif across the site. */
+.hero-h,.mega,.c-title,.next-title{font-family:var(--display);font-weight:500;letter-spacing:-.04em}
+.mega{font-size:clamp(46px,8.2vw,128px)}
+.c-title{font-size:clamp(44px,9.6vw,148px)}
 .hero-h{font-size:clamp(40px,min(6.4vw,100px),112px);line-height:.98;letter-spacing:-.025em}
 html[lang="zh-Hant"] .hero-h{font-size:clamp(34px,min(4.6vw,62px),80px);line-height:1.12;letter-spacing:0}
 .hero-h em{color:var(--accent)}
@@ -549,3 +554,14 @@ html[data-theme="light"]{--contact:rgba(17,20,25,.24)}
   .work-row.no-thumb{grid-template-columns:minmax(0,1fr)}
   .work-row.no-thumb .desc,.work-row.no-thumb .end{grid-column:1}
 }
+
+/* Roy v6: editorial section numbering, restrained dark hierarchy, concept gallery. */
+html[data-theme="dark"]{--bg:#08090b;--bg2:#0d0f13;--surface:#12151a;--line:#1b1f26;--line2:#303640;--text:#f2f1ed;--mute:#a9adb4;--accent:#d1b06a}
+.sec-h::before{content:attr(data-index);font:500 11px/1 var(--monof);color:var(--accent);margin-right:auto}
+.concept-grid{display:grid;gap:clamp(48px,8vw,112px);margin-top:clamp(28px,5vw,64px)}
+.concept-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,.7fr);gap:clamp(20px,4vw,56px);align-items:start;border-top:1px solid var(--line2);padding-top:16px}
+.concept-card img{width:100%;border:1px solid var(--line2);background:var(--surface)}
+.concept-copy h3{font:500 clamp(26px,4vw,52px)/1 var(--display);letter-spacing:-.04em}
+.concept-copy p{color:var(--mute);margin-top:12px}
+.concept-label{display:inline-flex;margin-bottom:16px;color:var(--accent)}
+@media (max-width:760px){.concept-card{grid-template-columns:1fr}.concept-copy{order:-1}.concept-grid{gap:56px}}
