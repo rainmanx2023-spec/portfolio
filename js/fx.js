@@ -12,6 +12,7 @@
   const reduce = mqReduce.matches;
   const fine = mqFine.matches && !reduce;
   const wide = innerWidth > 1024;
+  root.classList.add('fx');   // CSS gates the section entrances on this, so a failed script never hides content
   const isStatic = /[?&]static/.test(location.search) || root.classList.contains('static');
   if (isStatic) root.classList.add('static');
   if (isStatic) $$('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });   // full-page captures need every image

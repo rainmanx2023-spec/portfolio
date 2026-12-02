@@ -183,8 +183,9 @@
     count.textContent = pad(idx + 1) + ' / ' + pad(shots.length);
     sc.scrollTop = 0;
   }
-  function open(i) { show(i); lb.classList.add('open'); document.documentElement.classList.add('lb-open'); document.body.style.overflow = 'hidden'; }
-  function close() { lb.classList.remove('open'); document.documentElement.classList.remove('lb-open'); document.body.style.overflow = ''; }
+  var opener = null;
+  function open(i) { opener = document.activeElement; show(i); lb.classList.add('open'); lb.querySelector('.lb-x').focus(); document.documentElement.classList.add('lb-open'); document.body.style.overflow = 'hidden'; }
+  function close() { if (opener && opener.focus) opener.focus(); lb.classList.remove('open'); document.documentElement.classList.remove('lb-open'); document.body.style.overflow = ''; }
   shots.forEach(function (s, i) {
     s.setAttribute('tabindex', '0');
     s.addEventListener('click', function () { open(i); });
