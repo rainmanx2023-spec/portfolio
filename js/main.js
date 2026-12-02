@@ -17,36 +17,6 @@
     if (el.dataset.d) el.style.setProperty('--d', el.dataset.d);
   });
 
-  /* ---------- Dual Theme (Dark / Light) ---------- */
-  const themeBtn = $('#theme-btn');
-  const setTheme = (mode) => {
-    const t = mode === 'light' ? 'light' : 'dark';
-    root.dataset.theme = t;
-    const meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'light' ? '#F7F8FA' : '#0B0D10');
-    if (themeBtn) {
-      themeBtn.setAttribute('aria-pressed', String(t === 'light'));
-      const label = themeBtn.querySelector('span');
-      if (label) {
-        label.textContent = t === 'light' ? (isZh() ? '暗色' : 'Dark') : (isZh() ? '亮色' : 'Light');
-      }
-      themeBtn.setAttribute('aria-label', isZh() ? (t === 'light' ? '切換至暗色模式' : '切換至亮色模式') : (t === 'light' ? 'Switch to dark mode' : 'Switch to light mode'));
-    }
-    try { localStorage.setItem('v4theme', t); } catch (e) {}
-  };
-  let initTheme = 'dark';
-  try {
-    const saved = localStorage.getItem('v4theme');
-    if (saved === 'light' || saved === 'dark') initTheme = saved;
-    else if (matchMedia('(prefers-color-scheme: light)').matches) initTheme = 'light';
-  } catch (e) {}
-  if (/[?&]theme=light/.test(location.search)) initTheme = 'light';
-  if (/[?&]theme=dark/.test(location.search)) initTheme = 'dark';
-  setTheme(initTheme);
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
-  }
-
   /* ---------- Language (EN / 繁中) ---------- */
   const store = new Map();
   const setLang = (l) => {
@@ -66,7 +36,6 @@
     const te = $('meta[name="title-en"]');
     if (tz && te) d.title = zh ? tz.content : te.content;
     $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === (zh ? 'zh' : 'en'))));
-    setTheme(root.dataset.theme || 'dark');
     if (typeof syncMenuLabel === 'function') syncMenuLabel();
     d.dispatchEvent(new CustomEvent('langchange'));   // fx.js re-splits the display titles
     try { localStorage.setItem('v4lang', zh ? 'zh' : 'en'); } catch (e) {}
@@ -182,18 +151,6 @@
     });
   });
 
-  /* ---------- Static JST Footer Clock (non-colliding) ---------- */
-  const jst = $('#jst-clock');
-  if (jst && !/[?&]static/.test(location.search)) {
-    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Tokyo' });
-    const update = () => { jst.textContent = 'Kawasaki, Japan · ' + fmt.format(new Date()) + ' JST'; };
-    update();
-    let clockTimer = setInterval(update, 30000);
-    d.addEventListener('visibilitychange', () => {
-      clearInterval(clockTimer); clockTimer = 0;
-      if (!d.hidden) { update(); clockTimer = setInterval(update, 30000); }
-    });
-  }
 })();
 
 /* Lightbox for case screens: click any screen to view it full size */

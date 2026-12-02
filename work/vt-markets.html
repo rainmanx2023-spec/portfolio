@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; style-src-attr 'none'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
@@ -8,53 +8,39 @@
 <meta name="title-en" content="VT Markets Case Study — Roy Xiong">
 <meta name="title-zh" content="VT Markets 案例研究 — Roy Xiong">
 <meta name="description" content="VT Markets trading design system at Hytech: 274 components in 8 categories across iOS, Android and Web, in light and dark mode with four-layer colour architecture and EN/ZH naming.">
-<meta name="theme-color" content="#0B0D10">
+<meta name="theme-color" content="#0E0F0E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="VT Markets Case Study — Roy Xiong">
 <meta property="og:description" content="274 components, 8 categories, 3 platforms, 2 modes, 4 colour layers and bilingual EN/ZH naming.">
-<meta property="og:image" content="../assets/og.png">
-<link rel="preload" href="../fonts/HostGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://rainmanx2023-spec.github.io/portfolio/assets/og.png">
+<link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 <script src="../js/boot.js"></script>
 <script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-zh="跳到主要內容">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
-
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="../index.html" aria-label="Roy Xiong, home" data-zh-label="Roy Xiong，首頁">Roy Xiong</a>
-    <nav class="nav mono" aria-label="Primary navigation">
+    <nav class="nav lbl" aria-label="Primary navigation" data-zh-label="主要導覽">
       <a href="../index.html#work" aria-current="page" data-zh="作品">Work</a>
-      <a href="../index.html#about" data-zh="關於">About</a>
       <a href="../index.html#services" data-zh="服務">Services</a>
+      <a href="../index.html#process" data-zh="合作方式">Process</a>
       <a href="../index.html#contact" data-zh="聯絡">Contact</a>
     </nav>
-    <div class="hdr-r">
-      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to light mode">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>
-        <span>Light</span>
-      </button>
-      <div class="ctl-group" role="group" aria-label="Language" data-zh-label="語言">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
-      </div>
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+    <div class="lang" role="group" aria-label="Language" data-zh-label="語言">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
     </div>
   </div>
 </header>
 
-<nav class="menu" id="menu" aria-label="Mobile menu">
-  <a href="../index.html#work"><span data-zh="作品">Work</span><span class="ar" aria-hidden="true"></span></a>
-  <a href="../index.html#about"><span data-zh="關於">About</span><span class="ar" aria-hidden="true"></span></a>
-  <a href="../index.html#contact"><span data-zh="聯絡">Contact</span><span class="ar" aria-hidden="true"></span></a>
-  <div class="menu-foot mono">
-    <span>Kawasaki, Japan, JST</span>
-    <a href="mailto:harry61033@gmail.com">harry61033@gmail.com</a>
-  </div>
+<nav class="thumb lbl" aria-label="Quick navigation" data-zh-label="快速導覽">
+  <a href="../index.html#work" data-zh="作品">Work</a>
+  <a href="../index.html#services" data-zh="服務">Services</a>
+  <a href="../index.html#contact" data-zh="聯絡">Contact</a>
 </nav>
 
 <main id="main">
@@ -84,17 +70,23 @@
     </div>
   </section>
 
-  <section class="chap">
+  <section class="chap brief">
     <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="背景與系統規模">Context &amp; scale</div>
+      <div class="rail mono" data-zh="問題">Problem</div>
+      <div class="body"><p class="big" data-zh="一套設計系統要涵蓋 iOS、Android 與 Web、亮暗兩種模式，每個元件都以中英雙軌命名。">One design system had to cover iOS, Android and Web, in light and dark, with every component named in English and Chinese.</p></div>
+    </div>
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="角色">Role</div>
+      <div class="body"><p class="copy" data-zh="2023 年在 Hytech 擔任 User Interface Designer，參與 VT Markets 交易設計系統。">User Interface Designer at Hytech, 2023. I worked on the VT Markets trading design system.</p></div>
+    </div>
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="限制">Constraints</div>
       <div class="body">
-        <p class="big" data-zh="一套給 iOS、Android 與 Web 的交易設計系統，元件採中英雙軌命名。">One trading design system for iOS, Android and Web. Components use bilingual EN/ZH naming.</p>
-        <p class="copy u-mt16" data-zh="2023 年我在 Hytech 參與 VT Markets 設計系統。我們把 274 個元件整理成 8 個分類，支援亮色與暗色兩種模式。色彩系統分為四層。">In 2023 at Hytech, I worked on the VT Markets trading design system. We organized 274 components into 8 categories across three platforms, with light and dark modes. The colour system uses four layers.</p>
-        <div class="trio">
-          <div><b>274</b><span data-zh="個跨平台元件，整理於 8 大分類">components across 8 categories</span></div>
-          <div><b>3 &times; 2</b><span data-zh="iOS / Android / Web × 亮暗雙模式">iOS, Android &amp; Web &times; Light / Dark</span></div>
-          <div><b>4</b><span data-zh="層色彩架構與中英雙軌命名">colour layers &amp; EN/ZH naming</span></div>
-        </div>
+        <ul class="roles">
+          <li data-zh="三個平台：iOS、Android 與 Web。">Three platforms: iOS, Android and Web.</li>
+          <li data-zh="兩種模式：亮色與暗色。">Two modes: light and dark.</li>
+          <li data-zh="元件名稱中英雙軌。">Component names in both English and Chinese.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -102,9 +94,9 @@
   <section class="sec alt" id="modes">
     <div class="wrap wgrid" data-wipe-group>
       <div>
-        <p class="mono u-mb12" data-zh="明暗實機對照">Light &amp; Dark comparison</p>
-        <h2 class="big" data-zh="這套設計系統支援亮色與暗色兩種模式。">The design system supports light and dark modes.</h2>
-        <p class="copy u-mt16" data-zh="拖曳滑桿比較同一個 VT Markets 資產與平倉頁：高密度損益數字、按鈕與頁籤在兩種底色下維持同等對比階層。">Scrub the slider to compare the same VT Markets assets and closed-orders screen across modes.</p>
+        <p class="mono u-mb12" data-zh="過程">Process</p>
+        <h2 class="big" data-zh="274 個元件整理成 8 個分類，建立在四層色彩架構上，支援亮暗兩種模式。">274 components sorted into 8 categories, on a four-layer colour system for light and dark.</h2>
+        <p class="copy u-mt16" data-zh="拖曳滑桿，比較同一個 VT Markets 資產與平倉頁在兩種模式下的樣子。">Scrub the slider to compare the same VT Markets assets and closed-orders screen across modes.</p>
       </div>
       <div class="wwrap">
         <div class="whead mono" aria-hidden="true"><span data-zh="亮色">Light</span><span data-zh="暗色">Dark</span></div>
@@ -127,9 +119,14 @@
 
 <section class="chap" id="screens">
     <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="關鍵畫面">Key screens</div>
+      <div class="rail mono" data-zh="交付">Delivery</div>
       <div class="body">
-        <h2 class="big" data-zh="從註冊、入金到掛單與圖表。">From onboarding and funding to pending orders and charts.</h2>
+        <h2 class="big" data-zh="入金、訂單與資產，亮暗兩種模式。">Funding, orders and assets, in both modes.</h2>
+        <div class="trio">
+          <div><b>274</b><span data-zh="個跨平台元件，整理於 8 大分類">components across 8 categories</span></div>
+          <div><b>3 &times; 2</b><span data-zh="iOS / Android / Web × 亮暗雙模式">iOS, Android &amp; Web &times; Light / Dark</span></div>
+          <div><b>4</b><span data-zh="層色彩架構與中英雙軌命名">colour layers &amp; EN/ZH naming</span></div>
+        </div>
         <div class="screen-stack">
           <figure class="screen-shot"><img src="../assets/img/vt-deposit-light.webp" width="750" height="2026" alt="VT Markets deposit screen in light mode" loading="lazy" decoding="async"><figcaption class="mono" data-zh="入金流程，亮色模式">Deposit flow, light mode</figcaption></figure>
           <figure class="screen-shot"><img src="../assets/img/vt-deposit-dark.webp" width="750" height="2026" alt="VT Markets deposit screen in dark mode" loading="lazy" decoding="async"><figcaption class="mono" data-zh="入金流程，暗色模式">Deposit flow, dark mode</figcaption></figure>
@@ -137,6 +134,13 @@
           <figure class="screen-shot"><img src="../assets/img/vt-orders-dark.webp" width="750" height="1624" alt="VT Markets orders screen in dark mode" loading="lazy" decoding="async"><figcaption class="mono" data-zh="訂單與資產，暗色模式">Orders and assets, dark mode</figcaption></figure>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="chap result">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="結果">Result</div>
+      <div class="body"><p class="big" data-zh="一套系統涵蓋三個平台與亮暗兩種模式，從入金畫面到訂單與資產。">One system across three platforms and both modes, from funding screens to orders and assets.</p></div>
     </div>
   </section>
 

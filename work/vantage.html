@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; style-src-attr 'none'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
@@ -8,53 +8,39 @@
 <meta name="title-en" content="Vantage Case Study — Roy Xiong">
 <meta name="title-zh" content="Vantage 案例研究 — Roy Xiong">
 <meta name="description" content="Vantage mobile trading UI at Hytech: account opening, funding, market watch including copy trading and order execution, keeping brand colour separate from up/down colours.">
-<meta name="theme-color" content="#0B0D10">
+<meta name="theme-color" content="#0E0F0E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Vantage Case Study — Roy Xiong">
-<meta property="og:description" content="Four-stage mobile trading journey with Copy Trading watchlist and separated signal colours.">
-<meta property="og:image" content="../assets/og.png">
-<link rel="preload" href="../fonts/HostGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:description" content="Four-stage mobile trading journey with separated brand and market colours.">
+<meta property="og:image" content="https://rainmanx2023-spec.github.io/portfolio/assets/og.png">
+<link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 <script src="../js/boot.js"></script>
 <script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-zh="跳到主要內容">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
-
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="../index.html" aria-label="Roy Xiong, home" data-zh-label="Roy Xiong，首頁">Roy Xiong</a>
-    <nav class="nav mono" aria-label="Primary navigation">
+    <nav class="nav lbl" aria-label="Primary navigation" data-zh-label="主要導覽">
       <a href="../index.html#work" aria-current="page" data-zh="作品">Work</a>
-      <a href="../index.html#about" data-zh="關於">About</a>
       <a href="../index.html#services" data-zh="服務">Services</a>
+      <a href="../index.html#process" data-zh="合作方式">Process</a>
       <a href="../index.html#contact" data-zh="聯絡">Contact</a>
     </nav>
-    <div class="hdr-r">
-      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to light mode">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>
-        <span>Light</span>
-      </button>
-      <div class="ctl-group" role="group" aria-label="Language" data-zh-label="語言">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
-      </div>
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+    <div class="lang" role="group" aria-label="Language" data-zh-label="語言">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
     </div>
   </div>
 </header>
 
-<nav class="menu" id="menu" aria-label="Mobile menu">
-  <a href="../index.html#work"><span data-zh="作品">Work</span><span class="ar" aria-hidden="true"></span></a>
-  <a href="../index.html#about"><span data-zh="關於">About</span><span class="ar" aria-hidden="true"></span></a>
-  <a href="../index.html#contact"><span data-zh="聯絡">Contact</span><span class="ar" aria-hidden="true"></span></a>
-  <div class="menu-foot mono">
-    <span>Kawasaki, Japan, JST</span>
-    <a href="mailto:harry61033@gmail.com">harry61033@gmail.com</a>
-  </div>
+<nav class="thumb lbl" aria-label="Quick navigation" data-zh-label="快速導覽">
+  <a href="../index.html#work" data-zh="作品">Work</a>
+  <a href="../index.html#services" data-zh="服務">Services</a>
+  <a href="../index.html#contact" data-zh="聯絡">Contact</a>
 </nav>
 
 <main id="main">
@@ -75,7 +61,7 @@
       <div class="c-stage">
         <div class="stage">
           <div class="phones">
-            <div class="ph"><img src="../assets/img/vg-watchlist.webp" width="750" height="1624" alt="Vantage Copy Trading watchlist screen" decoding="async"></div>
+            <div class="ph"><img src="../assets/img/vg-watchlist.webp" width="750" height="1624" alt="Vantage watchlist screen" decoding="async"></div>
             <div class="ph"><img src="../assets/img/vg-instrument.webp" width="750" height="1624" alt="Vantage instrument detail screen with price chart" decoding="async"></div>
             <div class="ph"><img src="../assets/img/vg-order.webp" width="750" height="1624" alt="Vantage open orders screen with masked order IDs" decoding="async"></div>
           </div>
@@ -84,19 +70,29 @@
     </div>
   </section>
 
-  <section class="chap">
+  <section class="chap brief">
     <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="背景與設計原則">Context &amp; colour rule</div>
+      <div class="rail mono" data-zh="問題">Problem</div>
+      <div class="body"><p class="big" data-zh="一個行動交易 App 從開戶一路到下單，每個畫面上品牌色都和市場漲跌色並存。">A mobile trading app runs from account opening to placing orders, and on every screen brand colour sits next to market up and down colours.</p></div>
+    </div>
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="角色">Role</div>
+      <div class="body"><p class="copy" data-zh="2024 年在 Hytech 擔任 User Interface Designer，參與四段旅程的畫面設計，包含 Copy Trading。">User Interface Designer at Hytech, 2024. I worked on screens for all four stages, including copy trading.</p></div>
+    </div>
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="限制">Constraints</div>
       <div class="body">
-        <p class="big" data-zh="四段手機交易旅程，品牌色與漲跌色分開處理。">Four mobile trading stages, with brand colour separated from market up/down colours.</p>
-        <p class="copy u-mt16" data-zh="在 Vantage 行動交易介面中，我參與開戶、入金、行情觀察含 Copy Trading與下單四段旅程的畫面設計，並將品牌色與市場漲跌色分開處理。">I worked on the Vantage mobile trading UI across four stages: account opening, funding, watching markets including Copy Trading and placing orders. Brand accents stay separate from market up and down signals.</p>
+        <ul class="roles">
+          <li data-zh="四段旅程：開戶、入金、含 Copy Trading 的行情觀察，以及下單。">Four stages: account opening, funding, market watch with copy trading, and ordering.</li>
+          <li data-zh="品牌強調色不能被誤讀成漲跌訊號。">Brand accents could not be read as up or down signals.</li>
+        </ul>
       </div>
     </div>
   </section>
 
   <section class="chap" id="journey">
     <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="四段旅程">Four stages</div>
+      <div class="rail mono" data-zh="過程">Process</div>
       <div class="body">
         <ul class="ledger">
           <li><b>1</b><span data-zh="開戶">Account opening</span></li>
@@ -120,33 +116,33 @@
 <section class="sec alt" id="screens">
     <div class="wrap">
       <div class="sec-h">
-        <h2 data-zh="六張由開戶到交易紀錄的實機畫面">Six screens from sign-up to activity history</h2>
+        <h2 data-zh="從自選清單到帳戶設定">From watchlist to account settings</h2>
         <span class="mono" data-zh="逐張檢視完整流程 · 帳號與單號均已遮蔽">Inspect each screen in full · Account and order IDs masked</span>
       </div>
       <div class="screen-stack">
         <figure class="screen-shot">
-          <img src="../assets/img/vg-set-password.webp" width="750" height="1624" alt="Vantage Reset Password screen with password rule checks" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="重設密碼">Reset Password</figcaption>
+          <img src="../assets/img/vg-watchlist.webp" width="750" height="1624" alt="Vantage watchlist screen with XAUUSD and forex pairs" loading="lazy" decoding="async">
+          <figcaption class="mono" data-zh="自選清單">Watchlist</figcaption>
         </figure>
         <figure class="screen-shot">
           <img src="../assets/img/vg-account.webp" width="750" height="1628" alt="Vantage account overview screen with Demo, Live and Copy Trading account entry points" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="帳戶總覽與開戶入口">Account Overview</figcaption>
-        </figure>
-        <figure class="screen-shot">
-          <img src="../assets/img/vg-watchlist.webp" width="750" height="1624" alt="Vantage Copy Trading watchlist screen with XAUUSD and forex pairs" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="Copy Trading 自選清單">Copy Trading Watchlist</figcaption>
+          <figcaption class="mono" data-zh="帳戶總覽">Account Overview</figcaption>
         </figure>
         <figure class="screen-shot">
           <img src="../assets/img/vg-instrument.webp" width="750" height="1624" alt="Vantage instrument detail screen with live chart" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="商品詳情與走勢">Instrument Detail</figcaption>
+          <figcaption class="mono" data-zh="商品詳情">Instrument Detail</figcaption>
         </figure>
         <figure class="screen-shot">
           <img src="../assets/img/vg-order.webp" width="750" height="1624" alt="Vantage Orders screen with batch close controls and order IDs masked" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="持倉與批次平倉，單號已遮蔽">Orders, masked</figcaption>
+          <figcaption class="mono" data-zh="持倉，單號已遮蔽">Orders, masked</figcaption>
         </figure>
         <figure class="screen-shot">
-          <img src="../assets/img/vg-history.webp" width="750" height="2122" alt="Vantage Activity History screen in dark mode with order IDs masked" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="交易活動紀錄，單號已遮蔽">Activity History, masked</figcaption>
+          <img src="../assets/img/vg-history.webp" width="750" height="2122" alt="Vantage Activity History screen with order IDs masked" loading="lazy" decoding="async">
+          <figcaption class="mono" data-zh="交易紀錄，單號已遮蔽">Activity History, masked</figcaption>
+        </figure>
+        <figure class="screen-shot">
+          <img src="../assets/img/vg-set-password.webp" width="750" height="1624" alt="Vantage Reset Password screen with password rule checks" loading="lazy" decoding="async">
+          <figcaption class="mono" data-zh="重設密碼">Reset Password</figcaption>
         </figure>
       </div>
     </div>
@@ -154,14 +150,20 @@
 
   <section class="chap">
     <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="交付重點">Delivery summary</div>
+      <div class="rail mono" data-zh="交付">Delivery</div>
       <div class="body">
         <ul class="ledger">
           <li><b>4</b><span data-zh="段核心行動交易旅程，包含開戶、入金、行情觀察與下單">core mobile trading journey stages</span></li>
-          <li><b>6</b><span data-zh="張已獲授權公開且完成敏感資料遮蔽之 App 畫面">authorized, privacy-masked app screens</span></li>
           <li><b>2</b><span data-zh="套互不干擾的色彩通道，品牌行動色與市場漲跌色分離">isolated colour channels, brand actions apart from market up/down</span></li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="chap result">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="結果">Result</div>
+      <div class="body"><p class="big" data-zh="四段旅程的畫面設計，兩個色彩通道互不混用：品牌色給操作，紅綠給行情。">Four journeys designed, with two colour channels that never mix: brand for actions, red and green for the market.</p></div>
     </div>
   </section>
 

@@ -1,6 +1,6 @@
-/* v5 motion layer: smooth scroll (Lenis, desktop only), custom cursor, corner readouts, title reveal, tilted screens.
+/* v12 motion layer: Lenis smooth scroll on desktop, hairline grid and grain, title reveals, section signatures, tilted real screens. No cursor, no corner readouts.
    Rules: every loop is event-driven and stops when nothing is moving (idle = 0 frames); nothing runs while the tab is hidden;
-   reduced-motion, touch and small screens get static states; WebGL falls back to hairline rings when the GPU is software or missing. */
+   reduced-motion, touch and small screens get static states. No WebGL. */
 (() => {
   'use strict';
   const d = document, root = d.documentElement;
@@ -30,25 +30,10 @@
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(start);
   setTimeout(start, 1200);
 
-  /* ---------- chrome: grain, hairline grid, corner readouts ---------- */
+  /* ---------- chrome: grain and hairline grid ---------- */
   const mk = (tag, cls, txt) => { const e = d.createElement(tag); e.className = cls; if (txt) e.textContent = txt; d.body.appendChild(e); e.setAttribute('aria-hidden', 'true'); return e; };
   mk('div', 'grain');
   const grid = mk('div', 'vgrid'); const gin = d.createElement('div'); for (let i = 0; i < 4; i++) gin.appendChild(d.createElement('i')); grid.appendChild(gin);
-  mk('div', 'corner bl', 'Kawasaki, Japan');
-  const cbr = mk('div', 'corner br');
-  const pad2 = (n) => String(n).padStart(2, '0');
-  const jstParts = new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Tokyo' });
-  const tick = () => {
-    const p = Object.fromEntries(jstParts.formatToParts(new Date()).map((x) => [x.type, x.value]));
-    cbr.textContent = p.year + '.' + p.month + '.' + p.day + ' ' + p.hour + ':' + p.minute + (reduce ? '' : ':' + p.second) + ' JST';
-  };
-  tick();
-  if (!isStatic) {
-    let every = reduce ? 30000 : 1000;
-    let timer = setInterval(tick, every);
-    d.addEventListener('visibilitychange', () => { clearInterval(timer); timer = 0; if (!d.hidden) { tick(); timer = setInterval(tick, every); } });
-    slowClock = () => { every = 30000; clearInterval(timer); timer = setInterval(tick, every); };
-  }
 
   /* ---------- smooth scroll: Lenis 1.3.4 (MIT, vendored, read through: no network, eval or storage calls) ---------- */
   let lenis = null, lenisRaf = 0, lenisIdle = 0;
@@ -67,35 +52,6 @@
     d.addEventListener('menu-toggle', (e) => { if (lenis) { if (e.detail && e.detail.open) lenis.stop(); else lenis.start(); } });
     root.classList.add('smooth-on');
     lenisWake();
-  }
-
-  /* ---------- custom cursor: a dot and a trailing ring; stops moving once the ring has caught up ---------- */
-  if (fine && !isStatic) {
-    const dot = mk('div', 'cur-dot'), ring = mk('div', 'cur-ring'); const lab = d.createElement('span'); ring.appendChild(lab);
-    root.classList.add('cur');
-    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, seen = false, raf = 0;
-    const loop = () => {
-      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
-      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
-      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-      raf = (!halted && !d.hidden && (Math.abs(mx - rx) > 0.3 || Math.abs(my - ry) > 0.3)) ? requestAnimationFrame(loop) : 0;
-    };
-    const wake = () => { if (halted) return; if (!raf && !d.hidden) raf = requestAnimationFrame(loop); };
-    addEventListener('pointermove', (e) => {
-      if (halted || e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY;
-      if (!seen) { seen = true; rx = mx; ry = my; root.classList.add('cur-on'); }
-      wake();
-    }, { passive: true });
-    d.addEventListener('pointerleave', () => root.classList.remove('cur-on'));
-    d.addEventListener('visibilitychange', () => { if (d.hidden) { cancelAnimationFrame(raf); raf = 0; root.classList.remove('cur-on'); seen = false; } });
-    const verb = (el) => (root.lang === 'zh-Hant' ? el.dataset.curZh : el.dataset.cur) || '';
-    [['.work-row, .feature-card, .next-case', 'View', '看案例'], ['.mail', 'Mail', '寄信'], ['.hero-stage', 'Tilt', '傾斜']].forEach(([sel, en, zh]) => $$(sel).forEach((e) => { e.dataset.cur = en; e.dataset.curZh = zh; }));
-    d.addEventListener('pointerover', (e) => {
-      if (halted) return;
-      const t = e.target.closest('[data-cur]');
-      if (t) { lab.textContent = verb(t); root.classList.add('cur-big'); } else root.classList.remove('cur-big');
-    });
   }
 
   /* ---------- title reveal: words rise out of a mask (zh: characters) ---------- */
@@ -125,7 +81,7 @@
     const lab = el.cloneNode(true); $$('br', lab).forEach((b) => b.replaceWith(' '));
     el.setAttribute('aria-label', lab.textContent.replace(/\s+/g, ' ').trim());
   };
-  const titles = () => [$('.hero-h'), $('h1.c-title')].forEach(splitTitle);
+  const titles = () => [$('.hero-h'), $('h1.c-title'), $('.giant')].forEach(splitTitle);
   titles();
   d.addEventListener('langchange', titles);
 
@@ -134,15 +90,23 @@
   if (slot && fine && wide) {
     const rows = $$('.work-row');
     rows.forEach((row, i) => {
-      const on = () => { slot.dataset.active = String(i); };
+      const on = () => { slot.dataset.active = row.dataset.i || String(i); };
       row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
       row.addEventListener('focus', on);
     });
   }
 
+  /* ---------- section signatures: each section plays its own entrance once (.seen) ---------- */
+  const sigs = $$('[data-sig]');
+  if (reduce || isStatic || !('IntersectionObserver' in window)) sigs.forEach((s) => s.classList.add('seen'));
+  else {
+    const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); so.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
+    sigs.forEach((s) => so.observe(s));
+  }
+
   /* ---------- masked reveals on the way down: each block opens once, 600ms ---------- */
   if (!reduce && !isStatic && 'IntersectionObserver' in window) {
-    const blocks = $$('.feature-card .stage, .work-row, #about .wrap > :not(.sec-h), #services .wrap > :not(.sec-h), #contact .wrap > :not(.sec-h), .screen-shot, .chap .big, .decs > li');
+    const blocks = $$('.c-stage, .screen-shot, .chap .big, .decs > li, .ledger, .trio');
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       const el = e.target; io.unobserve(el); el.classList.add('in');
@@ -161,7 +125,7 @@
     shots.forEach((f) => { f.dataset.total = String(shots.length).padStart(2, '0'); });
   });
 
-  /* ---------- hero: tilted real screens (pointer + scroll) and the light ring ---------- */
+  /* ---------- hero: tilted real screens, pointer and scroll ---------- */
   const stage = $('#hero-stage');
   const hero = $('.hero');
   if (stage && hero) {
@@ -191,27 +155,5 @@
       onScroll();
     }
 
-    let cycleSet = null;
-    const ctl = $('.stage-ctl');
-    if (ctl) {
-      const btns = $$('button', ctl);
-      const mark = () => btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.focus === stage.dataset.focus)));
-      btns.forEach((b) => b.addEventListener('click', () => { stage.dataset.focus = b.dataset.focus; if (cycleSet) cycleSet(Number(b.dataset.focus)); mark(); }));
-      new MutationObserver(mark).observe(stage, { attributes: true, attributeFilter: ['data-focus'] });
-      mark();
-    }
-    /* ---- 7s loop: light chart, dark chart, watchlist take the front in turn (desktop mouse only; pauses on hover, hidden tab, off-screen) ---- */
-    if (fine && wide && !isStatic) {
-      const order = [1, 2, 0];
-      let k = 0, timer = 0, hover = false;
-      cycleSet = (f) => { const i = order.indexOf(f); if (i >= 0) k = i; if (!halted && !hover) { clearTimeout(timer); timer = setTimeout(step, 7000); } };
-      const step = () => { timer = 0; if (halted || d.hidden || !visible || hover) return; k = (k + 1) % order.length; stage.dataset.focus = String(order[k]); arm(); };
-      const arm = () => { clearTimeout(timer); timer = setTimeout(step, 7000); };
-      setTimeout(() => { if (!timer) arm(); }, 2600);
-      stage.addEventListener('pointerenter', () => { hover = true; clearTimeout(timer); timer = 0; });
-      stage.addEventListener('pointerleave', () => { hover = false; if (!halted) arm(); });
-      d.addEventListener('visibilitychange', () => { if (d.hidden) { clearTimeout(timer); timer = 0; } else if (!halted && !hover) arm(); });
-      new IntersectionObserver((es) => { if (!es[0].isIntersecting) { clearTimeout(timer); timer = 0; } else if (!halted && !hover && !timer) arm(); }).observe(hero);
-    }
   }
 })();
