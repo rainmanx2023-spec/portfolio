@@ -418,3 +418,23 @@ h1,h2,h3,.display,.big,.giant,.mail,.cred,.w-name,.brand,.next-title,.c-title{fo
   .evo{grid-template-columns:1fr 1fr;gap:16px}
   .gallery,.gallery.c3,.gallery.c5{grid-template-columns:1fr 1fr}
 }
+
+/* Freelance services and concept work */
+.hero-rate{font-size:var(--fs-head);margin-top:16px}
+.hero-availability{color:var(--mute);margin-top:8px}
+.rates-copy,.graphic-intro{max-width:65ch}
+.rates-copy h3,.project-cta h2{font-size:var(--fs-head);line-height:1.15}
+.rates-copy p,.project-cta p,.graphic-intro{color:var(--mute);margin-top:12px}
+.svc-detail{display:grid;gap:8px;align-content:start}
+.graphic-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;gap:20px}
+.graphic-index li{padding:20px 0;border-bottom:1px solid var(--line2)}
+.graphic-index p{color:var(--mute);margin-top:8px}
+.graphic-figures{display:grid;justify-items:start;gap:clamp(36px,7vw,96px);margin-top:clamp(28px,6vw,72px)}
+.graphic-figure{margin:0;width:100%;max-width:1024px}
+.graphic-figure.portrait{max-width:540px}
+.graphic-figure.mobile-art{max-width:360px}
+.graphic-figure img{display:block;width:100%;height:auto;border-radius:4px}
+.graphic-figure figcaption{margin-top:12px;color:var(--mute);overflow-wrap:anywhere}
+.case-disclosure{padding-block:12px;color:var(--mute)}
+.project-cta .btn{margin-top:22px}
+@media(max-width:620px){.graphic-index{grid-template-columns:1fr;gap:0}}
