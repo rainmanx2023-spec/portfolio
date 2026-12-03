@@ -292,7 +292,10 @@ html[lang="zh-Hant"] .result .big{font-size:clamp(22px,2.6vw,34px)}
 .lb-x{top:12px;right:12px}
 .lb-p,.lb-n{top:50%;transform:translateY(-50%)}
 .lb-p{left:12px}.lb-n{right:12px}
-@media (max-width:560px){.lb-p,.lb-n{display:none}}
+@media (max-width:560px){
+  .lb-scroll{padding-bottom:84px}
+  .lb-p,.lb-n{top:auto;bottom:max(16px,env(safe-area-inset-bottom));transform:none}
+}
 
 /* ---------- motion: transform and opacity only ---------- */
 html.smooth-on{scroll-behavior:auto}
@@ -430,6 +433,16 @@ h1,h2,h3,.display,.big,.giant,.mail,.cred,.w-name,.brand,.next-title,.c-title{fo
 .graphic-index li{padding:20px 0;border-bottom:1px solid var(--line2)}
 .graphic-index p{color:var(--mute);margin-top:8px}
 .graphic-figures{display:grid;justify-items:start;gap:clamp(36px,7vw,96px);margin-top:clamp(28px,6vw,72px)}
+@media(min-width:1024px){
+  .graphic-group{padding-block:88px}
+  .graphic-group .graphic-figures{justify-items:center;margin-top:44px}
+  .graphic-figures--package{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}
+  .graphic-figures--package .graphic-figure{max-width:440px}
+  .graphic-figures--package .graphic-figure:first-child{grid-column:1/-1;max-width:780px}
+  .graphic-figures--3 .graphic-figure{max-width:340px}
+  .graphic-figures--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}
+  .graphic-figures--2{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px}
+}
 .graphic-figure{margin:0;width:100%;max-width:1024px}
 .graphic-figure.portrait{max-width:540px}
 .graphic-figure.mobile-art{max-width:360px}

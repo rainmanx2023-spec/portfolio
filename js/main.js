@@ -187,29 +187,81 @@
     count.textContent = pad(idx + 1) + ' / ' + pad(shots.length);
     sc.scrollTop = 0;
   }
+  var closeButton = lb.querySelector('.lb-x');
+  var previousButton = lb.querySelector('.lb-p');
+  var nextButton = lb.querySelector('.lb-n');
+  var controls = [closeButton, previousButton, nextButton];
   var opener = null;
-  function open(i) { opener = document.activeElement; show(i); lb.classList.add('open'); lb.querySelector('.lb-x').focus(); document.documentElement.classList.add('lb-open'); document.body.style.overflow = 'hidden'; }
-  function close() { if (opener && opener.focus) opener.focus(); lb.classList.remove('open'); document.documentElement.classList.remove('lb-open'); document.body.style.overflow = ''; }
+  var background = [];
+  var previousOverflow = '';
+  function syncDialogLabels() {
+    var zh = document.documentElement.lang === 'zh-Hant';
+    lb.setAttribute('aria-label', zh ? '作品圖片檢視器' : 'Work image viewer');
+    closeButton.setAttribute('aria-label', zh ? '關閉' : 'Close');
+    previousButton.setAttribute('aria-label', zh ? '上一張' : 'Previous image');
+    nextButton.setAttribute('aria-label', zh ? '下一張' : 'Next image');
+  }
+  syncDialogLabels();
+  document.addEventListener('langchange', syncDialogLabels);
+  function open(i, trigger) {
+    if (lb.classList.contains('open')) return;
+    opener = trigger;
+    show(i);
+    lb.classList.add('open');
+    closeButton.focus();
+    background = Array.from(document.body.children).filter(function (child) {
+      return child !== lb && !child.inert;
+    });
+    background.forEach(function (child) { child.inert = true; });
+    previousOverflow = document.body.style.overflow;
+    document.documentElement.classList.add('lb-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.classList.remove('open');
+    document.documentElement.classList.remove('lb-open');
+    document.body.style.overflow = previousOverflow;
+    background.forEach(function (child) { child.inert = false; });
+    background = [];
+    if (opener && opener.isConnected) opener.focus();
+    opener = null;
+  }
   shots.forEach(function (s, i) {
     s.setAttribute('tabindex', '0');
     s.setAttribute('role', 'button');
     if (!s.alt) s.setAttribute('aria-label', captionFor(s) || (document.documentElement.lang === 'zh-Hant' ? '放大畫面' : 'View screen'));
-    s.addEventListener('click', function () { open(i); });
+    s.addEventListener('click', function () { open(i, s); });
     s.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
-      open(i);
+      open(i, s);
     });
   });
-  lb.querySelector('.lb-x').addEventListener('click', close);
-  lb.querySelector('.lb-p').addEventListener('click', function () { show(idx - 1); });
-  lb.querySelector('.lb-n').addEventListener('click', function () { show(idx + 1); });
+  closeButton.addEventListener('click', close);
+  previousButton.addEventListener('click', function () { show(idx - 1); });
+  nextButton.addEventListener('click', function () { show(idx + 1); });
   lb.addEventListener('click', function (e) { if (e.target === lb || e.target === sc) close(); });
   document.addEventListener('keydown', function (e) {
     if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') show(idx - 1);
-    if (e.key === 'ArrowRight') show(idx + 1);
+    if (e.key === 'Tab') {
+      var current = controls.indexOf(document.activeElement);
+      var next = current === -1
+        ? (e.shiftKey ? controls.length - 1 : 0)
+        : (current + (e.shiftKey ? -1 : 1) + controls.length) % controls.length;
+      e.preventDefault();
+      controls[next].focus();
+      return;
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      show(idx + (e.key === 'ArrowLeft' ? -1 : 1));
+    }
+
   });
   var tx = null;
   lb.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
