@@ -7,12 +7,12 @@
 <title>Vantage Case Study — Roy Xiong</title>
 <meta name="title-en" content="Vantage Case Study — Roy Xiong">
 <meta name="title-zh" content="Vantage 案例研究 — Roy Xiong">
-<meta name="description" content="Vantage mobile trading UI at Hytech: account opening, funding, market watch including copy trading and order execution, keeping brand colour separate from up/down colours.">
+<meta name="description" content="Vantage mobile trading UI at Hytech: account opening, funding, market watch including copy trading and order execution, with copy trading inside the orders flow colours.">
 <meta name="theme-color" content="#0E0F0E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Vantage Case Study — Roy Xiong">
-<meta property="og:description" content="Four-stage mobile trading journey with separated brand and market colours.">
+<meta property="og:description" content="Four-stage mobile trading journey: account opening, funding, market watch with copy trading, and ordering.">
 <meta property="og:image" content="https://rainmanx2023-spec.github.io/portfolio/assets/og.png">
 <link rel="preload" href="../fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
@@ -73,8 +73,12 @@
 
   <section class="chap brief">
     <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="問題">Problem</div>
-      <div class="body"><p class="big" data-zh="一個行動交易 App 從開戶一路到下單，每個畫面上品牌色都和市場漲跌色並存。">A mobile trading app runs from account opening to placing orders, and on every screen brand colour sits next to market up and down colours.</p></div>
+      <div class="rail mono" data-zh="背景">Background</div>
+      <div class="body"><p class="copy" data-zh="Vantage 是一個行動交易 App，使用者在裡面開戶、入金、看盤含跟單交易，再下單。2024 年我在 Hytech 參與這四段旅程的畫面設計。">Vantage is a mobile trading app where users open an account, fund it, follow the market including copy trading, and place orders. In 2024 I worked on screens for all four stages at Hytech.</p></div>
+    </div>
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="挑戰">Challenge</div>
+      <div class="body"><p class="big" data-zh="一個行動交易 App 從開戶一路到下單，還要把跟單交易放進日常流程。">A mobile trading app runs from account opening to placing orders, and copy trading had to fit into the everyday flow.</p></div>
     </div>
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="角色">Role</div>
@@ -85,86 +89,162 @@
       <div class="body">
         <ul class="roles">
           <li data-zh="四段旅程：開戶、入金、含 Copy Trading 的行情觀察，以及下單。">Four stages: account opening, funding, market watch with copy trading, and ordering.</li>
-          <li data-zh="品牌強調色不能被誤讀成漲跌訊號。">Brand accents could not be read as up or down signals.</li>
+          <li data-zh="跟單交易要和手動交易放在同一套訂單流程裡。">Copy trading had to sit in the same orders flow as manual trading.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="chap" id="journey">
-    <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="過程">Process</div>
-      <div class="body">
-        <ul class="ledger">
-          <li><b>1</b><span data-zh="開戶">Account opening</span></li>
-          <li><b>2</b><span data-zh="入金">Funding</span></li>
-          <li><b>3</b><span data-zh="行情觀察含 Copy Trading">Market watch, including copy trading</span></li>
-          <li><b>4</b><span data-zh="下單">Order placement</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-    <section class="chap" id="decisions">
-    <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="設計決策">Decision</div>
-      <div class="body">
-        <h2 class="big" data-zh="品牌色與漲跌色分開處理。">Brand colour stays apart from market up and down colours.</h2>
-      </div>
-    </div>
-  </section>
-
-<section class="sec alt" id="screens">
+  <section class="cs">
     <div class="wrap">
-      <div class="sec-h">
-        <h2 data-zh="從自選清單到帳戶設定">From watchlist to account settings</h2>
-        <span class="mono" data-zh="逐張檢視完整流程 · 帳號與單號均已遮蔽">Inspect each screen in full · Account and order IDs masked</span>
+      <div class="cs-h">
+        <div class="rail mono" data-zh="設計概念">Concept</div>
+        <div>
+          <h2 data-zh="四段旅程，一個一致的外殼。">Four stages, one consistent shell.</h2>
+        </div>
       </div>
-      <div class="screen-stack">
-        <figure class="screen-shot">
-          <img src="../assets/img/vg-watchlist.webp" width="750" height="1624" alt="Vantage watchlist screen with XAUUSD and forex pairs" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="自選清單">Watchlist</figcaption>
-        </figure>
-        <figure class="screen-shot">
-          <img src="../assets/img/vg-account.webp" width="750" height="1628" alt="Vantage account overview screen with Demo, Live and Copy Trading account entry points" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="帳戶總覽">Account Overview</figcaption>
-        </figure>
-        <figure class="screen-shot">
-          <img src="../assets/img/vg-instrument.webp" width="750" height="1624" alt="Vantage instrument detail screen with live chart" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="商品詳情">Instrument Detail</figcaption>
-        </figure>
-        <figure class="screen-shot">
-          <img src="../assets/img/vg-order.webp" width="750" height="1624" alt="Vantage Orders screen with batch close controls and order IDs masked" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="持倉，單號已遮蔽">Orders, masked</figcaption>
-        </figure>
-        <figure class="screen-shot">
-          <img src="../assets/img/vg-history.webp" width="750" height="2122" alt="Vantage Activity History screen with order IDs masked" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="交易紀錄，單號已遮蔽">Activity History, masked</figcaption>
-        </figure>
-        <figure class="screen-shot">
-          <img src="../assets/img/vg-set-password.webp" width="750" height="1624" alt="Vantage Reset Password screen with password rule checks" loading="lazy" decoding="async">
-          <figcaption class="mono" data-zh="重設密碼">Reset Password</figcaption>
-        </figure>
+      <div class="cs-body"><ul class="principles">
+          <li><b data-zh="橙色給主要操作">Orange for main actions</b><span data-zh="Open Live Account、Pay Now、Copy-Trading 都用同一個橙色。">Open Live Account, Pay Now and Copy-Trading share one orange.</span></li>
+          <li><b data-zh="跟單放進訂單">Copy trading inside orders</b><span data-zh="訂單頁可切換手動與跟單。">The orders screen switches between manual and copy trading.</span></li>
+          <li><b data-zh="四段旅程，一條路">Four stages, one path</b><span data-zh="開戶、入金、看盤與下單。">Account opening, funding, market watch and ordering.</span></li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="設計流程">Process</div>
+        <div>
+          <h2 data-zh="一段一段設計。">Designed stage by stage.</h2>
+          <span class="cs-note" data-zh="依交付畫面整理，為本案例頁重新繪製，不是原專案當時的檔案。">Redrawn for this case study from the delivered screens. It is not a file from the original project.</span>
+        </div>
+      </div>
+      <ol class="flow-steps">
+        <li><b data-zh="開戶">Account opening</b><span data-zh="歡迎頁、模擬帳戶、密碼。">Welcome, demo account, password.</span></li>
+        <li><b data-zh="入金">Funding</b><span data-zh="付款管道、金額、優惠券。">Payment channels, amount, coupons.</span></li>
+        <li><b data-zh="看盤">Market watch</b><span data-zh="自選、商品詳情、跟單交易。">Watchlist, instrument detail, copy trading.</span></li>
+        <li><b data-zh="下單">Ordering</b><span data-zh="訂單與交易紀錄。">Orders and activity history.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="使用者旅程">User journey</div>
+        <div>
+          <h2 data-zh="從模擬帳戶到訂單管理。">From a demo account to order management.</h2>
+          <span class="cs-note" data-zh="依交付畫面整理，為本案例頁重新繪製，不是原專案當時的檔案。">Redrawn for this case study from the delivered screens. It is not a file from the original project.</span>
+        </div>
+      </div>
+      <ol class="journey">
+        <li><img src="../assets/img/vg-account.webp" width="750" height="1628" alt="Vantage welcome screen with demo account offer" loading="lazy" decoding="async"><p class="jt"><i>01</i><b data-zh="歡迎">Welcome</b></p><span data-zh="模擬額度或真實帳戶。">Demo credit or a live account.</span></li>
+        <li><img src="../assets/img/vg-accounts.webp" width="750" height="1732" alt="Vantage account list with the user name and account numbers masked" loading="lazy" decoding="async"><p class="jt"><i>02</i><b data-zh="帳戶">Accounts</b></p><span data-zh="模擬、真實與跟單帳戶。">Demo, live and copy trading accounts.</span></li>
+        <li><img src="../assets/img/vg-deposit-channel.webp" width="750" height="1624" alt="Vantage deposit channels with the account number masked" loading="lazy" decoding="async"><p class="jt"><i>03</i><b data-zh="入金">Funding</b></p><span data-zh="卡片管道，列出費用與限額。">Card channels with fees and limits.</span></li>
+        <li><img src="../assets/img/vg-home.webp" width="750" height="1624" alt="Vantage home with watchlist and account number masked" loading="lazy" decoding="async"><p class="jt"><i>04</i><b data-zh="看盤">Market watch</b></p><span data-zh="淨值、自選與快速買賣。">Equity, watchlist and quick sell or buy.</span></li>
+        <li><img src="../assets/img/vg-instrument.webp" width="750" height="1624" alt="Vantage instrument detail with chart" loading="lazy" decoding="async"><p class="jt"><i>05</i><b data-zh="商品">Instrument</b></p><span data-zh="走勢圖，直接買賣。">Tick chart with sell and buy.</span></li>
+        <li><img src="../assets/img/vg-order.webp" width="750" height="1624" alt="Vantage copy trading orders with trader ID masked" loading="lazy" decoding="async"><p class="jt"><i>06</i><b data-zh="訂單">Orders</b></p><span data-zh="訂單頁可切換手動與跟單。">Orders with a manual and copy trading switch.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="資訊架構">Information architecture</div>
+        <div>
+          <h2 data-zh="交付畫面上的五個分頁。">Five tabs across the delivered screens.</h2>
+          <p data-zh="分頁：交易、訂單、訊號或探索、活動、個人；不同畫面的第三個分頁名稱不同。">Tabs: Trades, Orders, Signals or Discover, Promo, Profile. The third tab is named differently across screens.</p>
+          <span class="cs-note" data-zh="依交付畫面整理，為本案例頁重新繪製，不是原專案當時的檔案。">Redrawn for this case study from the delivered screens. It is not a file from the original project.</span>
+        </div>
+      </div>
+      <ul class="ia">
+        <li><b data-zh="交易">Trades</b><ul><li data-zh="首頁與淨值">Home and equity</li><li data-zh="依市場分類的自選">Watchlist by market</li><li data-zh="商品與圖表">Instrument and chart</li></ul></li>
+        <li><b data-zh="訂單">Orders</b><ul><li data-zh="手動交易">Manual trading</li><li data-zh="跟單交易">Copy trading</li><li data-zh="部位與紀錄">Positions and history</li></ul></li>
+        <li><b data-zh="入金">Funding</b><ul><li data-zh="入金管道">Deposit channels</li><li data-zh="金額與優惠券">Amount and coupon</li><li data-zh="立即付款">Pay now</li></ul></li>
+        <li><b data-zh="帳戶">Account</b><ul><li data-zh="模擬、真實與跟單帳戶">Demo, live and copy trading accounts</li><li data-zh="設定與重設密碼">Set and reset password</li></ul></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="線框到高保真">Wireframe to hi-fi</div>
+        <div>
+          <h2 data-zh="一張從上讀到下的入金表單。">A funding form that reads top to bottom.</h2>
+          <span class="cs-note" data-zh="左側線框依交付畫面回推重畫，用來說明結構；原專案留下的是右側的交付畫面。">The wireframe on the left is redrawn from the delivered screen to show its structure. The original project files are the screens themselves.</span>
+        </div>
+      </div>
+      <div class="evo">
+        <figure><img src="../assets/img/wf-vantage-deposit.svg" width="375" height="812" alt="Structure view of the screen, redrawn as a low-fidelity wireframe" loading="lazy" decoding="async"><figcaption data-zh="結構：帳戶、金額、優惠券、付款方式、總計、單一行動。">Structure view: account, amount, coupon, payment method, total, one action.</figcaption></figure>
+        <figure><img src="../assets/img/vg-deposit.webp" width="750" height="1624" alt="Vantage deposit screen with the account number masked" loading="lazy" decoding="async"><figcaption data-zh="交付畫面：入金，帳號已遮蔽。">Delivered screen: deposit, account number masked.</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section class="chap">
-    <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="交付">Delivery</div>
-      <div class="body">
-        <ul class="ledger">
-          <li><b>4</b><span data-zh="段核心行動交易旅程，包含開戶、入金、行情觀察與下單">core mobile trading journey stages</span></li>
-          <li><b>2</b><span data-zh="套互不干擾的色彩通道，品牌行動色與市場漲跌色分離">isolated colour channels, brand actions apart from market up/down</span></li>
-        </ul>
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="設計系統">Design system</div>
+        <div>
+          <h2 data-zh="兩種底色，一個操作色。">Two surfaces, one action colour.</h2>
+          <p data-zh="色值取樣自交付畫面的像素，不是原始色票檔。">Values sampled from the delivered screens, not from an original palette file.</p>
+        </div>
       </div>
+      <div class="swatch-group"><span class="mono" data-zh="底色">Surfaces</span><ul class="swatches">
+        <li class="sw-262930"><b>#262930</b><span data-zh="帳戶與表單底色">account and form surface</span></li><li class="sw-1A1D20"><b>#1A1D20</b><span data-zh="頁面底色">page background</span></li><li class="sw-053740"><b>#053740</b><span data-zh="首頁卡片底色">home card surface</span></li><li class="sw-002329"><b>#002329</b><span data-zh="首頁底色">home background</span></li></ul></div>
+      <div class="swatch-group"><span class="mono" data-zh="操作與行情">Action and market</span><ul class="swatches">
+        <li class="sw-E35728"><b>#E35728</b><span data-zh="主要操作與賣價">main actions and sell prices</span></li><li class="sw-00C79C"><b>#00C79C</b><span data-zh="買價與獲利">buy prices and gains</span></li></ul></div>
+    </div>
+  </section>
+
+  <section class="cs" id="screens">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="畫面盤點">Screens</div>
+        <div>
+          <h2 data-zh="本案例收錄的十張交付畫面。">All ten delivered screens in this case study.</h2>
+          <p data-zh="姓名、帳號與訂單編號已遮蔽。">Names, account numbers and order IDs are masked.</p>
+        </div>
+      </div>
+      <div class="gallery c5">
+        <figure><img src="../assets/img/vg-account.webp" width="750" height="1628" alt="Vantage welcome screen" loading="lazy" decoding="async"><figcaption data-zh="歡迎">Welcome</figcaption></figure>
+        <figure><img src="../assets/img/vg-accounts.webp" width="750" height="1732" alt="Vantage account list, masked" loading="lazy" decoding="async"><figcaption data-zh="帳戶">Accounts</figcaption></figure>
+        <figure><img src="../assets/img/vg-password.webp" width="750" height="1624" alt="Vantage reset password screen" loading="lazy" decoding="async"><figcaption data-zh="重設密碼">Reset password</figcaption></figure>
+        <figure><img src="../assets/img/vg-deposit-channel.webp" width="750" height="1624" alt="Vantage deposit channels, masked" loading="lazy" decoding="async"><figcaption data-zh="入金管道">Deposit channels</figcaption></figure>
+        <figure><img src="../assets/img/vg-deposit.webp" width="750" height="1624" alt="Vantage deposit, masked" loading="lazy" decoding="async"><figcaption data-zh="入金">Deposit</figcaption></figure>
+        <figure><img src="../assets/img/vg-home.webp" width="750" height="1624" alt="Vantage home, masked" loading="lazy" decoding="async"><figcaption data-zh="首頁">Home</figcaption></figure>
+        <figure><img src="../assets/img/vg-watchlist.webp" width="750" height="1624" alt="Vantage watchlist" loading="lazy" decoding="async"><figcaption data-zh="自選">Watchlist</figcaption></figure>
+        <figure><img src="../assets/img/vg-instrument.webp" width="750" height="1624" alt="Vantage instrument detail" loading="lazy" decoding="async"><figcaption data-zh="商品詳情">Instrument</figcaption></figure>
+        <figure><img src="../assets/img/vg-order.webp" width="750" height="1624" alt="Vantage copy trading orders, masked" loading="lazy" decoding="async"><figcaption data-zh="跟單訂單">Copy trading orders</figcaption></figure>
+        <figure><img src="../assets/img/vg-history.webp" width="750" height="2122" alt="Vantage activity history, masked" loading="lazy" decoding="async"><figcaption data-zh="交易紀錄">History</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="迭代與取捨">Iteration and trade-offs</div>
+        <div>
+          <h2 data-zh="跟單進入日常流程。">Copy trading in the everyday flow.</h2>
+        </div>
+      </div>
+      <ul class="tradeoffs">
+        <li><b data-zh="先給模擬帳戶">Demo account first</b><span data-zh="歡迎頁先提供模擬額度，再引導開真實帳戶。">The welcome screen offers demo credit before the live account.</span></li>
+        <li><b data-zh="跟單放進訂單">Copy trading inside orders</b><span data-zh="手動與跟單交易在訂單頁以兩個分頁並存。">Manual and copy trading share the orders screen as two tabs.</span></li>
+      </ul>
     </div>
   </section>
 
   <section class="chap result">
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="結果">Result</div>
-      <div class="body"><p class="big" data-zh="四段旅程的畫面設計，兩個色彩通道互不混用：品牌色給操作，紅綠給行情。">Four journeys designed, with two colour channels that never mix: brand for actions, red and green for the market.</p></div>
+      <div class="body"><p class="big" data-zh="四段旅程的畫面設計，從開戶到訂單管理，跟單交易放進訂單流程。">Screens for all four journeys, from account opening to order management, with copy trading inside the orders flow.</p>
+        <ul class="ledger u-mt16"><li><b>4</b><span data-zh="段核心行動交易旅程">core mobile trading journey stages</span></li><li><b>10</b><span data-zh="張交付畫面收錄於本案例">delivered screens in this case study</span></li></ul>
+      </div>
     </div>
   </section>
 

@@ -155,7 +155,7 @@
 
 /* Lightbox for case screens: click any screen to view it full size */
 (function () {
-  var shots = Array.prototype.slice.call(document.querySelectorAll('.screen-shot img'));
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.screen-shot img, .gallery img, .journey img'));
   if (!shots.length) return;
   var lb = document.createElement('div');
   lb.className = 'lb';

@@ -73,7 +73,11 @@
 
   <section class="chap brief">
     <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="問題">Problem</div>
+      <div class="rail mono" data-zh="背景">Background</div>
+      <div class="body"><p class="copy" data-zh="STARTRADER 是一個涵蓋外匯、股票差價合約與指數的交易 App。2024 年我在台北 Hytech 參與它的設計系統，和 PM 與工程師一起開 sprint planning。">STARTRADER is a trading app covering forex, share CFDs and indices. In 2024 I worked on its design system at Hytech in Taipei, in sprint planning with PMs and engineers.</p></div>
+    </div>
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="挑戰">Challenge</div>
       <div class="body"><p class="big" data-zh="同一個交易 App，要在亮色與暗色都清楚，還要撐得住 13 種語言。">One trading app had to read clearly in light and dark, and hold up across 13 languages.</p></div>
     </div>
     <div class="wrap chap-grid">
@@ -85,8 +89,95 @@
       <div class="body">
         <ul class="roles">
           <li data-zh="亮暗兩種模式要出自同一組變數，而不是兩套色票。">Light and dark had to come from one set of variables, not two palettes.</li>
-          <li data-zh="同一批畫面要撐得住 13 種介面語言。">The same screens had to hold 13 interface languages.</li>
+          <li data-zh="介面要支援 13 種語言。">The interface had to support 13 languages.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="設計概念">Concept</div>
+        <div>
+          <h2 data-zh="一套系統，要同時撐住兩種模式與十三種語言。">One system has to serve two modes and thirteen languages at once.</h2>
+        </div>
+      </div>
+      <div class="cs-body"><ul class="principles">
+          <li><b data-zh="一組變數">One variable set</b><span data-zh="44 個變數同時帶著亮色與暗色的值。">44 variables carry both the light and the dark value.</span></li>
+          <li><b data-zh="十三種語言">Thirteen languages</b><span data-zh="介面支援 13 種語言。">The interface supports 13 languages.</span></li>
+          <li><b data-zh="四條流程，四個階段">Four flows, four phases</b><span data-zh="四條使用者流程分四個階段交付。">Four user flows shipped in four delivery phases.</span></li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="設計流程">Process</div>
+        <div>
+          <h2 data-zh="從 sprint planning 到分階段交付。">From sprint planning to phased delivery.</h2>
+          <span class="cs-note" data-zh="依交付畫面整理，為本案例頁重新繪製，不是原專案當時的檔案。">Redrawn for this case study from the delivered screens. It is not a file from the original project.</span>
+        </div>
+      </div>
+      <ol class="flow-steps">
+        <li><b data-zh="規劃">Plan</b><span data-zh="和 PM 與工程師一起開 sprint planning。">Sprint planning with PMs and engineers.</span></li>
+        <li><b data-zh="基礎">Foundations</b><span data-zh="44 個變數、29 個 Paint Styles、14 個 Text Styles、7 級間距。">44 variables, 29 paint styles, 14 text styles and a 7-step spacing scale.</span></li>
+        <li><b data-zh="流程">Flows</b><span data-zh="四條使用者流程：開戶、交易、資金、帳戶與 IB。">Four user flows: onboarding, trading, funds, and account with IB.</span></li>
+        <li><b data-zh="交付">Delivery</b><span data-zh="分四個階段交付，含亮暗兩種模式。">Delivered in four phases, in light and dark.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="使用者旅程">User journey</div>
+        <div>
+          <h2 data-zh="瀏覽、下單、管理部位。">Browse, execute and manage a position.</h2>
+          <p data-zh="交易流程中有交付畫面的步驟。流程板上圖表與訂單之間還有下單一步，本案例未收錄它的畫面。">The steps of the trading flow that have delivered screens. On the flow board, place order sits between chart and orders; this case study has no screen for it.</p>
+          <span class="cs-note" data-zh="步驟依 STARTRADER Figma 案例檔的使用者流程板，為本頁重新排版。">Steps follow the user-flow board in the STARTRADER Figma case file, laid out again for this page.</span>
+        </div>
+      </div>
+      <ol class="journey">
+        <li><img src="../assets/img/st-watch.webp" width="1016" height="2236" alt="STARTRADER watchlist screen" loading="lazy" decoding="async"><p class="jt"><i>01</i><b data-zh="商品列表">Product list</b></p><span data-zh="自選清單，帶淨值與保證金水位。">Watchlist with equity and margin level.</span></li>
+        <li><img src="../assets/img/st-chart-light.webp" width="1016" height="2236" alt="STARTRADER DJ30 chart screen in light mode" loading="lazy" decoding="async"><p class="jt"><i>02</i><b data-zh="圖表">Chart</b></p><span data-zh="DJ30 走勢圖，直接買賣。">DJ30 tick chart with sell and buy.</span></li>
+        <li><img src="../assets/img/st-orders-open.png" width="750" height="1640" alt="STARTRADER open orders screen with account information masked" loading="lazy" decoding="async"><p class="jt"><i>03</i><b data-zh="訂單">Orders</b></p><span data-zh="未平倉、掛單與歷史。">Open trades, pending orders and history.</span></li>
+        <li><img src="../assets/img/st-orders-history.png" width="750" height="1640" alt="STARTRADER order history screen with account information masked" loading="lazy" decoding="async"><p class="jt"><i>04</i><b data-zh="平倉">Close</b></p><span data-zh="平倉後進入歷史紀錄。">Closed positions land in history.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="資訊架構">Information architecture</div>
+        <div>
+          <h2 data-zh="四條流程組成整個 App。">Four flows organise the app.</h2>
+          <span class="cs-note" data-zh="步驟依 STARTRADER Figma 案例檔的使用者流程板，為本頁重新排版。">Steps follow the user-flow board in the STARTRADER Figma case file, laid out again for this page.</span>
+        </div>
+      </div>
+      <ul class="ia">
+        <li><b data-zh="開戶">Onboarding</b><ul><li data-zh="啟動">Launch</li><li data-zh="登入或註冊">Sign in or sign up</li><li data-zh="驗證">Verification</li><li data-zh="五步開戶">Open account in five steps</li><li data-zh="帳戶完成">Account ready</li><li data-zh="忘記與重設密碼">Forgot and reset password</li></ul></li>
+        <li><b data-zh="交易">Trading</b><ul><li data-zh="商品列表">Product list</li><li data-zh="圖表">Chart</li><li data-zh="下單">Place order</li><li data-zh="訂單：未平倉、掛單、歷史">Orders: open, pending, history</li><li data-zh="平倉">Close</li></ul></li>
+        <li><b data-zh="資金">Funds</b><ul><li data-zh="入金、付款方式、明細">Deposit, payment method, detail</li><li data-zh="出金、明細、審核狀態">Withdraw, detail, review status</li><li data-zh="帳戶間轉帳">Transfer between accounts</li></ul></li>
+        <li><b data-zh="帳戶與 IB">Account and IB</b><ul><li data-zh="個人頁">Profile</li><li data-zh="優惠券、訊息、帳戶列表">Coupons, messages, account list</li><li data-zh="進階設定">Advanced</li><li data-zh="IB 帳戶、佣金、下線列表">IB account, commission, downline list</li></ul></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="線框到高保真">Wireframe to hi-fi</div>
+        <div>
+          <h2 data-zh="先定結構，再疊上系統。">Structure first, then the system on top.</h2>
+          <span class="cs-note" data-zh="左側線框依交付畫面回推重畫，用來說明結構；原專案留下的是右側的交付畫面。">The wireframe on the left is redrawn from the delivered screen to show its structure. The original project files are the screens themselves.</span>
+        </div>
+      </div>
+      <div class="evo">
+        <figure><img src="../assets/img/wf-st-watchlist.svg" width="375" height="812" alt="Structure view of the screen, redrawn as a low-fidelity wireframe" loading="lazy" decoding="async"><figcaption data-zh="結構：帳戶卡、市場分頁、報價列、底部導覽。">Structure view: account card, market tabs, price rows, tab bar.</figcaption></figure>
+        <figure><img src="../assets/img/st-watch.webp" width="1016" height="2236" alt="STARTRADER watchlist screen" loading="lazy" decoding="async"><figcaption data-zh="交付畫面：自選清單。">Delivered screen: watchlist.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -94,7 +185,7 @@
   <section class="sec alt" id="modes">
     <div class="wrap wgrid" data-wipe-group>
       <div>
-        <p class="mono u-mb12" data-zh="過程">Process</p>
+        <p class="mono u-mb12" data-zh="明暗模式">Light and dark</p>
         <h2 class="big" data-zh="44 個明暗雙模式變數，同時驅動亮色與暗色。">44 variables drive both light and dark modes.</h2>
         <p class="copy u-mt16" data-zh="拖曳畫面或滑桿，比較同一個 DJ30 圖表在兩種模式下的樣子：兩邊都清楚好讀，品牌色也一眼認得出來。">Drag across the screen or move the slider to compare the same DJ30 chart in both modes: it stays readable in each, and the brand colour stays recognizable.</p>
       </div>
@@ -116,42 +207,66 @@
       </div>
     </div>
   </section>
-
-
-  <section class="sec alt" id="screens">
+  <section class="cs alt">
     <div class="wrap">
-      <div class="sec-h">
-        <h2 data-zh="實機畫面延伸">System across core screens</h2>
-        <span class="mono" data-zh="訂單、交易紀錄與已遮蔽帳號資訊的個人頁">Orders, history and profile screens with account identifiers masked</span>
+      <div class="cs-h">
+        <div class="rail mono" data-zh="設計系統">Design system</div>
+        <div>
+          <h2 data-zh="每個畫面背後的基礎。">The foundations behind every screen.</h2>
+        </div>
       </div>
-      <div class="screen-stack">
-        <figure class="screen-shot"><img src="../assets/img/st-orders-open.png" width="750" height="1640" alt="STARTRADER open orders screen with account information masked" loading="lazy" decoding="async"><figcaption class="mono" data-zh="未平倉訂單">Open orders</figcaption></figure>
-        <figure class="screen-shot"><img src="../assets/img/st-orders-history.png" width="750" height="1640" alt="STARTRADER order history screen with account information masked" loading="lazy" decoding="async"><figcaption class="mono" data-zh="交易紀錄">Order history</figcaption></figure>
-        <figure class="screen-shot"><img src="../assets/img/st-profile.png" width="750" height="1914" alt="STARTRADER profile screen with identifiers masked" loading="lazy" decoding="async"><figcaption class="mono" data-zh="個人頁">Profile</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="chap">
-    <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="交付">Delivery</div>
-      <div class="body">
-        <ul class="ledger">
+      <div class="cs-body"><ul class="ledger">
           <li><b>44</b><span data-zh="個明暗雙模式變數">variables across Light and Dark modes</span></li>
           <li><b>29</b><span data-zh="個 Paint Styles">paint styles</span></li>
           <li><b>14</b><span data-zh="個 Text Styles">text styles</span></li>
           <li><b>7</b><span data-zh="級間距系統">spacing scale steps</span></li>
-          <li><b>4</b><span data-zh="條使用者流程，分 4 階段交付">user flows, delivered in 4 phases</span></li>
           <li><b>13</b><span data-zh="種介面語言支援">interface languages supported</span></li>
-        </ul>
+        </ul></div>
+    </div>
+  </section>
+
+  <section class="cs" id="screens">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="畫面盤點">Screens</div>
+        <div>
+          <h2 data-zh="本案例收錄的六張交付畫面。">All six delivered screens in this case study.</h2>
+          <p data-zh="帳號與訂單編號已遮蔽。">Account and order identifiers are masked.</p>
+        </div>
       </div>
+      <div class="gallery c3">
+        <figure><img src="../assets/img/st-chart-light.webp" width="1016" height="2236" alt="STARTRADER DJ30 chart in light mode" loading="lazy" decoding="async"><figcaption data-zh="圖表，亮色">Chart, light</figcaption></figure>
+        <figure><img src="../assets/img/st-chart-dark.webp" width="1016" height="2236" alt="STARTRADER DJ30 chart in dark mode" loading="lazy" decoding="async"><figcaption data-zh="圖表，暗色">Chart, dark</figcaption></figure>
+        <figure><img src="../assets/img/st-watch.webp" width="1016" height="2236" alt="STARTRADER watchlist" loading="lazy" decoding="async"><figcaption data-zh="自選清單">Watchlist</figcaption></figure>
+        <figure><img src="../assets/img/st-orders-open.png" width="750" height="1640" alt="STARTRADER open orders with account information masked" loading="lazy" decoding="async"><figcaption data-zh="未平倉訂單">Open orders</figcaption></figure>
+        <figure><img src="../assets/img/st-orders-history.png" width="750" height="1640" alt="STARTRADER order history with account information masked" loading="lazy" decoding="async"><figcaption data-zh="交易紀錄">Order history</figcaption></figure>
+        <figure><img src="../assets/img/st-profile.png" width="750" height="1914" alt="STARTRADER profile with identifiers masked" loading="lazy" decoding="async"><figcaption data-zh="個人頁">Profile</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="迭代與取捨">Iteration and trade-offs</div>
+        <div>
+          <h2 data-zh="分階段交付，模式與語言共用一套基礎。">Phased delivery on one shared foundation.</h2>
+        </div>
+      </div>
+      <ul class="tradeoffs">
+        <li><b data-zh="分四個階段交付">Four delivery phases</b><span data-zh="四條使用者流程分四個階段交付。">The four user flows were delivered in four phases.</span></li>
+        <li><b data-zh="支援十三種語言">Thirteen interface languages</b><span data-zh="介面支援 13 種語言。">The interface supports 13 languages.</span></li>
+        <li><b data-zh="一組變數撐兩種模式">One variable set for both modes</b><span data-zh="44 個變數各自帶亮色與暗色兩個值。">Each of the 44 variables carries a light and a dark value.</span></li>
+      </ul>
     </div>
   </section>
 
   <section class="chap result">
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="結果">Result</div>
-      <div class="body"><p class="big" data-zh="一組 44 個變數同時驅動亮暗兩種模式、支撐 13 種語言，分四個階段交付四條使用者流程。">One set of 44 variables drives both modes across 13 languages, delivered as four user flows in four phases.</p></div>
+      <div class="body"><p class="big" data-zh="一組 44 個變數同時驅動亮暗兩種模式、支撐 13 種語言，分四個階段交付四條使用者流程。">One set of 44 variables drives both modes across 13 languages, delivered as four user flows in four phases.</p>
+        <ul class="ledger u-mt16"><li><b>4</b><span data-zh="條使用者流程，分 4 階段交付">user flows, delivered in 4 phases</span></li><li><b>6</b><span data-zh="張交付畫面收錄於本案例">delivered screens in this case study</span></li></ul>
+      </div>
     </div>
   </section>
 
