@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; style-src-attr 'none'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DaEX Case Study — Roy Xiong</title>
+<meta name="title-en" content="DaEX Case Study — Roy Xiong">
+<meta name="title-zh" content="DaEX 案例研究 — Roy Xiong">
+<meta name="description" content="DaEX for Publisher, an independent redesign study: an audience-intelligence dashboard with one overview screen and four audience-analysis screens, built as a single checking path from totals to one reader profile.">
+<meta name="theme-color" content="#0E0F0E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DaEX Case Study — Roy Xiong">
+<meta property="og:description" content="Audience intelligence for publishers, redesigned: overview, tag rankings, a reader profile panel and trending terms in one shell.">
+<meta property="og:image" content="https://rainmanx2023-spec.github.io/portfolio/assets/og.png">
+<link rel="preload" href="../fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/boot.js"></script>
+<script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script><script src="../js/case.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-zh="跳到主要內容">Skip to content</a>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html" aria-label="Roy Xiong, home" data-zh-label="Roy Xiong，首頁">Roy Xiong</a>
+    <nav class="nav lbl" aria-label="Primary navigation" data-zh-label="主要導覽">
+      <a href="../index.html#work" aria-current="page" data-zh="作品">Work</a>
+      <a href="../index.html#services" data-zh="服務">Services</a>
+      <a href="../index.html#process" data-zh="合作方式">Process</a>
+      <a href="../index.html#contact" data-zh="聯絡">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-zh-label="語言">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+</header>
+
+<nav class="thumb lbl" aria-label="Quick navigation" data-zh-label="快速導覽">
+  <a href="../index.html#work" data-zh="作品">Work</a>
+  <a href="../index.html#services" data-zh="服務">Services</a>
+  <a href="../index.html#contact" data-zh="聯絡">Contact</a>
+</nav>
+
+<main id="main">
+  <section class="c-hero" aria-labelledby="ct">
+    <div class="wrap">
+      <p class="crumb mono">
+        <a href="../index.html#work" data-zh="作品">Work</a>
+        <span aria-hidden="true">/</span>
+        <span data-zh="案例研究">Case study</span>
+      </p>
+      <h1 class="c-title" id="ct">DaEX</h1>
+      <dl class="meta">
+        <div><dt class="mono" data-zh="專案">Project</dt><dd>DaEX for Publisher</dd></div>
+        <div><dt class="mono" data-zh="性質">Type</dt><dd data-zh="個人重新設計練習">Independent redesign study</dd></div>
+        <div><dt class="mono" data-zh="使用者">Users</dt><dd data-zh="媒體出版商的數據與廣告營運人員">Data and ad operations staff at media publishers</dd></div>
+        <div><dt class="mono" data-zh="年份">Year</dt><dd>2026</dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt class="mono" data-zh="範圍">Scope</dt><dd data-zh="資訊架構、儀表板介面、受眾分析、設計系統">Information architecture, dashboard UI, audience analytics, design system</dd></div>
+        <div><dt class="mono" data-zh="目前成品">Current output</dt><dd data-zh="1 個總覽畫面、4 個受眾分析畫面，均為 1440 × 900">One overview screen and four audience-analysis screens, all 1440 × 900</dd></div>
+        <div><dt class="mono" data-zh="總覽模式">Overview modes</dt><dd data-zh="淺色與深色兩版">Light and dark versions</dd></div>
+        <div><dt class="mono" data-zh="狀態">Status</dt><dd data-zh="總覽與受眾分析完成；其餘流程為後續範圍">Overview and audience analysis complete; later flows are future scope</dd></div>
+      </dl>
+      <div class="c-stage">
+        <figure class="stage">
+          <img src="../assets/img/dx-f1-light.webp" width="1440" height="900" alt="DaEX overview dashboard, light version" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap case-disclosure"><p data-zh="本專案是個人重新設計練習，不是客戶委託案。原產品畫面只作功能參考，資訊架構、介面與元件全部重新設計；畫面中的數字是介面示例資料，用來呈現真實產品的資訊密度，不代表客戶成效。">This is an independent redesign study, not a client commission. The original product screens served as a functional reference only; the architecture, interface and components are all new. Numbers on the screens are interface sample data that shows real product density. They are not client results.</p></div>
+
+  <section class="chap brief">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="標題">Headline</div>
+      <div class="body"><p class="big" data-zh="讓出版商先看到值得處理的受眾，再往下查證。">Show publishers the audience worth acting on first, then let them verify it.</p>
+        <p class="copy u-mt16" data-zh="DaEX 是給媒體出版商使用的受眾智能工具，協助數據與廣告營運人員看懂受眾、找出正在成長的興趣、經營會員，並把興趣標籤轉成可購買的受眾組合。">DaEX is an audience-intelligence tool for media publishers. It helps data and advertising operations staff understand their audience, find interests that are growing, run membership, and turn interest tags into audience segments that can be bought.</p>
+      </div>
+    </div>
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="問題">Problem</div>
+      <div class="body"><p class="copy" data-zh="出版商手上的資料很多，工作卻不是把所有數字同時攤開。營運人員先要判斷哪個興趣正在成長，再查代表這個趨勢的用戶，最後才決定這個受眾能不能被經營或購買。舊功能散在總覽、排行、會員與購買流程裡；若每個模組各用一套外殼與導航，使用者每換一個任務就要重新找路，列表脈絡也會在查看個人資料時中斷。">Publishers have plenty of data, but the job is not to spread every number out at once. Operations staff first judge which interest is growing, then inspect the readers behind that trend, and only then decide whether the audience can be managed or bought. The old functions were scattered across overview, rankings, membership and purchase flows. When every module has its own shell and navigation, users re-learn the route at every task, and the list context breaks the moment they open one reader's profile.</p></div>
+    </div>
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="洞察">Insight</div>
+      <div class="body"><p class="copy" data-zh="受眾分析是一條查證路徑，不是一組彼此分離的報表：跨站規模 → 標籤排行 → 個人輪廓 → 熱門字詞與受眾組合。介面要讓使用者沿著這條路往下查，也要隨時能回到上一層，不必重新設定網站、日期與篩選。">Audience analysis is one checking path, not a set of separate reports: cross-site scale, then tag rankings, then a reader profile, then trending terms and audience segments. The interface has to let users walk down that path and step back up a level at any time, without resetting the site, dates and filters.</p></div>
+    </div>
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="設計流程">Process</div>
+      <div class="body">
+        <ol class="flow-steps">
+          <li><b data-zh="整理功能">Map the functions</b><span data-zh="把原產品功能整理成 F1 至 F8：總覽、受眾分析、個人輪廓、會員經營、標籤購買、跨境分析、組織設定與通用功能。">The original functions were mapped into F1 to F8: overview, audience analysis, reader profile, membership, tag purchase, cross-border analysis, organisation settings and shared functions.</span></li>
+          <li><b data-zh="依任務重組導航">Rebuild navigation by task</b><span data-zh="導航改為洞察、經營、變現、設定，不再照原產品的模組名稱堆疊。">Navigation was regrouped as Insight, Manage, Monetise and Settings, instead of stacking the original module names.</span></li>
+          <li><b data-zh="購買併入同一外殼">One shell for purchase</b><span data-zh="購買流程併入同一外殼，不再讓使用者在兩套介面之間切換。">The purchase flow moved into the same shell, so users stop switching between two interfaces.</span></li>
+          <li><b data-zh="先定總覽密度">Set density on the overview</b><span data-zh="先完成 F1 總覽，定下 KPI、圖表、表格、來源與分頁的資訊密度，再完成 F2 受眾分析的四個工作畫面。">F1 overview was finished first to fix the density of KPIs, charts, tables, sources and pagination; then the four F2 analysis screens followed in the same shell.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="F1 總覽">F1 · Overview</div>
+        <div>
+          <h2 data-zh="先判斷規模與變化，再決定往哪裡深入。">Judge scale and change first, then decide where to dig.</h2>
+          <p data-zh="F1 是整個產品的入口：跨站 KPI、時間區間、站點切換、趨勢、受眾分佈與成長標籤表放在同一畫面。KPI 帶比較期，成長標籤表保留主要來源、迷你趨勢與分頁資訊。總覽有淺色與深色兩版，用下方按鈕在同一個位置切換。">F1 is the product's entry point: cross-site KPIs, the date range, site switching, trend, audience distribution and the growing-tags table on one screen. KPIs carry a comparison period, and the table keeps its main source, mini trend and pagination. The overview exists in light and dark; switch between them in place with the buttons below.</p>
+        </div>
+      </div>
+      <div data-tabs>
+        <div class="ctabs" role="tablist" aria-label="Overview colour mode" data-zh-label="總覽色彩模式">
+          <button type="button" class="ctab" role="tab" id="f1-tab-1" aria-controls="f1-panel-1" aria-selected="true" data-zh="淺色">Light</button>
+          <button type="button" class="ctab" role="tab" id="f1-tab-2" aria-controls="f1-panel-2" aria-selected="false" tabindex="-1" data-zh="深色">Dark</button>
+        </div>
+        <div class="cpanel" role="tabpanel" id="f1-panel-1" aria-labelledby="f1-tab-1">
+          <figure class="stage169"><img src="../assets/img/dx-f1-light.webp" width="1440" height="900" alt="DaEX F1 overview, light version" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="cpanel" role="tabpanel" id="f1-panel-2" aria-labelledby="f1-tab-2" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f1-dark.webp" width="1440" height="900" alt="DaEX F1 overview, dark version" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+      <p class="cs-note" data-zh="畫面以總用戶 1,284,930、活躍類別 86、興趣標籤 12,406 與名單 342 建立工作密度。這些數字是介面示例資料，用來呈現真實產品的閱讀密度，不代表客戶成效。">The screen is built at working density with 1,284,930 total users, 86 active categories, 12,406 interest tags and 342 lists. These are interface sample numbers that show real reading density, not client results.</p>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="F2 受眾分析">F2 · Audience analysis</div>
+        <div>
+          <h2 data-zh="五個畫面，一條查證路徑。">Five screens, one checking path.</h2>
+          <p data-zh="借用產品本身的工作方式：用分頁沿著總覽、總量排行、成長排行、個人輪廓與熱門字詞往下查。五幀共用同一外殼與導航狀態，切換時畫面高度不變。">The case borrows the product's own working method: move down the path with tabs, from overview to totals ranking, growth ranking, a reader profile and trending terms. All five frames share one shell and navigation state, and the stage never changes height.</p>
+        </div>
+      </div>
+      <div data-tabs>
+        <div class="ctabs" role="tablist" aria-label="Audience analysis modes" data-zh-label="受眾分析模式">
+          <button type="button" class="ctab" role="tab" id="f2-tab-1" aria-controls="f2-panel-1" aria-selected="true" data-zh="總覽">Overview</button>
+          <button type="button" class="ctab" role="tab" id="f2-tab-2" aria-controls="f2-panel-2" aria-selected="false" tabindex="-1" data-zh="總量排行">Totals ranking</button>
+          <button type="button" class="ctab" role="tab" id="f2-tab-3" aria-controls="f2-panel-3" aria-selected="false" tabindex="-1" data-zh="成長排行">Growth ranking</button>
+          <button type="button" class="ctab" role="tab" id="f2-tab-4" aria-controls="f2-panel-4" aria-selected="false" tabindex="-1" data-zh="個人輪廓">Reader profile</button>
+          <button type="button" class="ctab" role="tab" id="f2-tab-5" aria-controls="f2-panel-5" aria-selected="false" tabindex="-1" data-zh="熱門字詞">Trending terms</button>
+        </div>
+        <div class="cpanel" role="tabpanel" id="f2-panel-1" aria-labelledby="f2-tab-1">
+          <figure class="stage169"><img src="../assets/img/dx-f1-light.webp" width="1440" height="900" alt="DaEX overview screen" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="總覽：先看規模">Overview: scale first</b><p data-zh="跨站 KPI、趨勢、受眾分佈與成長標籤表同屏，營運人員先判斷規模與變化，再決定往哪個模組深入。">Cross-site KPIs, trend, audience distribution and the growing-tags table share one screen, so staff judge scale and change before choosing where to dig.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="f2-panel-2" aria-labelledby="f2-tab-2" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f2-total.webp" width="1440" height="900" alt="DaEX totals ranking screen" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="HF1 總量排行：誰最大">HF1 Totals ranking: who is biggest</b><p data-zh="先顯示所選期間的不重複用戶，再以標籤總數排出前五名。使用者可以從排行直接查看單一用戶的標籤，不必先離開受眾分析。">Unique users for the selected period come first, then the top five tags by total. A single reader's tags can be opened straight from the ranking, without leaving audience analysis.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="f2-panel-3" aria-labelledby="f2-tab-3" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f2-growth.webp" width="1440" height="900" alt="DaEX growth ranking screen" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="HF2 成長排行：誰正在變重要">HF2 Growth ranking: who is becoming important</b><p data-zh="成長排行與總量排行共用外殼與表格，只更換排序問題。畫面只放兩列已核實的成長紀錄，1221 倍與 770 倍；證據只有兩列，就不補假資料把表格填滿。">Growth ranking shares the shell and table with totals ranking; only the sorting question changes. The screen keeps the two verified growth records, 1221x and 770x. With evidence for two rows, the table is not padded with invented rows.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="f2-panel-4" aria-labelledby="f2-tab-4" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f2-panel.webp" width="1440" height="900" alt="DaEX reader profile panel over the ranking list" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="HF3 個人輪廓：不離開列表查證">HF3 Reader profile: verify without leaving the list</b><p data-zh="點選排行第一列後，列表留在原位，個人輪廓以側滑面板打開：基本資訊、用戶具備的前五個標籤與成長最快的前五個標籤，並提供前往完整會員頁的路徑。關閉面板，就能回到原本的排行位置。">Selecting the first ranking row keeps the list in place and opens the profile as a slide-over panel: basic information, the reader's top five tags and fastest-growing five tags, plus the route to the full member page. Closing the panel returns to the exact ranking position.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="f2-panel-5" aria-labelledby="f2-tab-5" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f2-words.webp" width="1440" height="900" alt="DaEX trending terms screen with bubble chart and ranking list" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="HF4 熱門字詞：圖形比較，數字查證">HF4 Trending terms: compare by shape, verify by number</b><p data-zh="熱門字詞同時用泡泡大小與右側排行清單呈現。泡泡負責快速比較，列表負責讀出名次與正確數值，避免只靠面積猜大小。畫面保留高速成長開關、儲存與取消，讓分析檢視能被正式保存。">Trending terms are shown as bubble sizes and as a ranked list on the right. Bubbles carry the quick comparison; the list carries the rank and the exact value, so nobody has to guess from area alone. The high-growth toggle, save and cancel stay on screen, so an analysis view can be kept formally.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="個人輪廓面板">Reader profile panel</div>
+        <div>
+          <h2 data-zh="面板的重點，是列表還在後面。">The point of the panel is that the list stays behind it.</h2>
+          <p data-zh="在完整畫面與面板細節之間切換：先看被選取的排行列、遮罩與面板位置，再看面板本身的內容。">Switch between the full screen and the panel detail: first the selected ranking row, the scrim and the panel position, then the panel's own content.</p>
+        </div>
+      </div>
+      <div data-tabs>
+        <div class="ctabs" role="tablist" aria-label="Profile panel view" data-zh-label="個人輪廓檢視">
+          <button type="button" class="ctab" role="tab" id="hf3-tab-1" aria-controls="hf3-panel-1" aria-selected="true" data-zh="完整畫面">Full screen</button>
+          <button type="button" class="ctab" role="tab" id="hf3-tab-2" aria-controls="hf3-panel-2" aria-selected="false" tabindex="-1" data-zh="面板細節">Panel detail</button>
+        </div>
+        <div class="cpanel" role="tabpanel" id="hf3-panel-1" aria-labelledby="hf3-tab-1">
+          <figure class="stage169"><img src="../assets/img/dx-f2-panel.webp" width="1440" height="900" alt="Reader profile panel open over the totals ranking" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="完整畫面：脈絡還在">Full screen: the context stays</b><p data-zh="排行列維持選取狀態，遮罩只壓暗列表，面板從右側滑入。查證是排行工作的一部分，不是另一個頁面。">The ranking row stays selected, the scrim only dims the list, and the panel slides in from the right. Verification is part of the ranking task, not another page.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="hf3-panel-2" aria-labelledby="hf3-tab-2" hidden>
+          <figure class="detail-shot"><img src="../assets/img/dx-hf3-detail.webp" width="560" height="900" alt="Reader profile panel detail, cropped from the full frame" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="面板細節：兩組前五標籤">Panel detail: two top-five tag lists</b><p data-zh="面板由同一張 HF3 原圖裁出，內容是基本資訊、用戶具備的前五個標籤、成長最快的前五個標籤，以及前往完整會員頁的連結。">The panel is cropped from the same HF3 frame: basic information, the reader's top five tags, the fastest-growing five tags, and the link to the full member page.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="數據密度">Data density</div>
+        <div>
+          <h2 data-zh="真實感來自數字彼此對得起來。">Realism comes from numbers that agree with each other.</h2>
+        </div>
+      </div>
+      <div class="cs-body"><ul class="principles">
+        <li><b data-zh="KPI 必須有比較期">Every KPI carries a comparison</b><span data-zh="不只放一個大數字；每個 KPI 都帶與前期的對照，變化才有意義。">Never a lone big number. Each KPI carries its comparison period, so change means something.</span></li>
+        <li><b data-zh="分佈加總為 100">Distributions add up to 100</b><span data-zh="受眾分佈百分比加總為 100，不用看似熱鬧但彼此矛盾的數字。">Audience distribution percentages sum to 100, not lively numbers that contradict each other.</span></li>
+        <li><b data-zh="表格保留來源與分頁">Tables keep source and pagination</b><span data-zh="成長標籤表保留主要來源、狀態與分頁資訊，讀者知道資料從哪裡來、目前看到哪一段。">The growing-tags table keeps its main source, status and pagination, so readers know where data comes from and which slice they are viewing.</span></li>
+        <li><b data-zh="排行只放已核實列數">Rankings keep only verified rows</b><span data-zh="成長排行只有兩列，是刻意保留的證據邊界，不是未完成的表格。">The growth ranking has two rows. That is a deliberate evidence boundary, not an unfinished table.</span></li>
+        <li><b data-zh="泡泡圖旁邊一定有精確排行">A precise list sits beside every bubble chart</b><span data-zh="視覺比較與數字閱讀同時成立，圖形編碼能被驗證。">Visual comparison and exact reading stand together, so the chart's encoding can be checked.</span></li>
+        <li><b data-zh="每個畫面都是完整工作狀態">Every screen is a full working state</b><span data-zh="搜尋、通知、使用者與目前導航狀態都在，不用空殼假裝產品深度。">Search, notifications, the user and the current navigation state are all present. No empty shells pretending to be product depth.</span></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="決策與取捨">Decisions and trade-offs</div>
+        <div>
+          <h2 data-zh="四個決定，決定了這條查證路徑走起來的樣子。">Four decisions shape how the checking path feels.</h2>
+        </div>
+      </div>
+      <ul class="tradeoffs">
+        <li><b data-zh="個人輪廓用側滑面板，不跳頁">Profile as a slide-over, not a page</b><span data-zh="個人輪廓是從排行列出發的短查證。若每次都跳到新頁，使用者會失去原本的排序與篩選。側滑面板保留列表脈絡，也讓關閉後能直接比較下一位用戶。">A profile check starts from a ranking row and is short. Jumping to a new page every time would lose the sort and filters. The slide-over keeps the list context, and closing it allows an immediate comparison with the next reader.</span></li>
+        <li><b data-zh="總量與成長分成兩種排行">Totals and growth stay separate rankings</b><span data-zh="總量回答誰最大，成長回答誰正在變重要。兩者共用表格結構，但不能混成一個綜合分數，否則營運人員無法知道排序到底代表什麼。">Totals answer who is biggest; growth answers who is becoming important. They share a table structure but are never merged into one composite score, or staff could not tell what the order means.</span></li>
+        <li><b data-zh="熱門字詞不只放泡泡圖">Trending terms are never bubbles alone</b><span data-zh="泡泡圖適合看相對大小，不適合讀正確數值。右側排行不是裝飾，而是讓圖形編碼能被驗證。">Bubbles are good for relative size and bad for exact values. The ranked list on the right is not decoration; it is what makes the chart verifiable.</span></li>
+        <li><b data-zh="先完成總覽與受眾分析">Overview and analysis first</b><span data-zh="目前成品先把最核心的發現路徑做完整。會員經營、標籤購買、跨境分析與組織權限仍屬後續範圍，案例頁照實標示，不先用文字假裝整個產品已經完成。">The finished work completes the core discovery path first. Membership, tag purchase, cross-border analysis and organisation settings remain future scope, and this page says so instead of describing the whole product as done.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chap result">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="目前範圍">Current scope</div>
+      <div class="body">
+        <p class="big" data-zh="目前成品已能完整展示一條分析路徑：從跨站總覽進入受眾排行，再打開個人輪廓，或切換到熱門字詞。">The finished screens already show one complete analysis path: from the cross-site overview into the audience rankings, then into a reader profile, or across to trending terms.</p>
+        <p class="copy u-mt16" data-zh="這一章證明的是處理高密度數據產品的資訊架構、表格、圖表與查證流程的能力。範圍照實標示：完成的是 F1 總覽（淺色與深色）與 F2 受眾分析四幀；個人輪廓完成的是側滑面板，不是獨立 F3 全部功能頁；會員經營、標籤購買、跨境分析與組織權限仍在後續範圍，本站也不宣稱 DaEX 已完成手機版介面。">What this chapter demonstrates is information architecture, tables, charts and checking flows for a dense data product. The scope is stated plainly: F1 overview in light and dark, and the four F2 analysis frames, are complete. The reader profile is a finished slide-over panel, not a complete standalone F3 page. Membership, tag purchase, cross-border analysis and organisation settings are still future scope, and no mobile product UI is claimed for DaEX.</p>
+        <ul class="ledger u-mt16">
+          <li><b>2</b><span data-zh="種總覽模式：淺色與深色">overview modes: light and dark</span></li>
+          <li><b>4</b><span data-zh="個受眾分析畫面：總量、成長、個人輪廓、熱門字詞">audience-analysis screens: totals, growth, profile, terms</span></li>
+          <li><b>1440 × 900</b><span data-zh="五幀統一的成品尺寸">the shared frame size across all five screens</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap project-cta" aria-label="Project enquiries">
+    <div class="wrap chap-grid">
+      <span class="rail lbl" data-zh="聯絡">Contact</span>
+      <div class="body">
+        <h2 data-zh="有想做的產品嗎？">Have a product in mind?</h2>
+        <p data-zh="告訴我你的產品、想做的範圍和預計時程。我會在一個工作日內回覆，說明是否適合合作，以及可能的費用。">Tell me what you are building, what needs work and when you need it. I will reply within one business day with a candid view of fit and cost.</p>
+        <a class="btn" href="../index.html#contact"><span data-zh="開始一個專案">Start a project</span><span class="ar" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <a class="next-case" href="vt-markets.html">
+        <div>
+          <span class="mono" data-zh="下一個案例">Next case study</span>
+          <div class="next-title">VT Markets</div>
+        </div>
+        <span class="ar" aria-hidden="true"></span>
+      </a>
+      <footer class="foot mono">
+        <span>&copy; 2026 Roy Xiong</span>
+        <span data-zh="日本 · JST">Based in Japan · JST</span>
+        <a href="../index.html#work" data-zh="返回作品列表">All work</a>
+      </footer>
+    </div>
+  </section>
+</main>
+</body>
+</html>
