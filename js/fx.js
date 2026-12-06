@@ -158,3 +158,40 @@
     }
   }
 })();
+
+/* ---------- P1 signature: hero drift on scroll + JST clock ---------- */
+(() => {
+  'use strict';
+  const d = document;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isStatic = d.documentElement.classList.contains('static');
+  // hero drift: transform-only, stops when scroll stops, off for reduced-motion/touch/narrow
+  const stage = d.querySelector('#hero-stage .hero-screen, #hero-stage');
+  if (stage && !reduce && !isStatic && fine && innerWidth > 1024) {
+    let raf = 0, lastY = -1;
+    const tick = () => {
+      raf = 0;
+      if (d.hidden) return;
+      const y = scrollY;
+      if (y === lastY) return;
+      lastY = y;
+      const p = Math.min(1, Math.max(0, y / 600));
+      stage.style.transform = 'translateY(' + (-12 * p).toFixed(2) + 'px)';
+      raf = requestAnimationFrame(tick);
+    };
+    const wake = () => { if (!raf && !d.hidden) raf = requestAnimationFrame(tick); };
+    addEventListener('scroll', wake, { passive: true });
+    d.addEventListener('visibilitychange', () => { if (!d.hidden) wake(); });
+    wake();
+  }
+  // JST clock in footer
+  const clocks = d.querySelectorAll('.jst-clock');
+  if (clocks.length) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false });
+    const paint = () => { if (d.hidden) return; const s = ' · ' + fmt.format(new Date()); clocks.forEach((c) => { c.textContent = s; }); };
+    paint();
+    setInterval(paint, 30000);
+    d.addEventListener('visibilitychange', paint);
+  }
+})();

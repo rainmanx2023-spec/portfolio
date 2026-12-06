@@ -6,6 +6,7 @@
   const d = document;
   const $$ = (s, c = d) => [...c.querySelectorAll(s)];
   const isZh = () => d.documentElement.lang === 'zh-Hant';
+  const isJa = () => d.documentElement.lang === 'ja';
 
   /* ---------- generic tab groups ---------- */
   $$('[data-tabs]').forEach((group) => {
@@ -58,7 +59,8 @@
       });
       descs.forEach((p, i) => { p.hidden = i !== cur; });
       const src = device === 'd' ? b.dataset.imgD : b.dataset.imgM;
-      const alt = isZh() ? (device === 'd' ? b.dataset.altDZh : b.dataset.altMZh)
+      const alt = isJa() ? (device === 'd' ? (b.dataset.altDJa || b.dataset.altD) : (b.dataset.altMJa || b.dataset.altM))
+                         : isZh() ? (device === 'd' ? b.dataset.altDZh : b.dataset.altMZh)
                          : (device === 'd' ? b.dataset.altD : b.dataset.altM);
       if (img.getAttribute('src') !== src) {
         if (reduce) { img.src = src; }

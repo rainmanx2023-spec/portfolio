@@ -10,6 +10,7 @@
   const onReduce = [];   // callbacks that snap running animations when the preference flips to reduce
   mqReduce.addEventListener('change', () => { reduce = mqReduce.matches; if (reduce) onReduce.forEach((f) => f()); });
   const isZh = () => root.lang === 'zh-Hant';
+  const isJa = () => root.lang === 'ja';
 
   /* ---------- CSS custom properties from data attributes (no inline style attributes under CSP) ---------- */
   $$('[data-s]').forEach((el) => {
@@ -20,33 +21,35 @@
   /* ---------- Language (EN / 繁中) ---------- */
   const store = new Map();
   const setLang = (l) => {
-    const zh = l === 'zh';
-    root.lang = zh ? 'zh-Hant' : 'en';
-    $$('[data-zh]').forEach((el) => {
+    const lang = (l === 'zh' || l === 'ja') ? l : 'en';
+    root.lang = lang === 'zh' ? 'zh-Hant' : lang;
+    $$('[data-zh],[data-ja]').forEach((el) => {
       const isSvg = el instanceof SVGElement;
       if (!store.has(el)) store.set(el, isSvg ? el.textContent : el.innerHTML);
-      if (isSvg) el.textContent = zh ? el.dataset.zh : store.get(el);
-      else el.innerHTML = zh ? el.dataset.zh : store.get(el);
+      const next = lang === 'zh' ? (el.dataset.zh || store.get(el)) : lang === 'ja' ? (el.dataset.ja || store.get(el)) : store.get(el);
+      if (isSvg) el.textContent = next;
+      else el.innerHTML = next;
     });
-    $$('[data-zh-label]').forEach((el) => {
+    $$('[data-zh-label],[data-ja-label]').forEach((el) => {
       if (!el.dataset.enLabel) el.dataset.enLabel = el.getAttribute('aria-label') || '';
-      el.setAttribute('aria-label', zh ? el.dataset.zhLabel : el.dataset.enLabel);
+      el.setAttribute('aria-label', lang === 'zh' ? (el.dataset.zhLabel || el.dataset.enLabel) : lang === 'ja' ? (el.dataset.jaLabel || el.dataset.enLabel) : el.dataset.enLabel);
     });
-    $$('img[data-zh-alt]').forEach((img) => {
+    $$('img[data-zh-alt],img[data-ja-alt]').forEach((img) => {
       if (!img.dataset.enAlt) img.dataset.enAlt = img.alt;
-      img.alt = zh ? img.dataset.zhAlt : img.dataset.enAlt;
+      img.alt = lang === 'zh' ? (img.dataset.zhAlt || img.dataset.enAlt) : lang === 'ja' ? (img.dataset.jaAlt || img.dataset.enAlt) : img.dataset.enAlt;
     });
-    const tz = $('meta[name="title-zh"]');
     const te = $('meta[name="title-en"]');
-    if (tz && te) d.title = zh ? tz.content : te.content;
-    $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === (zh ? 'zh' : 'en'))));
+    const tm = $('meta[name="title-' + lang + '"]');
+    if (te) d.title = tm ? tm.content : te.content;
+    $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     if (typeof syncMenuLabel === 'function') syncMenuLabel();
     d.dispatchEvent(new CustomEvent('langchange'));   // fx.js re-splits the display titles
-    try { localStorage.setItem('v4lang', zh ? 'zh' : 'en'); } catch (e) {}
+    try { localStorage.setItem('v4lang', lang); } catch (e) {}
   };
   $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
   try {
     if (/[?&]lang=en/.test(location.search)) setLang('en');
+    else if (/[?&]lang=ja/.test(location.search) || localStorage.getItem('v4lang') === 'ja') setLang('ja');
     else if (/[?&]lang=zh/.test(location.search) || localStorage.getItem('v4lang') === 'zh') setLang('zh');
   } catch (e) {}
 
@@ -60,7 +63,7 @@
     const behind = () => $$('.hdr-in > *', hdr || d).flatMap(spare);   // everything in the header except the toggle itself
     let lockY = 0;
     const isOpen = () => mbtn.getAttribute('aria-expanded') === 'true';
-    syncMenuLabel = () => mbtn.setAttribute('aria-label', isZh() ? (isOpen() ? '關閉選單' : '開啟選單') : (isOpen() ? 'Close menu' : 'Open menu'));
+    syncMenuLabel = () => mbtn.setAttribute('aria-label', isJa() ? (isOpen() ? 'メニューを閉じる' : 'メニューを開く') : isZh() ? (isOpen() ? '關閉選單' : '開啟選單') : (isOpen() ? 'Close menu' : 'Open menu'));
     const setOpen = (open) => {
       if (open === isOpen()) return;
       d.body.classList.toggle('menu-open', open);
@@ -206,11 +209,11 @@
   var background = [];
   var previousOverflow = '';
   function syncDialogLabels() {
-    var zh = document.documentElement.lang === 'zh-Hant';
-    lb.setAttribute('aria-label', zh ? '作品圖片檢視器' : 'Work image viewer');
-    closeButton.setAttribute('aria-label', zh ? '關閉' : 'Close');
-    previousButton.setAttribute('aria-label', zh ? '上一張' : 'Previous image');
-    nextButton.setAttribute('aria-label', zh ? '下一張' : 'Next image');
+    var lang = document.documentElement.lang;
+    lb.setAttribute('aria-label', lang === 'ja' ? '作品画像ビューア' : lang === 'zh-Hant' ? '作品圖片檢視器' : 'Work image viewer');
+    closeButton.setAttribute('aria-label', lang === 'ja' ? '閉じる' : lang === 'zh-Hant' ? '關閉' : 'Close');
+    previousButton.setAttribute('aria-label', lang === 'ja' ? '前の画像' : lang === 'zh-Hant' ? '上一張' : 'Previous image');
+    nextButton.setAttribute('aria-label', lang === 'ja' ? '次の画像' : lang === 'zh-Hant' ? '下一張' : 'Next image');
   }
   syncDialogLabels();
   document.addEventListener('langchange', syncDialogLabels);
@@ -240,7 +243,7 @@
   shots.forEach(function (s, i) {
     s.setAttribute('tabindex', '0');
     s.setAttribute('role', 'button');
-    if (!s.alt) s.setAttribute('aria-label', captionFor(s) || (document.documentElement.lang === 'zh-Hant' ? '放大畫面' : 'View screen'));
+    if (!s.alt) s.setAttribute('aria-label', captionFor(s) || (document.documentElement.lang === 'ja' ? '画面を拡大' : document.documentElement.lang === 'zh-Hant' ? '放大畫面' : 'View screen'));
     s.addEventListener('click', function () { open(i, s); });
     s.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
