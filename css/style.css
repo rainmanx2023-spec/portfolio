@@ -559,3 +559,5 @@ html[lang="ja"] .hero-h{font-size:clamp(44px,6vw,84px);max-width:8em;line-height
 .chap-nav a:hover{color:var(--accent-text)}
 .cred-line{font-size:clamp(20px,2vw,28px);line-height:1.5;max-width:58em}
 .cred-sub{color:var(--mute);margin-top:14px;max-width:58em}
+
+.chap-break .c-title{margin-top:16px}
