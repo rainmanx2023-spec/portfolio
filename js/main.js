@@ -179,9 +179,20 @@
     var c = f ? f.querySelector('figcaption') : null;
     return c ? c.textContent.trim() : (el.getAttribute('alt') || '');
   }
+  function largestSrc(el) {
+    var ss = el.getAttribute('srcset');
+    if (!ss) return el.currentSrc || el.src;
+    var best = null, bestW = -1;
+    ss.split(',').forEach(function (part) {
+      var bits = part.trim().split(/\s+/);
+      var w = parseInt(bits[1], 10) || 0;
+      if (w > bestW) { bestW = w; best = bits[0]; }
+    });
+    return best || el.currentSrc || el.src;
+  }
   function show(i) {
     idx = (i + shots.length) % shots.length;
-    img.src = shots[idx].currentSrc || shots[idx].src;
+    img.src = largestSrc(shots[idx]);
     img.alt = shots[idx].alt || '';
     cap.textContent = captionFor(shots[idx]);
     count.textContent = pad(idx + 1) + ' / ' + pad(shots.length);

@@ -7,13 +7,15 @@
 <title>VT Markets Case Study — Roy Xiong</title>
 <meta name="title-en" content="VT Markets Case Study — Roy Xiong">
 <meta name="title-zh" content="VT Markets 案例研究 — Roy Xiong">
-<meta name="description" content="VT Markets trading design system at Hytech: 274 components in 8 categories across iOS, Android and Web, in light and dark mode with four-layer colour architecture and EN/ZH naming.">
+<meta name="description" content="VT Markets trading design system at Hytech: 274 components in 8 categories across iOS, Android and Web, in light and dark mode with four-layer color architecture and EN/ZH naming.">
 <meta name="theme-color" content="#0E0F0E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="VT Markets Case Study — Roy Xiong">
-<meta property="og:description" content="274 components, 8 categories, 3 platforms, 2 modes, 4 colour layers and bilingual EN/ZH naming.">
+<meta property="og:description" content="274 components, 8 categories, 3 platforms, 2 modes, 4 color layers and bilingual EN/ZH naming.">
 <meta property="og:image" content="https://rainmanx2023-spec.github.io/portfolio/assets/og.png">
+<meta property="og:url" content="https://rainmanx2023-spec.github.io/portfolio/work/vt-markets.html">
+<link rel="canonical" href="https://rainmanx2023-spec.github.io/portfolio/work/vt-markets.html">
 <link rel="preload" href="../fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
@@ -44,7 +46,7 @@
   <a href="../index.html#contact" data-zh="聯絡">Contact</a>
 </nav>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="c-hero" aria-labelledby="ct">
     <div class="wrap">
       <p class="crumb mono">
@@ -62,9 +64,9 @@
       <div class="c-stage">
         <div class="stage">
           <div class="phones">
-            <div class="ph"><img src="../assets/img/vt-orders-light.webp" width="750" height="1624" alt="VT Markets orders screen in light mode" decoding="async"></div>
-            <div class="ph"><img src="../assets/img/vt-orders-dark.webp" width="750" height="1624" alt="VT Markets orders screen in dark mode" decoding="async"></div>
-            <div class="ph"><img src="../assets/img/vt-deposit-dark.webp" width="750" height="2026" alt="VT Markets deposit screen in dark mode" decoding="async"></div>
+            <div class="ph"><img src="../assets/img/vt-orders-light.webp" srcset="../assets/img/vt-orders-light-400.webp 400w, ../assets/img/vt-orders-light.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets orders screen in light mode" decoding="async"></div>
+            <div class="ph"><img fetchpriority="high" src="../assets/img/vt-orders-dark.webp" srcset="../assets/img/vt-orders-dark-400.webp 400w, ../assets/img/vt-orders-dark.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets orders screen in dark mode" decoding="async"></div>
+            <div class="ph"><img src="../assets/img/vt-deposit-dark.webp" srcset="../assets/img/vt-deposit-dark-400.webp 400w, ../assets/img/vt-deposit-dark.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="2026" alt="VT Markets deposit screen in dark mode" decoding="async"></div>
           </div>
         </div>
       </div>
@@ -103,13 +105,13 @@
       <div class="cs-h">
         <div class="rail mono" data-zh="設計概念">Concept</div>
         <div>
-          <h2 data-zh="四層色彩，一種交易語言。">Four colour layers, one trading language.</h2>
-          <p data-zh="品牌參考、主色、中性色與功能色組成同一個模型，橫跨三個平台。">Brand reference, main, neutral and functional colours form one model across the three platforms.</p>
+          <h2 data-zh="四層色彩，一種交易語言。">Four color layers, one trading language.</h2>
+          <p data-zh="品牌參考、主色、中性色與功能色組成同一個模型，橫跨三個平台。">Brand reference, main, neutral and functional colors form one model across the three platforms.</p>
         </div>
       </div>
       <div class="cs-body"><ul class="principles">
           <li><b data-zh="操作色跟著底色走">Action follows the surface</b><span data-zh="亮色用藍 #0051FF 當操作色，暗色改用青 #00F0FF。">Blue #0051FF acts in light mode, cyan #00F0FF in dark mode.</span></li>
-          <li><b data-zh="漲跌色不動">Market colour stays put</b><span data-zh="漲跌顏色在兩種模式下意義不變。">Up and down keep their meaning in both modes.</span></li>
+          <li><b data-zh="漲跌色不動">Market color stays put</b><span data-zh="漲跌顏色在兩種模式下意義不變。">Up and down keep their meaning in both modes.</span></li>
           <li><b data-zh="雙語命名">Named in two languages</b><span data-zh="設計系統使用中英雙軌命名。">The design system uses English and Chinese naming.</span></li>
         </ul></div>
     </div>
@@ -125,7 +127,7 @@
       </div>
       <ol class="flow-steps">
         <li><b data-zh="起點">Starting point</b><span data-zh="iOS、Android 與 Web 用不同規則跑同樣的交易任務。">The same trading tasks ran under different rules on iOS, Android and Web.</span></li>
-        <li><b data-zh="色彩模型">Colour model</b><span data-zh="四層：品牌參考、主色、中性、功能。">Four layers: brand reference, main, neutral, functional.</span></li>
+        <li><b data-zh="色彩模型">Color model</b><span data-zh="四層：品牌參考、主色、中性、功能。">Four layers: brand reference, main, neutral, functional.</span></li>
         <li><b data-zh="元件">Components</b><span data-zh="274 個元件，分成 8 類。">274 components in 8 categories.</span></li>
         <li><b data-zh="產品">Product</b><span data-zh="畫面重繪成亮暗兩版。">Screens redrawn for light and dark.</span></li>
       </ol>
@@ -142,13 +144,13 @@
         </div>
       </div>
       <ol class="journey">
-        <li><img src="../assets/img/vt-welcome.webp" width="750" height="1624" alt="VT Markets welcome screen with login and sign up" loading="lazy" decoding="async"><p class="jt"><i>01</i><b data-zh="註冊">Sign up</b></p><span data-zh="登入或建立帳戶。">Login or create an account.</span></li>
-        <li><img src="../assets/img/vt-account-opening.webp" width="750" height="1624" alt="VT Markets account opening step one with personal fields masked" loading="lazy" decoding="async"><p class="jt"><i>02</i><b data-zh="身分驗證">Identity</b></p><span data-zh="開戶第一步，共兩步。">Account opening, step one of two.</span></li>
-        <li><img src="../assets/img/vt-markets-light.webp" width="750" height="1624" alt="VT Markets markets list in light mode" loading="lazy" decoding="async"><p class="jt"><i>03</i><b data-zh="行情">Markets</b></p><span data-zh="外匯、加密貨幣、股票差價合約、指數、金屬。">Forex, crypto, share CFDs, indices, metals.</span></li>
-        <li><img src="../assets/img/vt-chart.webp" width="750" height="1624" alt="VT Markets USDCAD candlestick chart" loading="lazy" decoding="async"><p class="jt"><i>04</i><b data-zh="圖表">Chart</b></p><span data-zh="K 線、指標、直接買賣。">Candles, indicators, sell and buy.</span></li>
-        <li><img src="../assets/img/vt-place-order.webp" width="750" height="2118" alt="VT Markets place order screen with a buy limit pending order" loading="lazy" decoding="async"><p class="jt"><i>05</i><b data-zh="下單">Place order</b></p><span data-zh="掛單，含停損與停利。">Pending order with stop loss and take profit.</span></li>
-        <li><img src="../assets/img/vt-orders-light.webp" width="750" height="1624" alt="VT Markets orders screen in light mode" loading="lazy" decoding="async"><p class="jt"><i>06</i><b data-zh="訂單">Orders</b></p><span data-zh="未平倉、掛單、已平倉。">Open, pending and closed.</span></li>
-        <li><img src="../assets/img/vt-deposit-light.webp" width="750" height="2026" alt="VT Markets deposit screen in light mode" loading="lazy" decoding="async"><p class="jt"><i>07</i><b data-zh="入金">Deposit</b></p><span data-zh="付款方式、金額、優惠券。">Payment method, amount, coupons.</span></li>
+        <li><img src="../assets/img/vt-welcome.webp" srcset="../assets/img/vt-welcome-400.webp 400w, ../assets/img/vt-welcome.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets welcome screen with login and sign up" loading="lazy" decoding="async"><p class="jt"><i>01</i><b data-zh="註冊">Sign up</b></p><span data-zh="登入或建立帳戶。">Login or create an account.</span></li>
+        <li><img src="../assets/img/vt-account-opening.webp" srcset="../assets/img/vt-account-opening-400.webp 400w, ../assets/img/vt-account-opening.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets account opening step one with personal fields masked" loading="lazy" decoding="async"><p class="jt"><i>02</i><b data-zh="身分驗證">Identity</b></p><span data-zh="開戶第一步，共兩步。">Account opening, step one of two.</span></li>
+        <li><img src="../assets/img/vt-markets-light.webp" srcset="../assets/img/vt-markets-light-400.webp 400w, ../assets/img/vt-markets-light.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets markets list in light mode" loading="lazy" decoding="async"><p class="jt"><i>03</i><b data-zh="行情">Markets</b></p><span data-zh="外匯、加密貨幣、股票差價合約、指數、金屬。">Forex, crypto, share CFDs, indices, metals.</span></li>
+        <li><img src="../assets/img/vt-chart.webp" srcset="../assets/img/vt-chart-400.webp 400w, ../assets/img/vt-chart.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets USDCAD candlestick chart" loading="lazy" decoding="async"><p class="jt"><i>04</i><b data-zh="圖表">Chart</b></p><span data-zh="K 線、指標、直接買賣。">Candles, indicators, sell and buy.</span></li>
+        <li><img src="../assets/img/vt-place-order.webp" srcset="../assets/img/vt-place-order-400.webp 400w, ../assets/img/vt-place-order.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="2118" alt="VT Markets place order screen with a buy limit pending order" loading="lazy" decoding="async"><p class="jt"><i>05</i><b data-zh="下單">Place order</b></p><span data-zh="掛單，含停損與停利。">Pending order with stop loss and take profit.</span></li>
+        <li><img src="../assets/img/vt-orders-light.webp" srcset="../assets/img/vt-orders-light-400.webp 400w, ../assets/img/vt-orders-light.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets orders screen in light mode" loading="lazy" decoding="async"><p class="jt"><i>06</i><b data-zh="訂單">Orders</b></p><span data-zh="未平倉、掛單、已平倉。">Open, pending and closed.</span></li>
+        <li><img src="../assets/img/vt-deposit-light.webp" srcset="../assets/img/vt-deposit-light-400.webp 400w, ../assets/img/vt-deposit-light.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="2026" alt="VT Markets deposit screen in light mode" loading="lazy" decoding="async"><p class="jt"><i>07</i><b data-zh="入金">Deposit</b></p><span data-zh="付款方式、金額、優惠券。">Payment method, amount, coupons.</span></li>
       </ol>
     </div>
   </section>
@@ -180,8 +182,8 @@
         </div>
       </div>
       <div class="evo">
-        <figure><img src="../assets/img/wf-vt-orders.svg" width="375" height="812" alt="Low-fidelity structure view" loading="lazy" decoding="async"><figcaption data-zh="結構：資產卡、快捷操作、訂單分頁、底部導覽。">Structure view: asset card, quick actions, order tabs, tab bar.</figcaption></figure>
-        <figure><img src="../assets/img/vt-orders-light.webp" width="750" height="1624" alt="VT Markets orders screen in light mode" loading="lazy" decoding="async"><figcaption data-zh="交付畫面：訂單，亮色。">Delivered screen: orders, light mode.</figcaption></figure>
+        <figure><img src="../assets/img/wf-vt-orders.svg" width="375" height="812" alt="Orders wireframe: asset card, quick actions, order tabs, tab bar" loading="lazy" decoding="async"><figcaption data-zh="線框圖：資產卡、快捷操作、訂單分頁、底部導覽。">Wireframe: asset card, quick actions, order tabs, tab bar.</figcaption></figure>
+        <figure><img src="../assets/img/vt-orders-light.webp" srcset="../assets/img/vt-orders-light-400.webp 400w, ../assets/img/vt-orders-light.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets orders screen in light mode" loading="lazy" decoding="async"><figcaption data-zh="交付畫面：訂單，亮色。">Delivered screen: orders, light mode.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -238,8 +240,8 @@
         <div class="whead mono" aria-hidden="true"><span data-zh="亮色">Light</span><span data-zh="暗色">Dark</span></div>
         <div class="bezel">
           <div class="wipe" role="img" aria-label="VT Markets assets screen in light and dark mode" data-zh-label="VT Markets 資產畫面明暗比較">
-            <img src="../assets/img/vt-orders-dark.webp" width="750" height="1624" alt="VT Markets assets screen dark mode" decoding="async">
-            <img class="top" src="../assets/img/vt-orders-light.webp" width="750" height="1624" alt="" decoding="async">
+            <img src="../assets/img/vt-orders-dark.webp" srcset="../assets/img/vt-orders-dark-400.webp 400w, ../assets/img/vt-orders-dark.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets assets screen dark mode" decoding="async">
+            <img class="top" src="../assets/img/vt-orders-light.webp" srcset="../assets/img/vt-orders-light-400.webp 400w, ../assets/img/vt-orders-light.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets orders screen in light mode" data-zh-alt="VT Markets 訂單畫面，亮色模式" decoding="async">
             <span class="edge" aria-hidden="true"></span>
             <span class="knob" aria-hidden="true"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2L1 5l3 3M8 2l3 3-3 3"/></svg></span>
           </div>
@@ -262,16 +264,16 @@
         </div>
       </div>
       <div class="gallery c5">
-        <figure><img src="../assets/img/vt-welcome.webp" width="750" height="1624" alt="VT Markets welcome screen" loading="lazy" decoding="async"><figcaption data-zh="歡迎頁">Welcome</figcaption></figure>
-        <figure><img src="../assets/img/vt-account-opening.webp" width="750" height="1624" alt="VT Markets account opening step one" loading="lazy" decoding="async"><figcaption data-zh="開戶">Account opening</figcaption></figure>
-        <figure><img src="../assets/img/vt-markets-light.webp" width="750" height="1624" alt="VT Markets markets list, light" loading="lazy" decoding="async"><figcaption data-zh="行情，亮色">Markets, light</figcaption></figure>
-        <figure><img src="../assets/img/vt-markets-dark.webp" width="750" height="1624" alt="VT Markets markets list, dark" loading="lazy" decoding="async"><figcaption data-zh="行情，暗色">Markets, dark</figcaption></figure>
-        <figure><img src="../assets/img/vt-chart.webp" width="750" height="1624" alt="VT Markets USDCAD chart" loading="lazy" decoding="async"><figcaption data-zh="圖表">Chart</figcaption></figure>
-        <figure><img src="../assets/img/vt-place-order.webp" width="750" height="2118" alt="VT Markets place order with pending order" loading="lazy" decoding="async"><figcaption data-zh="下單">Place order</figcaption></figure>
-        <figure><img src="../assets/img/vt-orders-light.webp" width="750" height="1624" alt="VT Markets orders, light" loading="lazy" decoding="async"><figcaption data-zh="訂單，亮色">Orders, light</figcaption></figure>
-        <figure><img src="../assets/img/vt-orders-dark.webp" width="750" height="1624" alt="VT Markets orders, dark" loading="lazy" decoding="async"><figcaption data-zh="訂單，暗色">Orders, dark</figcaption></figure>
-        <figure><img src="../assets/img/vt-deposit-light.webp" width="750" height="2026" alt="VT Markets deposit, light" loading="lazy" decoding="async"><figcaption data-zh="入金，亮色">Deposit, light</figcaption></figure>
-        <figure><img src="../assets/img/vt-deposit-dark.webp" width="750" height="2026" alt="VT Markets deposit, dark" loading="lazy" decoding="async"><figcaption data-zh="入金，暗色">Deposit, dark</figcaption></figure>
+        <figure><img src="../assets/img/vt-welcome.webp" srcset="../assets/img/vt-welcome-400.webp 400w, ../assets/img/vt-welcome.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets welcome screen" loading="lazy" decoding="async"><figcaption data-zh="歡迎頁">Welcome</figcaption></figure>
+        <figure><img src="../assets/img/vt-account-opening.webp" srcset="../assets/img/vt-account-opening-400.webp 400w, ../assets/img/vt-account-opening.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets account opening step one" loading="lazy" decoding="async"><figcaption data-zh="開戶">Account opening</figcaption></figure>
+        <figure><img src="../assets/img/vt-markets-light.webp" srcset="../assets/img/vt-markets-light-400.webp 400w, ../assets/img/vt-markets-light.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets markets list, light" loading="lazy" decoding="async"><figcaption data-zh="行情，亮色">Markets, light</figcaption></figure>
+        <figure><img src="../assets/img/vt-markets-dark.webp" srcset="../assets/img/vt-markets-dark-400.webp 400w, ../assets/img/vt-markets-dark.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets markets list, dark" loading="lazy" decoding="async"><figcaption data-zh="行情，暗色">Markets, dark</figcaption></figure>
+        <figure><img src="../assets/img/vt-chart.webp" srcset="../assets/img/vt-chart-400.webp 400w, ../assets/img/vt-chart.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets USDCAD chart" loading="lazy" decoding="async"><figcaption data-zh="圖表">Chart</figcaption></figure>
+        <figure><img src="../assets/img/vt-place-order.webp" srcset="../assets/img/vt-place-order-400.webp 400w, ../assets/img/vt-place-order.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="2118" alt="VT Markets place order with pending order" loading="lazy" decoding="async"><figcaption data-zh="下單">Place order</figcaption></figure>
+        <figure><img src="../assets/img/vt-orders-light.webp" srcset="../assets/img/vt-orders-light-400.webp 400w, ../assets/img/vt-orders-light.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets orders, light" loading="lazy" decoding="async"><figcaption data-zh="訂單，亮色">Orders, light</figcaption></figure>
+        <figure><img src="../assets/img/vt-orders-dark.webp" srcset="../assets/img/vt-orders-dark-400.webp 400w, ../assets/img/vt-orders-dark.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="VT Markets orders, dark" loading="lazy" decoding="async"><figcaption data-zh="訂單，暗色">Orders, dark</figcaption></figure>
+        <figure><img src="../assets/img/vt-deposit-light.webp" srcset="../assets/img/vt-deposit-light-400.webp 400w, ../assets/img/vt-deposit-light.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="2026" alt="VT Markets deposit, light" loading="lazy" decoding="async"><figcaption data-zh="入金，亮色">Deposit, light</figcaption></figure>
+        <figure><img src="../assets/img/vt-deposit-dark.webp" srcset="../assets/img/vt-deposit-dark-400.webp 400w, ../assets/img/vt-deposit-dark.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="2026" alt="VT Markets deposit, dark" loading="lazy" decoding="async"><figcaption data-zh="入金，暗色">Deposit, dark</figcaption></figure>
       </div>
     </div>
   </section>
@@ -286,7 +288,7 @@
       </div>
       <ul class="tradeoffs">
         <li><b data-zh="每個模式重繪，而不是反轉">Redrawn per mode, not inverted</b><span data-zh="同一套資訊架構，為每個外觀模式各自重繪。">The same information architecture is redrawn for each appearance mode.</span></li>
-        <li><b data-zh="操作色會變，漲跌色不變">Action colour moves, market colour does not</b><span data-zh="操作色隨底色改變；價格方向與層級保持不變。">Action colour changes with the surface; price direction and hierarchy stay stable.</span></li>
+        <li><b data-zh="操作色會變，漲跌色不變">Action color moves, market color does not</b><span data-zh="操作色隨底色改變；價格方向與層級保持不變。">Action color changes with the surface; price direction and hierarchy stay stable.</span></li>
         <li><b data-zh="一套系統涵蓋三個平台">One system for three platforms</b><span data-zh="設計系統涵蓋 iOS、Android 與 Web。">The design system covers iOS, Android and Web.</span></li>
       </ul>
     </div>
@@ -295,13 +297,13 @@
   <section class="chap result">
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="結果">Result</div>
-      <div class="body"><p class="big" data-zh="交付涵蓋 iOS、Android 與 Web，274 個元件分成 8 類。四層色彩架構及中英雙軌命名把亮暗雙模式整理在同一套系統。">The delivery brought 274 components into eight categories for iOS, Android and Web. A four-layer colour architecture and English and Chinese naming documented light and dark modes in one system.</p>
+      <div class="body"><p class="big" data-zh="交付涵蓋 iOS、Android 與 Web，274 個元件分成 8 類。四層色彩架構及中英雙軌命名把亮暗雙模式整理在同一套系統。">The delivery brought 274 components into eight categories for iOS, Android and Web. A four-layer color architecture and English and Chinese naming documented light and dark modes in one system.</p>
         <ul class="ledger u-mt16"><li><b>274</b><span data-zh="個元件交付">components delivered</span></li><li><b>3</b><span data-zh="個平台">platforms supported</span></li><li><b>2</b><span data-zh="種外觀模式">appearance modes</span></li><li><b>8</b><span data-zh="個元件分類">component categories</span></li></ul>
       </div>
     </div>
   </section>
 
-  <section class="chap project-cta" aria-label="Project enquiries">
+  <section class="chap project-cta" aria-label="Project inquiries">
     <div class="wrap chap-grid">
       <span class="rail lbl" data-zh="聯絡">Contact</span>
       <div class="body">

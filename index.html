@@ -14,6 +14,8 @@
 <meta property="og:title" content="Roy Xiong — Fintech and SaaS product UI">
 <meta property="og:description" content="Fintech and SaaS product UI, design systems and UX audits. Remote freelance projects from US$35 per hour.">
 <meta property="og:image" content="https://rainmanx2023-spec.github.io/portfolio/assets/og.png">
+<meta property="og:url" content="https://rainmanx2023-spec.github.io/portfolio/">
+<link rel="canonical" href="https://rainmanx2023-spec.github.io/portfolio/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,7 +48,7 @@
   <a href="#contact" data-zh="聯絡">Contact</a>
 </nav>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="h1">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -59,10 +61,17 @@
           <a class="tlink" href="#work" data-zh="看作品">See the work</a>
         </div>
       </div>
-      <div class="hero-stage" id="hero-stage" role="img" aria-label="STARTRADER trading app: chart in light and dark mode and the watchlist" data-zh-label="STARTRADER 交易 App：亮色與暗色圖表，以及自選清單">
-        <figure class="hp hp-l"><img src="assets/img/st-chart-light.webp" width="1016" height="2236" alt="" decoding="async"></figure>
-        <figure class="hp hp-r"><img src="assets/img/st-watch.webp" width="1016" height="2236" alt="" decoding="async"></figure>
-        <figure class="hp hp-c"><img src="assets/img/st-chart-dark.webp" width="1016" height="2236" alt="" decoding="async" fetchpriority="high"></figure>
+      <div class="hero-stage" id="hero-stage">
+        <figure class="hero-screen">
+          <img class="on" src="assets/img/st-chart-dark.webp" srcset="assets/img/st-chart-dark-400.webp 400w, assets/img/st-chart-dark-800.webp 800w, assets/img/st-chart-dark.webp 1016w" sizes="(max-width: 980px) 62vw, 330px" width="1016" height="2236" alt="STARTRADER DJ30 chart screen in dark mode" data-zh-alt="STARTRADER DJ30 圖表，暗色模式" decoding="async" fetchpriority="high">
+          <img src="assets/img/st-chart-light.webp" srcset="assets/img/st-chart-light-400.webp 400w, assets/img/st-chart-light-800.webp 800w, assets/img/st-chart-light.webp 1016w" sizes="(max-width: 980px) 62vw, 330px" width="1016" height="2236" alt="STARTRADER DJ30 chart screen in light mode" data-zh-alt="STARTRADER DJ30 圖表，亮色模式" loading="lazy" decoding="async">
+          <img src="assets/img/st-watch.webp" srcset="assets/img/st-watch-400.webp 400w, assets/img/st-watch-800.webp 800w, assets/img/st-watch.webp 1016w" sizes="(max-width: 980px) 62vw, 330px" width="1016" height="2236" alt="STARTRADER watchlist screen with equity and margin level" data-zh-alt="STARTRADER 自選清單，含淨值與保證金水位" loading="lazy" decoding="async">
+        </figure>
+        <div class="hero-ctl" role="group" aria-label="Hero screen" data-zh-label="主視覺畫面">
+          <button type="button" class="ctab" data-slide="0" aria-pressed="true" data-zh="圖表 · 暗色">Chart · Dark</button>
+          <button type="button" class="ctab" data-slide="1" aria-pressed="false" data-zh="圖表 · 亮色">Chart · Light</button>
+          <button type="button" class="ctab" data-slide="2" aria-pressed="false" data-zh="自選清單">Watchlist</button>
+        </div>
       </div>
     </div>
     <p class="wrap lbl hero-cap" data-zh="STARTRADER · 2024 · 44 個明暗變數 · 13 種語言">STARTRADER · 2024 · 44 light and dark variables · 13 languages</p>
@@ -82,7 +91,7 @@
               <span class="w-name">VT Markets</span>
               <span class="w-scope" data-zh="iOS、Android 與 Web 設計系統">Design system for iOS, Android and Web</span>
               <span class="w-out" data-zh="8 個分類、274 個元件，亮暗雙模式">274 components in 8 categories, light and dark</span>
-              <img class="w-img" src="assets/img/vt-orders-dark.webp" width="732" height="1580" alt="" loading="lazy" decoding="async">
+              <img class="w-img" src="assets/img/vt-orders-dark.webp" srcset="assets/img/vt-orders-dark-400.webp 400w, assets/img/vt-orders-dark.webp 750w" sizes="(max-width: 560px) 90vw, 560px" width="750" height="1624" alt="VT Markets orders screen in dark mode" data-zh-alt="VT Markets 訂單畫面，暗色模式" loading="lazy" decoding="async">
             </a>
           </li>
           <li>
@@ -91,7 +100,7 @@
               <span class="w-name">STARTRADER</span>
               <span class="w-scope" data-zh="交易 App 設計系統">Trading app design system</span>
               <span class="w-out" data-zh="44 個明暗變數，支撐 13 種介面語言">44 light and dark variables behind 13 interface languages</span>
-              <img class="w-img" src="assets/img/st-chart-dark.webp" width="1016" height="2236" alt="" loading="lazy" decoding="async">
+              <img class="w-img" src="assets/img/st-chart-dark.webp" srcset="assets/img/st-chart-dark-400.webp 400w, assets/img/st-chart-dark-800.webp 800w, assets/img/st-chart-dark.webp 1016w" sizes="(max-width: 560px) 90vw, 560px" width="1016" height="2236" alt="STARTRADER DJ30 chart screen in dark mode" data-zh-alt="STARTRADER DJ30 圖表，暗色模式" loading="lazy" decoding="async">
             </a>
           </li>
           <li>
@@ -100,7 +109,7 @@
               <span class="w-name">Vantage</span>
               <span class="w-scope" data-zh="手機交易介面">Mobile trading UI</span>
               <span class="w-out" data-zh="開戶、入金、看盤、下單四段旅程">Account opening, funding, market watch and ordering as four journeys</span>
-              <img class="w-img" src="assets/img/vg-instrument.webp" width="1016" height="2120" alt="" loading="lazy" decoding="async">
+              <img class="w-img" src="assets/img/vg-instrument.webp" srcset="assets/img/vg-instrument-400.webp 400w, assets/img/vg-instrument.webp 750w" sizes="(max-width: 560px) 90vw, 560px" width="750" height="1624" alt="Vantage instrument detail screen with price chart" data-zh-alt="Vantage 商品詳情與走勢圖" loading="lazy" decoding="async">
             </a>
           </li>
           <li>
@@ -108,8 +117,8 @@
               <span class="w-year lbl">2026</span>
               <span class="w-name">DaEX</span>
               <span class="w-scope" data-zh="受眾智能儀表板重新設計">Audience intelligence dashboard, redesigned</span>
-              <span class="w-out" data-zh="一個總覽（淺色與深色）與四個受眾分析畫面">One overview in light and dark, with four audience-analysis screens</span>
-              <img class="w-img" src="assets/img/dx-f1-light.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
+              <span class="w-out" data-zh="七個功能流程，淺色與深色共十八幀成品">Seven product flows finished in light and dark, eighteen frames</span>
+              <img class="w-img" src="assets/img/dx-f1-light.webp" srcset="assets/img/dx-f1-light-400.webp 400w, assets/img/dx-f1-light-800.webp 800w, assets/img/dx-f1-light.webp 1440w" sizes="(max-width: 560px) 90vw, 560px" width="1440" height="900" alt="DaEX audience overview dashboard, light version" data-zh-alt="DaEX 受眾總覽儀表板，淺色版" loading="lazy" decoding="async">
             </a>
           </li>
           <li>
@@ -118,16 +127,16 @@
               <span class="w-name">Moneta Markets</span>
               <span class="w-scope" data-zh="交易平台介面，遠距合約">Trading platform UI, remote contract</span>
               <span class="w-out" data-zh="報價、持倉與下單更好掃讀，規格直接交給工程">Quotes, positions and orders made easier to scan, with specs handed to engineering</span>
-              <img class="w-img" src="assets/img/moneta-home.webp" width="750" height="1624" alt="" loading="lazy" decoding="async">
+              <img class="w-img" src="assets/img/moneta-home.webp" srcset="assets/img/moneta-home-400.webp 400w, assets/img/moneta-home.webp 750w" sizes="(max-width: 560px) 90vw, 560px" width="750" height="1624" alt="Moneta Markets markets screen with watchlist and account summary" data-zh-alt="Moneta Markets 行情畫面，含自選與帳戶摘要" loading="lazy" decoding="async">
             </a>
           </li>
         </ol>
         <div class="work-slot" id="work-slot" data-active="0" aria-hidden="true">
-          <img src="assets/img/vt-orders-dark.webp" width="732" height="1580" alt="" loading="lazy" decoding="async">
-          <img src="assets/img/st-chart-dark.webp" width="1016" height="2236" alt="" loading="lazy" decoding="async">
-          <img src="assets/img/vg-instrument.webp" width="1016" height="2120" alt="" loading="lazy" decoding="async">
-          <img src="assets/img/dx-f1-light.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
-          <img src="assets/img/moneta-home.webp" width="750" height="1624" alt="" loading="lazy" decoding="async">
+          <img src="assets/img/vt-orders-dark.webp" srcset="assets/img/vt-orders-dark-400.webp 400w, assets/img/vt-orders-dark.webp 750w" sizes="420px" width="750" height="1624" alt="VT Markets orders screen in dark mode" data-zh-alt="VT Markets 訂單畫面，暗色模式" loading="lazy" decoding="async">
+          <img src="assets/img/st-chart-dark.webp" srcset="assets/img/st-chart-dark-400.webp 400w, assets/img/st-chart-dark-800.webp 800w, assets/img/st-chart-dark.webp 1016w" sizes="(max-width: 980px) 62vw, 330px" width="1016" height="2236" alt="STARTRADER DJ30 chart screen in dark mode" data-zh-alt="STARTRADER DJ30 圖表，暗色模式" loading="lazy" decoding="async">
+          <img src="assets/img/vg-instrument.webp" srcset="assets/img/vg-instrument-400.webp 400w, assets/img/vg-instrument.webp 750w" sizes="420px" width="750" height="1624" alt="Vantage instrument detail screen with price chart" data-zh-alt="Vantage 商品詳情與走勢圖" loading="lazy" decoding="async">
+          <img src="assets/img/dx-f1-light.webp" srcset="assets/img/dx-f1-light-400.webp 400w, assets/img/dx-f1-light-800.webp 800w, assets/img/dx-f1-light.webp 1440w" sizes="420px" width="1440" height="900" alt="DaEX audience overview dashboard, light version" data-zh-alt="DaEX 受眾總覽儀表板，淺色版" loading="lazy" decoding="async">
+          <img src="assets/img/moneta-home.webp" srcset="assets/img/moneta-home-400.webp 400w, assets/img/moneta-home.webp 750w" sizes="420px" width="750" height="1624" alt="Moneta Markets markets screen with watchlist and account summary" data-zh-alt="Moneta Markets 行情畫面，含自選與帳戶摘要" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -189,7 +198,7 @@
   <section class="sec contact" id="contact" aria-labelledby="ct-h" data-sig="contact">
     <div class="wrap">
       <h2 id="ct-h" class="display giant" data-zh="開始一個專案">Start a project</h2>
-      <a class="mail" href="mailto:harry61033@gmail.com?subject=Project%20enquiry"><span>harry61033@gmail.com</span><span class="ar" aria-hidden="true"></span></a>
+      <a class="mail" href="mailto:harry61033@gmail.com?subject=Project%20inquiry"><span>harry61033@gmail.com</span><span class="ar" aria-hidden="true"></span></a>
       <div class="contact-grid">
         <p data-zh="告訴我你的產品、想做的範圍和預計時程。我會在一個工作日內回覆，說明是否適合合作，以及可能的費用。">Tell me what you are building, what needs work and when you need it. I will reply within one business day with a candid view of fit and cost.</p>
         <a class="tlink" href="https://www.linkedin.com/in/royxiong/" target="_blank" rel="noopener noreferrer">LinkedIn</a>

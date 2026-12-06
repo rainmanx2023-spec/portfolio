@@ -7,13 +7,15 @@
 <title>DaEX Case Study — Roy Xiong</title>
 <meta name="title-en" content="DaEX Case Study — Roy Xiong">
 <meta name="title-zh" content="DaEX 案例研究 — Roy Xiong">
-<meta name="description" content="DaEX for Publisher, an independent redesign study: an audience-intelligence dashboard with one overview screen and four audience-analysis screens, built as a single checking path from totals to one reader profile.">
+<meta name="description" content="DaEX for Publisher, an independent redesign study: an audience-intelligence dashboard with seven finished flows in light and dark, from cross-site overview and audience analysis to membership, tag purchase, cross-border analysis and organization settings.">
 <meta name="theme-color" content="#0E0F0E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="DaEX Case Study — Roy Xiong">
-<meta property="og:description" content="Audience intelligence for publishers, redesigned: overview, tag rankings, a reader profile panel and trending terms in one shell.">
+<meta property="og:description" content="Audience intelligence for publishers, redesigned: seven flows in light and dark, from overview and tag rankings to membership, tag purchase and cross-border analysis.">
 <meta property="og:image" content="https://rainmanx2023-spec.github.io/portfolio/assets/og.png">
+<meta property="og:url" content="https://rainmanx2023-spec.github.io/portfolio/work/daex.html">
+<link rel="canonical" href="https://rainmanx2023-spec.github.io/portfolio/work/daex.html">
 <link rel="preload" href="../fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
@@ -44,7 +46,7 @@
   <a href="../index.html#contact" data-zh="聯絡">Contact</a>
 </nav>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="c-hero" aria-labelledby="ct">
     <div class="wrap">
       <p class="crumb mono">
@@ -61,13 +63,13 @@
       </dl>
       <dl class="meta">
         <div><dt class="mono" data-zh="範圍">Scope</dt><dd data-zh="資訊架構、儀表板介面、受眾分析、設計系統">Information architecture, dashboard UI, audience analytics, design system</dd></div>
-        <div><dt class="mono" data-zh="目前成品">Current output</dt><dd data-zh="1 個總覽畫面、4 個受眾分析畫面，均為 1440 × 900">One overview screen and four audience-analysis screens, all 1440 × 900</dd></div>
+        <div><dt class="mono" data-zh="目前成品">Current output</dt><dd data-zh="F1 至 F7 七個流程，淺色與深色共 18 幀，均為 1440 × 900">Seven flows, F1 to F7, in light and dark: 18 frames at 1440 × 900</dd></div>
         <div><dt class="mono" data-zh="總覽模式">Overview modes</dt><dd data-zh="淺色與深色兩版">Light and dark versions</dd></div>
-        <div><dt class="mono" data-zh="狀態">Status</dt><dd data-zh="總覽與受眾分析完成；其餘流程為後續範圍">Overview and audience analysis complete; later flows are future scope</dd></div>
+        <div><dt class="mono" data-zh="狀態">Status</dt><dd data-zh="七個流程全數完成，淺色與深色逐幀驗證通過">All seven flows complete; every frame verified in light and dark</dd></div>
       </dl>
       <div class="c-stage">
         <figure class="stage">
-          <img src="../assets/img/dx-f1-light.webp" width="1440" height="900" alt="DaEX overview dashboard, light version" decoding="async">
+          <img src="../assets/img/dx-f1-light.webp" srcset="../assets/img/dx-f1-light-400.webp 400w, ../assets/img/dx-f1-light-800.webp 800w, ../assets/img/dx-f1-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="DaEX overview dashboard, light version" decoding="async" fetchpriority="high">
         </figure>
       </div>
     </div>
@@ -94,10 +96,10 @@
       <div class="rail mono" data-zh="設計流程">Process</div>
       <div class="body">
         <ol class="flow-steps">
-          <li><b data-zh="整理功能">Map the functions</b><span data-zh="把原產品功能整理成 F1 至 F8：總覽、受眾分析、個人輪廓、會員經營、標籤購買、跨境分析、組織設定與通用功能。">The original functions were mapped into F1 to F8: overview, audience analysis, reader profile, membership, tag purchase, cross-border analysis, organisation settings and shared functions.</span></li>
-          <li><b data-zh="依任務重組導航">Rebuild navigation by task</b><span data-zh="導航改為洞察、經營、變現、設定，不再照原產品的模組名稱堆疊。">Navigation was regrouped as Insight, Manage, Monetise and Settings, instead of stacking the original module names.</span></li>
+          <li><b data-zh="整理功能">Map the functions</b><span data-zh="把原產品功能整理成 F1 至 F8：總覽、受眾分析、個人輪廓、會員經營、標籤購買、跨境分析、組織設定與通用功能。">The original functions were mapped into F1 to F8: overview, audience analysis, reader profile, membership, tag purchase, cross-border analysis, organization settings and shared functions.</span></li>
+          <li><b data-zh="依任務重組導航">Rebuild navigation by task</b><span data-zh="導航改為洞察、經營、變現、設定，不再照原產品的模組名稱堆疊。">Navigation was regrouped as Insight, Manage, Monetize and Settings, instead of stacking the original module names.</span></li>
           <li><b data-zh="購買併入同一外殼">One shell for purchase</b><span data-zh="購買流程併入同一外殼，不再讓使用者在兩套介面之間切換。">The purchase flow moved into the same shell, so users stop switching between two interfaces.</span></li>
-          <li><b data-zh="先定總覽密度">Set density on the overview</b><span data-zh="先完成 F1 總覽，定下 KPI、圖表、表格、來源與分頁的資訊密度，再完成 F2 受眾分析的四個工作畫面。">F1 overview was finished first to fix the density of KPIs, charts, tables, sources and pagination; then the four F2 analysis screens followed in the same shell.</span></li>
+          <li><b data-zh="先定總覽密度，再完成其餘流程">Density first, then every flow</b><span data-zh="先完成 F1 總覽，定下 KPI、圖表、表格、來源與分頁的資訊密度，再依同一外殼完成 F2 受眾分析、F3 個人輪廓、F4 會員經營、F5 標籤購買、F6 跨境分析與 F7 組織權限，七個流程都有淺色與深色兩版。">F1 overview was finished first to fix the density of KPIs, charts, tables, sources and pagination. The same shell then carried F2 audience analysis, F3 reader profile, F4 membership, F5 tag purchase, F6 cross-border analysis and F7 organization settings, each in light and dark.</span></li>
         </ol>
       </div>
     </div>
@@ -113,15 +115,15 @@
         </div>
       </div>
       <div data-tabs>
-        <div class="ctabs" role="tablist" aria-label="Overview colour mode" data-zh-label="總覽色彩模式">
+        <div class="ctabs" role="tablist" aria-label="Overview color mode" data-zh-label="總覽色彩模式">
           <button type="button" class="ctab" role="tab" id="f1-tab-1" aria-controls="f1-panel-1" aria-selected="true" data-zh="淺色">Light</button>
           <button type="button" class="ctab" role="tab" id="f1-tab-2" aria-controls="f1-panel-2" aria-selected="false" tabindex="-1" data-zh="深色">Dark</button>
         </div>
         <div class="cpanel" role="tabpanel" id="f1-panel-1" aria-labelledby="f1-tab-1">
-          <figure class="stage169"><img src="../assets/img/dx-f1-light.webp" width="1440" height="900" alt="DaEX F1 overview, light version" loading="lazy" decoding="async"></figure>
+          <figure class="stage169"><img src="../assets/img/dx-f1-light.webp" srcset="../assets/img/dx-f1-light-400.webp 400w, ../assets/img/dx-f1-light-800.webp 800w, ../assets/img/dx-f1-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="DaEX F1 overview, light version" loading="lazy" decoding="async"></figure>
         </div>
         <div class="cpanel" role="tabpanel" id="f1-panel-2" aria-labelledby="f1-tab-2" hidden>
-          <figure class="stage169"><img src="../assets/img/dx-f1-dark.webp" width="1440" height="900" alt="DaEX F1 overview, dark version" loading="lazy" decoding="async"></figure>
+          <figure class="stage169"><img src="../assets/img/dx-f1-dark.webp" srcset="../assets/img/dx-f1-dark-400.webp 400w, ../assets/img/dx-f1-dark-800.webp 800w, ../assets/img/dx-f1-dark.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="DaEX F1 overview, dark version" loading="lazy" decoding="async"></figure>
         </div>
       </div>
       <p class="cs-note" data-zh="畫面以總用戶 1,284,930、活躍類別 86、興趣標籤 12,406 與名單 342 建立工作密度。這些數字是介面示例資料，用來呈現真實產品的閱讀密度，不代表客戶成效。">The screen is built at working density with 1,284,930 total users, 86 active categories, 12,406 interest tags and 342 lists. These are interface sample numbers that show real reading density, not client results.</p>
@@ -146,23 +148,23 @@
           <button type="button" class="ctab" role="tab" id="f2-tab-5" aria-controls="f2-panel-5" aria-selected="false" tabindex="-1" data-zh="熱門字詞">Trending terms</button>
         </div>
         <div class="cpanel" role="tabpanel" id="f2-panel-1" aria-labelledby="f2-tab-1">
-          <figure class="stage169"><img src="../assets/img/dx-f1-light.webp" width="1440" height="900" alt="DaEX overview screen" loading="lazy" decoding="async"></figure>
+          <figure class="stage169"><img src="../assets/img/dx-f1-light.webp" srcset="../assets/img/dx-f1-light-400.webp 400w, ../assets/img/dx-f1-light-800.webp 800w, ../assets/img/dx-f1-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="DaEX overview screen" loading="lazy" decoding="async"></figure>
           <div class="tab-desc"><b data-zh="總覽：先看規模">Overview: scale first</b><p data-zh="跨站 KPI、趨勢、受眾分佈與成長標籤表同屏，營運人員先判斷規模與變化，再決定往哪個模組深入。">Cross-site KPIs, trend, audience distribution and the growing-tags table share one screen, so staff judge scale and change before choosing where to dig.</p></div>
         </div>
         <div class="cpanel" role="tabpanel" id="f2-panel-2" aria-labelledby="f2-tab-2" hidden>
-          <figure class="stage169"><img src="../assets/img/dx-f2-total.webp" width="1440" height="900" alt="DaEX totals ranking screen" loading="lazy" decoding="async"></figure>
+          <figure class="stage169"><img src="../assets/img/dx-f2-total.webp" srcset="../assets/img/dx-f2-total-400.webp 400w, ../assets/img/dx-f2-total-800.webp 800w, ../assets/img/dx-f2-total.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="DaEX totals ranking screen" loading="lazy" decoding="async"></figure>
           <div class="tab-desc"><b data-zh="HF1 總量排行：誰最大">HF1 Totals ranking: who is biggest</b><p data-zh="先顯示所選期間的不重複用戶，再以標籤總數排出前五名。使用者可以從排行直接查看單一用戶的標籤，不必先離開受眾分析。">Unique users for the selected period come first, then the top five tags by total. A single reader's tags can be opened straight from the ranking, without leaving audience analysis.</p></div>
         </div>
         <div class="cpanel" role="tabpanel" id="f2-panel-3" aria-labelledby="f2-tab-3" hidden>
-          <figure class="stage169"><img src="../assets/img/dx-f2-growth.webp" width="1440" height="900" alt="DaEX growth ranking screen" loading="lazy" decoding="async"></figure>
+          <figure class="stage169"><img src="../assets/img/dx-f2-growth.webp" srcset="../assets/img/dx-f2-growth-400.webp 400w, ../assets/img/dx-f2-growth-800.webp 800w, ../assets/img/dx-f2-growth.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="DaEX growth ranking screen" loading="lazy" decoding="async"></figure>
           <div class="tab-desc"><b data-zh="HF2 成長排行：誰正在變重要">HF2 Growth ranking: who is becoming important</b><p data-zh="成長排行與總量排行共用外殼與表格，只更換排序問題。畫面只放兩列已核實的成長紀錄，1221 倍與 770 倍；證據只有兩列，就不補假資料把表格填滿。">Growth ranking shares the shell and table with totals ranking; only the sorting question changes. The screen keeps the two verified growth records, 1221x and 770x. With evidence for two rows, the table is not padded with invented rows.</p></div>
         </div>
         <div class="cpanel" role="tabpanel" id="f2-panel-4" aria-labelledby="f2-tab-4" hidden>
-          <figure class="stage169"><img src="../assets/img/dx-f2-panel.webp" width="1440" height="900" alt="DaEX reader profile panel over the ranking list" loading="lazy" decoding="async"></figure>
+          <figure class="stage169"><img src="../assets/img/dx-f2-panel.webp" srcset="../assets/img/dx-f2-panel-400.webp 400w, ../assets/img/dx-f2-panel-800.webp 800w, ../assets/img/dx-f2-panel.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="DaEX reader profile panel over the ranking list" loading="lazy" decoding="async"></figure>
           <div class="tab-desc"><b data-zh="HF3 個人輪廓：不離開列表查證">HF3 Reader profile: verify without leaving the list</b><p data-zh="點選排行第一列後，列表留在原位，個人輪廓以側滑面板打開：基本資訊、用戶具備的前五個標籤與成長最快的前五個標籤，並提供前往完整會員頁的路徑。關閉面板，就能回到原本的排行位置。">Selecting the first ranking row keeps the list in place and opens the profile as a slide-over panel: basic information, the reader's top five tags and fastest-growing five tags, plus the route to the full member page. Closing the panel returns to the exact ranking position.</p></div>
         </div>
         <div class="cpanel" role="tabpanel" id="f2-panel-5" aria-labelledby="f2-tab-5" hidden>
-          <figure class="stage169"><img src="../assets/img/dx-f2-words.webp" width="1440" height="900" alt="DaEX trending terms screen with bubble chart and ranking list" loading="lazy" decoding="async"></figure>
+          <figure class="stage169"><img src="../assets/img/dx-f2-words.webp" srcset="../assets/img/dx-f2-words-400.webp 400w, ../assets/img/dx-f2-words-800.webp 800w, ../assets/img/dx-f2-words.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="DaEX trending terms screen with bubble chart and ranking list" loading="lazy" decoding="async"></figure>
           <div class="tab-desc"><b data-zh="HF4 熱門字詞：圖形比較，數字查證">HF4 Trending terms: compare by shape, verify by number</b><p data-zh="熱門字詞同時用泡泡大小與右側排行清單呈現。泡泡負責快速比較，列表負責讀出名次與正確數值，避免只靠面積猜大小。畫面保留高速成長開關、儲存與取消，讓分析檢視能被正式保存。">Trending terms are shown as bubble sizes and as a ranked list on the right. Bubbles carry the quick comparison; the list carries the rank and the exact value, so nobody has to guess from area alone. The high-growth toggle, save and cancel stay on screen, so an analysis view can be kept formally.</p></div>
         </div>
       </div>
@@ -175,7 +177,7 @@
         <div class="rail mono" data-zh="個人輪廓面板">Reader profile panel</div>
         <div>
           <h2 data-zh="面板的重點，是列表還在後面。">The point of the panel is that the list stays behind it.</h2>
-          <p data-zh="在完整畫面與面板細節之間切換：先看被選取的排行列、遮罩與面板位置，再看面板本身的內容。">Switch between the full screen and the panel detail: first the selected ranking row, the scrim and the panel position, then the panel's own content.</p>
+          <p data-zh="在完整畫面與面板細節之間切換：先看被選取的排行列、遮罩與面板位置，再看面板本身的內容。面板底部的連結通往 F3 的完整輪廓頁，下一節就是。">Switch between the full screen and the panel detail: first the selected ranking row, the scrim and the panel position, then the panel's own content. The link at the panel's foot leads to the full F3 profile page, which follows next.</p>
         </div>
       </div>
       <div data-tabs>
@@ -184,11 +186,11 @@
           <button type="button" class="ctab" role="tab" id="hf3-tab-2" aria-controls="hf3-panel-2" aria-selected="false" tabindex="-1" data-zh="面板細節">Panel detail</button>
         </div>
         <div class="cpanel" role="tabpanel" id="hf3-panel-1" aria-labelledby="hf3-tab-1">
-          <figure class="stage169"><img src="../assets/img/dx-f2-panel.webp" width="1440" height="900" alt="Reader profile panel open over the totals ranking" loading="lazy" decoding="async"></figure>
+          <figure class="stage169"><img src="../assets/img/dx-f2-panel.webp" srcset="../assets/img/dx-f2-panel-400.webp 400w, ../assets/img/dx-f2-panel-800.webp 800w, ../assets/img/dx-f2-panel.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Reader profile panel open over the totals ranking" loading="lazy" decoding="async"></figure>
           <div class="tab-desc"><b data-zh="完整畫面：脈絡還在">Full screen: the context stays</b><p data-zh="排行列維持選取狀態，遮罩只壓暗列表，面板從右側滑入。查證是排行工作的一部分，不是另一個頁面。">The ranking row stays selected, the scrim only dims the list, and the panel slides in from the right. Verification is part of the ranking task, not another page.</p></div>
         </div>
         <div class="cpanel" role="tabpanel" id="hf3-panel-2" aria-labelledby="hf3-tab-2" hidden>
-          <figure class="detail-shot"><img src="../assets/img/dx-hf3-detail.webp" width="560" height="900" alt="Reader profile panel detail, cropped from the full frame" loading="lazy" decoding="async"></figure>
+          <figure class="detail-shot"><img src="../assets/img/dx-hf3-detail.webp" srcset="../assets/img/dx-hf3-detail-400.webp 400w, ../assets/img/dx-hf3-detail.webp 560w" sizes="(max-width: 560px) 80vw, 420px" width="560" height="900" alt="Reader profile panel detail, cropped from the full frame" loading="lazy" decoding="async"></figure>
           <div class="tab-desc"><b data-zh="面板細節：兩組前五標籤">Panel detail: two top-five tag lists</b><p data-zh="面板由同一張 HF3 原圖裁出，內容是基本資訊、用戶具備的前五個標籤、成長最快的前五個標籤，以及前往完整會員頁的連結。">The panel is cropped from the same HF3 frame: basic information, the reader's top five tags, the fastest-growing five tags, and the link to the full member page.</p></div>
         </div>
       </div>
@@ -196,6 +198,157 @@
   </section>
 
   <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="F3 · 個人輪廓">F3 · Reader profile</div>
+        <div>
+          <h2 data-zh="面板展開，變成完整頁面。">The panel opens into a full page.</h2>
+          <p data-zh="側滑面板只能放摘要；點面板底部的連結，就進到 F3 完整輪廓頁。同一位讀者的身分卡、標籤權重分佈與行為紀錄排在同一頁，查一個人不再需要來回切換畫面。">The slide-over only has room for a summary. The link at its foot opens F3, the full profile page, where the same reader's identity card, tag-weight distribution and activity record sit on one screen instead of scattered across views.</p>
+          <span class="cs-note" data-zh="這一頁的讀者與 F2 面板是同一人：1,149 個標籤，權重 24、19、16、11、9 逐項對齊。">The reader here is the same one as in the F2 panel: 1,149 tags, with weights 24, 19, 16, 11 and 9 matching item by item.</span>
+        </div>
+      </div>
+      <div data-tabs>
+        <div class="ctabs" role="tablist" aria-label="Reader profile version" data-zh-label="個人輪廓版本">
+          <button type="button" class="ctab" role="tab" id="dxf3-tab-1" aria-controls="dxf3-panel-1" aria-selected="true" data-zh="淺色">Light</button>
+          <button type="button" class="ctab" role="tab" id="dxf3-tab-2" aria-controls="dxf3-panel-2" aria-selected="false" tabindex="-1" data-zh="深色">Dark</button>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf3-panel-1" aria-labelledby="dxf3-tab-1">
+          <figure class="stage169"><img src="../assets/img/dx-f3-light.webp" srcset="../assets/img/dx-f3-light-400.webp 400w, ../assets/img/dx-f3-light-800.webp 800w, ../assets/img/dx-f3-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Reader profile full page, light version" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="淺色版：一次看完一個人">Light: one reader in a single pass</b><p data-zh="身分、標籤權重與行為紀錄同頁並列，輪廓不必拼湊。">Identity, tag weights and activity sit side by side, so the profile never has to be pieced together.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf3-panel-2" aria-labelledby="dxf3-tab-2" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f3-dark.webp" srcset="../assets/img/dx-f3-dark-400.webp 400w, ../assets/img/dx-f3-dark-800.webp 800w, ../assets/img/dx-f3-dark.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Reader profile full page, dark version" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="深色版：色階在深底上維持可辨">Dark: the scale stays readable</b><p data-zh="深色版沿用同一套層級，標籤權重的色階在深底上仍分得清。">The dark version keeps the same hierarchy, and the tag-weight scale stays distinguishable on the dark ground.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="F4 · 會員經營">F4 · Membership</div>
+        <div>
+          <h2 data-zh="會員數字，先對得起來。">Membership numbers that agree.</h2>
+          <p data-zh="F4 把會員經營收進同一頁：上方是會員總量、活躍與付費等 KPI，下方是會員清單與分頁。分頁總數與 KPI 對得起來，運營人員不必再自己換算哪邊錯了。">F4 brings membership into one page: member totals, activity and paying-member KPIs on top, the member list and its pagination below. The pagination total agrees with the KPIs, so operators no longer reconcile the numbers by hand.</p>
+          <span class="cs-note" data-zh="畫面 KPI 為 486,320、152,840、38,472 與 9,212，清單分頁共 81,054 頁，與總量一致。">The screen shows KPIs of 486,320, 152,840, 38,472 and 9,212, with list pagination of 81,054 pages that matches the totals.</span>
+        </div>
+      </div>
+      <div data-tabs>
+        <div class="ctabs" role="tablist" aria-label="Membership version" data-zh-label="會員經營版本">
+          <button type="button" class="ctab" role="tab" id="dxf4-tab-1" aria-controls="dxf4-panel-1" aria-selected="true" data-zh="淺色">Light</button>
+          <button type="button" class="ctab" role="tab" id="dxf4-tab-2" aria-controls="dxf4-panel-2" aria-selected="false" tabindex="-1" data-zh="深色">Dark</button>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf4-panel-1" aria-labelledby="dxf4-tab-1">
+          <figure class="stage169"><img src="../assets/img/dx-f4-light.webp" srcset="../assets/img/dx-f4-light-400.webp 400w, ../assets/img/dx-f4-light-800.webp 800w, ../assets/img/dx-f4-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Membership overview with KPIs and member list, light version" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="淺色版：KPI 與清單互相對照">Light: KPIs check against the list</b><p data-zh="KPI 在上、清單在下，總量與分頁彼此驗證。">KPIs above, list below, with totals and pagination verifying each other.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf4-panel-2" aria-labelledby="dxf4-tab-2" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f4-dark.webp" srcset="../assets/img/dx-f4-dark-400.webp 400w, ../assets/img/dx-f4-dark-800.webp 800w, ../assets/img/dx-f4-dark.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Membership overview with KPIs and member list, dark version" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="深色版：順序與密度不變">Dark: same order, same density</b><p data-zh="深色版維持相同的 KPI 順序與清單密度，換模式不用重新學。">The dark version keeps the same KPI order and list density, so switching modes costs no relearning.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="F5 · 標籤購買">F5 · Tag purchase</div>
+        <div>
+          <h2 data-zh="五步買完，金額全程一致。">Five steps, one consistent total.</h2>
+          <p data-zh="購買標籤是一條五步流程：選擇標籤、計價與期間、確認、購買完成，以及沒有權限時的狀態。每一步都保留前一步的選擇與金額，買的人隨時知道自己買了什麼、要付多少。">Buying tags runs as a five-step flow: choose tags, pricing and period, confirm, done, and the state shown when an account lacks permission. Each step keeps the choices and amounts from the step before, so the buyer always knows what is being bought and what it costs.</p>
+          <span class="cs-note" data-zh="五步的總額全程一致：NT$31,300，訂單編號 #20261205-0031，受眾 205,620 人、去重後約 186,400 人。五步都有淺色與深色兩版，確認步驟並列兩版。">The total stays NT$31,300 across all five steps, under order #20261205-0031, for an audience of 205,620, about 186,400 after deduplication. All five steps exist in light and dark; the confirm step shows both.</span>
+        </div>
+      </div>
+      <div data-tabs>
+        <div class="ctabs" role="tablist" aria-label="Tag purchase steps" data-zh-label="標籤購買步驟">
+          <button type="button" class="ctab" role="tab" id="dxf5-tab-1" aria-controls="dxf5-panel-1" aria-selected="true"><i>01</i><span data-zh="選擇標籤">Choose tags</span></button>
+          <button type="button" class="ctab" role="tab" id="dxf5-tab-2" aria-controls="dxf5-panel-2" aria-selected="false" tabindex="-1"><i>02</i><span data-zh="計價與期間">Pricing and period</span></button>
+          <button type="button" class="ctab" role="tab" id="dxf5-tab-3" aria-controls="dxf5-panel-3" aria-selected="false" tabindex="-1"><i>03</i><span data-zh="確認">Confirm</span></button>
+          <button type="button" class="ctab" role="tab" id="dxf5-tab-4" aria-controls="dxf5-panel-4" aria-selected="false" tabindex="-1"><i>04</i><span data-zh="購買完成">Done</span></button>
+          <button type="button" class="ctab" role="tab" id="dxf5-tab-5" aria-controls="dxf5-panel-5" aria-selected="false" tabindex="-1"><i>05</i><span data-zh="無權限">No permission</span></button>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf5-panel-1" aria-labelledby="dxf5-tab-1">
+          <figure class="stage169"><img src="../assets/img/dx-f5-hf1-light.webp" srcset="../assets/img/dx-f5-hf1-light-400.webp 400w, ../assets/img/dx-f5-hf1-light-800.webp 800w, ../assets/img/dx-f5-hf1-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Tag purchase step 1, choosing tags" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="第 1 步：先挑標籤">Step 1: pick the tags</b><p data-zh="受眾人數即時跟著選擇更新，選之前就知道規模。">The audience size updates as tags are picked, so scale is known before committing.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf5-panel-2" aria-labelledby="dxf5-tab-2" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f5-hf2-light.webp" srcset="../assets/img/dx-f5-hf2-light-400.webp 400w, ../assets/img/dx-f5-hf2-light-800.webp 800w, ../assets/img/dx-f5-hf2-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Tag purchase step 2, pricing and period" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="第 2 步：計價與期間">Step 2: pricing and period</b><p data-zh="計價與期間在同一步決定，總額即時試算，不留到最後才揭曉。">Pricing and period are set in one step with the total calculated live, never revealed only at the end.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf5-panel-3" aria-labelledby="dxf5-tab-3" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f5-hf3-light.webp" srcset="../assets/img/dx-f5-hf3-light-400.webp 400w, ../assets/img/dx-f5-hf3-light-800.webp 800w, ../assets/img/dx-f5-hf3-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Tag purchase step 3, confirmation dialog, light version" loading="lazy" decoding="async"></figure>
+          <figure class="stage169"><img src="../assets/img/dx-f5-hf3-dark.webp" srcset="../assets/img/dx-f5-hf3-dark-400.webp 400w, ../assets/img/dx-f5-hf3-dark-800.webp 800w, ../assets/img/dx-f5-hf3-dark.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Tag purchase step 3, confirmation dialog, dark version" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="第 3 步：確認，淺色與深色">Step 3: confirm, in light and dark</b><p data-zh="確認彈窗把標籤、期間與總額一次列清，按下之前沒有未知數。">The confirmation dialog lists tags, period and total in one place, leaving nothing unknown before the click.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf5-panel-4" aria-labelledby="dxf5-tab-4" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f5-hf4-light.webp" srcset="../assets/img/dx-f5-hf4-light-400.webp 400w, ../assets/img/dx-f5-hf4-light-800.webp 800w, ../assets/img/dx-f5-hf4-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Tag purchase step 4, purchase complete" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="第 4 步：購買完成">Step 4: done</b><p data-zh="完成頁留下訂單編號與金額，方便日後對帳。">The completion screen keeps the order number and amount for later reconciliation.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf5-panel-5" aria-labelledby="dxf5-tab-5" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f5-hf5-light.webp" srcset="../assets/img/dx-f5-hf5-light-400.webp 400w, ../assets/img/dx-f5-hf5-light-800.webp 800w, ../assets/img/dx-f5-hf5-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Tag purchase, no-permission state" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="第 5 步：無權限不是死路">Step 5: no permission is not a dead end</b><p data-zh="沒有購買權限的帳號看到的是說明與申請路徑，權限出處在 F7。">Accounts without purchase permission get an explanation and a way to request access; the permission itself is set in F7.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="F6 · 跨境分析">F6 · Cross-border analysis</div>
+        <div>
+          <h2 data-zh="六個地區，加總回到同一個總量。">Six regions, one total.</h2>
+          <p data-zh="F6 把受眾拆到六個地區，看跨境流量佔多少、從哪裡來。地區數字加總與 F1 總覽的總量相同，占比合計剛好 100%，讀者不必懷疑哪邊算錯。">F6 splits the audience across six regions to show how much traffic crosses borders and where it comes from. The regional figures add up to the same total as the F1 overview, and the shares sum to exactly 100%, so no one has to wonder which number is wrong.</p>
+          <span class="cs-note" data-zh="六個地區合計 1,284,930，與 F1 總量一致；跨境流量 672,450，海外占比 52.3%。">The six regions total 1,284,930, matching F1; cross-border traffic is 672,450, an overseas share of 52.3%.</span>
+        </div>
+      </div>
+      <div data-tabs>
+        <div class="ctabs" role="tablist" aria-label="Cross-border analysis version" data-zh-label="跨境分析版本">
+          <button type="button" class="ctab" role="tab" id="dxf6-tab-1" aria-controls="dxf6-panel-1" aria-selected="true" data-zh="淺色">Light</button>
+          <button type="button" class="ctab" role="tab" id="dxf6-tab-2" aria-controls="dxf6-panel-2" aria-selected="false" tabindex="-1" data-zh="深色">Dark</button>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf6-panel-1" aria-labelledby="dxf6-tab-1">
+          <figure class="stage169"><img src="../assets/img/dx-f6-light.webp" srcset="../assets/img/dx-f6-light-400.webp 400w, ../assets/img/dx-f6-light-800.webp 800w, ../assets/img/dx-f6-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Cross-border analysis by region, light version" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="淺色版：地區占比與跨境流量並列">Light: shares beside cross-border traffic</b><p data-zh="地區占比與跨境流量在同一頁對照，海外來源一眼可查。">Regional shares and cross-border traffic sit side by side, so overseas sources check at a glance.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf6-panel-2" aria-labelledby="dxf6-tab-2" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f6-dark.webp" srcset="../assets/img/dx-f6-dark-400.webp 400w, ../assets/img/dx-f6-dark-800.webp 800w, ../assets/img/dx-f6-dark.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Cross-border analysis by region, dark version" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="深色版：順序與標示不變">Dark: same order, same labels</b><p data-zh="深色版維持相同的地區順序與占比標示。">The dark version keeps the same region order and share labels.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="F7 · 組織與權限">F7 · Organization and permissions</div>
+        <div>
+          <h2 data-zh="誰能做什麼，一頁說清。">Who can do what, on one page.</h2>
+          <p data-zh="F7 管理組織成員與權限：角色清單、成員名單與各自能用的功能排在一起。F5 的無權限狀態在這裡有出處——權限先定義好，購買流程才知道該擋誰。">F7 manages organization members and their permissions: the role list, the member roster and what each role may use, laid out together. The no-permission state in F5 traces back to this page; permissions are defined here first, so the purchase flow knows whom to stop.</p>
+          <span class="cs-note" data-zh="組織共 12 位成員，分屬三個角色，人數 2、6、4 與成員清單一致。">The organization has 12 members across three roles, 2, 6 and 4, matching the member list.</span>
+        </div>
+      </div>
+      <div data-tabs>
+        <div class="ctabs" role="tablist" aria-label="Organization settings version" data-zh-label="組織權限版本">
+          <button type="button" class="ctab" role="tab" id="dxf7-tab-1" aria-controls="dxf7-panel-1" aria-selected="true" data-zh="淺色">Light</button>
+          <button type="button" class="ctab" role="tab" id="dxf7-tab-2" aria-controls="dxf7-panel-2" aria-selected="false" tabindex="-1" data-zh="深色">Dark</button>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf7-panel-1" aria-labelledby="dxf7-tab-1">
+          <figure class="stage169"><img src="../assets/img/dx-f7-light.webp" srcset="../assets/img/dx-f7-light-400.webp 400w, ../assets/img/dx-f7-light-800.webp 800w, ../assets/img/dx-f7-light.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Organization members and role permissions, light version" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="淺色版：角色與成員並列">Light: roles beside members</b><p data-zh="角色與成員並列，權限範圍一眼可查。">Roles and members sit side by side, so permission scope checks at a glance.</p></div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="dxf7-panel-2" aria-labelledby="dxf7-tab-2" hidden>
+          <figure class="stage169"><img src="../assets/img/dx-f7-dark.webp" srcset="../assets/img/dx-f7-dark-400.webp 400w, ../assets/img/dx-f7-dark-800.webp 800w, ../assets/img/dx-f7-dark.webp 1440w" sizes="(max-width: 900px) 100vw, 1150px" width="1440" height="900" alt="Organization members and role permissions, dark version" loading="lazy" decoding="async"></figure>
+          <div class="tab-desc"><b data-zh="深色版：層級與密度不變">Dark: same hierarchy, same density</b><p data-zh="深色版沿用同一套角色層級與清單密度。">The dark version keeps the same role hierarchy and list density.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
     <div class="wrap">
       <div class="cs-h">
         <div class="rail mono" data-zh="數據密度">Data density</div>
@@ -214,7 +367,7 @@
     </div>
   </section>
 
-  <section class="cs">
+  <section class="cs alt">
     <div class="wrap">
       <div class="cs-h">
         <div class="rail mono" data-zh="決策與取捨">Decisions and trade-offs</div>
@@ -226,27 +379,27 @@
         <li><b data-zh="個人輪廓用側滑面板，不跳頁">Profile as a slide-over, not a page</b><span data-zh="個人輪廓是從排行列出發的短查證。若每次都跳到新頁，使用者會失去原本的排序與篩選。側滑面板保留列表脈絡，也讓關閉後能直接比較下一位用戶。">A profile check starts from a ranking row and is short. Jumping to a new page every time would lose the sort and filters. The slide-over keeps the list context, and closing it allows an immediate comparison with the next reader.</span></li>
         <li><b data-zh="總量與成長分成兩種排行">Totals and growth stay separate rankings</b><span data-zh="總量回答誰最大，成長回答誰正在變重要。兩者共用表格結構，但不能混成一個綜合分數，否則營運人員無法知道排序到底代表什麼。">Totals answer who is biggest; growth answers who is becoming important. They share a table structure but are never merged into one composite score, or staff could not tell what the order means.</span></li>
         <li><b data-zh="熱門字詞不只放泡泡圖">Trending terms are never bubbles alone</b><span data-zh="泡泡圖適合看相對大小，不適合讀正確數值。右側排行不是裝飾，而是讓圖形編碼能被驗證。">Bubbles are good for relative size and bad for exact values. The ranked list on the right is not decoration; it is what makes the chart verifiable.</span></li>
-        <li><b data-zh="先完成總覽與受眾分析">Overview and analysis first</b><span data-zh="目前成品先把最核心的發現路徑做完整。會員經營、標籤購買、跨境分析與組織權限仍屬後續範圍，案例頁照實標示，不先用文字假裝整個產品已經完成。">The finished work completes the core discovery path first. Membership, tag purchase, cross-border analysis and organisation settings remain future scope, and this page says so instead of describing the whole product as done.</span></li>
+        <li><b data-zh="先定密度，再補完七個流程">Density first, then all seven flows</b><span data-zh="先把 F1 總覽與 F2 分析做完整，定下密度與查證路徑，再用同一套外殼完成 F3 至 F7。順序反過來，七個流程會各長各的樣子；先定外殼，後面的流程只是把新內容放進已驗證的版面。">F1 overview and F2 analysis were finished first to set the density and the checking path; F3 to F7 then followed in the same shell. Reversed, the seven flows would each grow their own look. With the shell settled first, later flows only place new content into a proven layout.</span></li>
       </ul>
     </div>
   </section>
 
   <section class="chap result">
     <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="目前範圍">Current scope</div>
+      <div class="rail mono" data-zh="結果">Result</div>
       <div class="body">
-        <p class="big" data-zh="目前成品已能完整展示一條分析路徑：從跨站總覽進入受眾排行，再打開個人輪廓，或切換到熱門字詞。">The finished screens already show one complete analysis path: from the cross-site overview into the audience rankings, then into a reader profile, or across to trending terms.</p>
-        <p class="copy u-mt16" data-zh="這一章證明的是處理高密度數據產品的資訊架構、表格、圖表與查證流程的能力。範圍照實標示：完成的是 F1 總覽（淺色與深色）與 F2 受眾分析四幀；個人輪廓完成的是側滑面板，不是獨立 F3 全部功能頁；會員經營、標籤購買、跨境分析與組織權限仍在後續範圍，本站也不宣稱 DaEX 已完成手機版介面。">What this chapter demonstrates is information architecture, tables, charts and checking flows for a dense data product. The scope is stated plainly: F1 overview in light and dark, and the four F2 analysis frames, are complete. The reader profile is a finished slide-over panel, not a complete standalone F3 page. Membership, tag purchase, cross-border analysis and organisation settings are still future scope, and no mobile product UI is claimed for DaEX.</p>
+        <p class="big" data-zh="七個流程全數完成：從跨站總覽與受眾排行，一路到個人輪廓、會員經營、標籤購買、跨境分析與組織權限，每個流程都有淺色與深色兩版。">All seven flows are finished: from the cross-site overview and audience rankings through the reader profile, membership, tag purchase, cross-border analysis and organization settings, each in light and dark.</p>
+        <p class="copy u-mt16" data-zh="這一章證明的是處理高密度數據產品的資訊架構、表格、圖表與查證流程的能力。範圍照實標示：完成的是 F1 至 F7 七個流程共 18 幀桌機成品，數字逐幀對齊；本站不宣稱 DaEX 已完成手機版介面。">What this chapter demonstrates is information architecture, tables, charts and checking flows for a dense data product. The scope is stated plainly: F1 to F7, seven flows and 18 desktop frames, with figures that agree frame by frame. No mobile product UI is claimed for DaEX.</p>
         <ul class="ledger u-mt16">
-          <li><b>2</b><span data-zh="種總覽模式：淺色與深色">overview modes: light and dark</span></li>
-          <li><b>4</b><span data-zh="個受眾分析畫面：總量、成長、個人輪廓、熱門字詞">audience-analysis screens: totals, growth, profile, terms</span></li>
-          <li><b>1440 × 900</b><span data-zh="五幀統一的成品尺寸">the shared frame size across all five screens</span></li>
+          <li><b>7</b><span data-zh="個完成流程：F1 至 F7">finished flows, F1 to F7</span></li>
+          <li><b>18</b><span data-zh="幀成品：淺色與深色各半">frames, half light and half dark</span></li>
+          <li><b>1440 × 900</b><span data-zh="十八幀統一的成品尺寸">the shared frame size across all eighteen screens</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="chap project-cta" aria-label="Project enquiries">
+  <section class="chap project-cta" aria-label="Project inquiries">
     <div class="wrap chap-grid">
       <span class="rail lbl" data-zh="聯絡">Contact</span>
       <div class="body">

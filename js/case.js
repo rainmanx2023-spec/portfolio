@@ -68,7 +68,9 @@
         }
       }
       img.alt = alt || '';
-      devBtns.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.device === device)));
+      const set = device === 'd' ? b.dataset.setD : b.dataset.setM;
+      if (set) img.srcset = set;
+      devBtns.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.device === device)));
       if (fullBtn) fullBtn.dataset.target = device === 'd' ? b.dataset.fullD : b.dataset.fullM;
     };
     btns.forEach((b, i) => {

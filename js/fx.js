@@ -65,6 +65,10 @@
     const wrap = (txt) => {
       const frag = d.createDocumentFragment();
       const parts = cjk.test(txt) ? txt.match(/[^，。、；：！？）」』》〉,.;:!?)]?[，。、；：！？）」』》〉,.;:!?)]*/gu) || [txt] : txt.split(/(\s+)/);   // zh: keep closing punctuation with its character
+      // bind a trailing punctuation unit to the character before it, so a full stop never hangs alone on the next line
+      if (cjk.test(txt) && parts.length > 1 && /[，。、；：！？）」』》〉,.;:!?)]$/.test(parts[parts.length - 1])) {
+        parts[parts.length - 2] += parts.pop();
+      }
       parts.forEach((p) => {
         if (!p) return;
         if (/^\s+$/.test(p)) { frag.appendChild(d.createTextNode(' ')); return; }
@@ -126,35 +130,31 @@
     shots.forEach((f) => { f.dataset.total = String(shots.length).padStart(2, '0'); });
   });
 
-  /* ---------- hero: tilted real screens, pointer and scroll ---------- */
+  /* ---------- hero: one complete screen at a time, switched by buttons ---------- */
   const stage = $('#hero-stage');
-  const hero = $('.hero');
-  if (stage && hero) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, sy = 0, raf = 0, visible = true;
-    const apply = () => {
-      stage.style.setProperty('--px', cx.toFixed(3));
-      stage.style.setProperty('--py', cy.toFixed(3));
-      stage.style.setProperty('--sy', sy.toFixed(1));
-    };
-    const loop = () => {
-      cx += (tx - cx) * 0.1; cy += (ty - cy) * 0.1;
-      apply();
-      raf = (!halted && visible && !d.hidden && (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002)) ? requestAnimationFrame(loop) : 0;
-    };
-    const wake = () => { if (halted) return; if (!raf && visible && !d.hidden) raf = requestAnimationFrame(loop); };
-    const onScroll = () => { if (halted) return; sy = clamp(scrollY, 0, 900); apply(); };
-    if (fine && !isStatic) {
-      addEventListener('scroll', onScroll, { passive: true });
-      hero.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const r = hero.getBoundingClientRect();
-        tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-        wake();
-      }, { passive: true });
-      hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; wake(); });
-      new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) wake(); }).observe(hero);
-      onScroll();
+  if (stage) {
+    const slides = $$('.hero-screen img', stage);
+    const btns = $$('.hero-ctl [data-slide]', stage);
+    if (slides.length && btns.length) {
+      let cur = 0, timer = 0, touched = false;
+      const show = (i) => {
+        cur = (i + slides.length) % slides.length;
+        slides.forEach((s, j) => s.classList.toggle('on', j === cur));
+        btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === cur)));
+      };
+      const stop = () => { if (timer) { clearInterval(timer); timer = 0; } };
+      const play = () => {
+        stop();
+        if (touched || reduce || isStatic || halted || d.hidden) return;
+        timer = setInterval(() => { if (halted) { stop(); return; } show(cur + 1); }, 6000);
+      };
+      btns.forEach((b, j) => b.addEventListener('click', () => { touched = true; stop(); show(j); }));
+      stage.addEventListener('pointerenter', stop);
+      stage.addEventListener('pointerleave', play);
+      stage.addEventListener('focusin', stop);
+      d.addEventListener('visibilitychange', () => { if (d.hidden) stop(); else play(); });
+      show(0);
+      play();
     }
-
   }
 })();
