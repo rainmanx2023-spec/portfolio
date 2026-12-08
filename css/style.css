@@ -623,3 +623,13 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .hero-cap{margin-top:12px}
 .ja-notice{margin-top:16px;color:var(--mute);font-size:var(--fs-small);border-left:2px solid var(--accent);padding-left:12px}
 html[lang="zh-Hant"] body,html[lang="ja"] body{line-height:1.75}
+
+/* ---------- skills (2026-12-09 canonical AI terminology update) ---------- */
+.skills-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-6) clamp(24px,4vw,64px);margin-top:clamp(32px,4vw,48px)}
+.skill-group h3{margin-bottom:var(--sp-2)}
+.skill-list li{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) 0;box-shadow:inset 0 -1px 0 var(--line);color:var(--text);font-size:var(--fs-body);line-height:1.5}
+.skill-list li::before{content:"";width:8px;height:8px;flex:none;background:var(--accent)}
+.skill-tools-block{margin-top:var(--sp-8)}
+.skills-tools{margin-top:var(--sp-2);color:var(--text);line-height:1.65}
+.skills-boundary{margin-top:var(--sp-6);max-width:68ch;color:var(--mute);line-height:1.65}
+@media (max-width:760px){.skills-grid{grid-template-columns:1fr}}
