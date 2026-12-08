@@ -29,7 +29,7 @@
   let started = false;
   const start = () => { if (!started) { started = true; requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready'))); } };
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(start);
-  setTimeout(start, 1200);
+  setTimeout(start, 600);
 
   /* ---------- chrome: grain and hairline grid ---------- */
   const mk = (tag, cls, txt) => { const e = d.createElement(tag); e.className = cls; if (txt) e.textContent = txt; d.body.appendChild(e); e.setAttribute('aria-hidden', 'true'); return e; };
@@ -86,7 +86,7 @@
     const lab = el.cloneNode(true); $$('br', lab).forEach((b) => b.replaceWith(' '));
     el.setAttribute('aria-label', lab.textContent.replace(/\s+/g, ' ').trim());
   };
-  const titles = () => [$('.hero-h'), $('h1.c-title'), $('.giant')].forEach(splitTitle);
+  const titles = () => [$('.hero-h')].forEach(splitTitle);   // case titles + giants use the CSS whole-line fade instead (P1-2)
   titles();
   d.addEventListener('langchange', titles);
 

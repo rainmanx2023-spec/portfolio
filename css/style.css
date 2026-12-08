@@ -131,9 +131,10 @@ img.wide{border-radius:var(--r-flat)}
 
 /* ---------- hero: 7/5, screens break the right edge ---------- */
 .hero{position:relative;padding:calc(var(--hdr) + clamp(32px,5vw,72px)) 0 clamp(40px,5vw,72px);overflow-x:clip}
-.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,64px);align-items:center}
-.hero-h{font-size:var(--fs-display);max-width:11em}
-html[lang="zh-Hant"] .hero-h{font-size:var(--fs-stat);max-width:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:64px;align-items:center}
+.hero-copy{min-width:0}
+@media (min-width:1280px){.hero-grid{grid-template-columns:minmax(0,1fr) 380px}}
+.hero-h{font-size:clamp(44px,5.2vw,80px);max-width:7.2em}
 .lead{margin-top:clamp(20px,2.6vw,32px);max-width:34em;color:var(--mute);font-size:var(--fs-lead);line-height:1.7}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:clamp(24px,2.8vw,36px)}
 .hero-cap{margin-top:clamp(28px,3vw,40px)}
@@ -148,9 +149,8 @@ html[lang="zh-Hant"] .hero-h{font-size:var(--fs-stat);max-width:none}
   .hero-grid{grid-template-columns:1fr}
   .hero-stage{margin-top:clamp(32px,6vw,48px)}
   .hero-screen{height:564px}
-  .hero-h{font-size:var(--fs-hero-m)}
-  html[lang="zh-Hant"] .hero-h{font-size:var(--fs-num)}
-}
+  .hero-h{font-size:clamp(40px,9vw,64px)}
+  }
 
 /* ---------- sections ---------- */
 .sec{position:relative;padding-block:clamp(72px,10vw,152px)}
@@ -317,6 +317,9 @@ html.lenis,html.lenis body{height:auto}
 .js:not(.ready) .hero-screen{opacity:1}
 .js.ready .hero-screen{animation:hp-in var(--t-slow) var(--ease-sig)}
 @keyframes hp-in{from{translate:0 24px}}
+/* case titles + giant footers: whole-line fade-in 400ms, no word split (P1-2) */
+.js .c-title,.js .giant{opacity:0;transform:translateY(8px);transition:opacity 400ms cubic-bezier(.16,1,.3,1),transform 400ms cubic-bezier(.16,1,.3,1)}
+.js.ready .c-title,.js.ready .giant{opacity:1;transform:none}
 /* section signatures run only once fx.js has started (html.fx); without script everything is visible */
 .fx [data-sig="work"] .work-row{opacity:0;translate:0 24px;transition:opacity var(--t-slow) var(--ease-sig),translate var(--t-slow) var(--ease-sig)}
 .fx [data-sig="work"].seen .work-row{opacity:1;translate:none}
@@ -341,13 +344,13 @@ html.lenis,html.lenis body{height:auto}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important}
   ::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation:none!important}
-  .js .wi,.js .hero .lead,.js .hero-cta,.js .hero-cap,.fx [data-sig] .work-row,.js .mk{transform:none!important;translate:none!important;opacity:1!important}
+  .js .wi,.js .hero .lead,.js .hero-cta,.js .hero-cap,.fx [data-sig] .work-row,.js .mk,.js .c-title,.js .giant{transform:none!important;translate:none!important;opacity:1!important}
   .js .hero-screen{animation:none!important;opacity:1}
   .hero-screen img{transition:none}
   .fx.ready .giant .wi{opacity:1;translate:none}
   .fx [data-sig="services"] .svc>li::after{transform:none}
 }
-html.static .wi,html.static .hero .lead,html.static .hero-cta,html.static .hero-cap,html.static [data-sig] .work-row,html.static .mk,html.static .giant .wi{transform:none!important;translate:none!important;opacity:1!important;transition:none!important}
+html.static .wi,html.static .hero .lead,html.static .hero-cta,html.static .hero-cap,html.static [data-sig] .work-row,html.static .mk,html.static .giant .wi,html.static .c-title,html.static .giant{transform:none!important;translate:none!important;opacity:1!important;transition:none!important}
 html.static .hero-screen{animation:none!important;opacity:1!important}
 html.static [data-sig="services"] .svc>li::after{transform:none}
 html.static .steps li::before{transform:none;opacity:1}
@@ -552,7 +555,7 @@ figure.ph{margin:0}
 
 /* Dual-track P0 additions */
 html[lang="ja"] body{font-family:var(--sans-ja)}
-html[lang="ja"] .hero-h{font-size:var(--fs-hero);max-width:8em;line-height:1.08}
+
 .hero-name{color:var(--accent-text);margin-bottom:16px}
 .hero-status{color:var(--mute);max-width:58ch;margin-top:16px;font-size:var(--fs-body);line-height:1.65}
 .freelance-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
@@ -574,7 +577,7 @@ html[lang="ja"] .hero-h{font-size:var(--fs-hero);max-width:8em;line-height:1.08}
 .sec-secondary .sec-h .display{font-size:var(--fs-h1sm)}
 .sec-secondary{padding-top:clamp(48px,6vw,80px)}
 @media (max-width:980px){.about-grid{grid-template-columns:1fr}.recruiter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.about-facts>div{grid-template-columns:1fr;gap:8px}.recruiter-grid{grid-template-columns:1fr}.freelance-strip-in{align-items:flex-start;flex-direction:column}html[lang="ja"] .hero-h{font-size:var(--fs-case-h1)}}
+@media (max-width:620px){.about-facts>div{grid-template-columns:1fr;gap:8px}.recruiter-grid{grid-template-columns:1fr}.freelance-strip-in{align-items:flex-start;flex-direction:column}}
 
 .chap-nav{display:flex;flex-wrap:wrap;gap:8px clamp(24px,3vw,48px);padding-top:8px;padding-bottom:20px;box-shadow:inset 0 -1px 0 var(--line)}
 .chap-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:none}
