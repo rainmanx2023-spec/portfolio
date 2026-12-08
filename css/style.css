@@ -114,6 +114,13 @@ html[lang="zh-Hant"] .display{font-weight:500;letter-spacing:0;line-height:1.15}
 }
 .work-row:focus-visible::before{transform:scaleX(1)}
 .work-row:focus-visible .w-name{transform:translateX(10px)}
+/* component focus states mirror hover (P3-1) */
+.btn:focus-visible{background:var(--accent);color:var(--on-accent)}
+.next-case:focus-visible .next-title{color:var(--accent)}
+.mail:focus-visible::after{transform:scaleX(1)}
+.ctab:focus-visible{color:var(--text)}
+.nav a:focus-visible,.lang button:focus-visible,.crumb a:focus-visible,.foot a:focus-visible{color:var(--text)}
+.tlink:focus-visible{text-decoration-color:currentColor}
 
 /* ---------- texture ---------- */
 main{position:relative;z-index:1}
@@ -173,7 +180,7 @@ img.wide{border-radius:var(--r-flat)}
 .work-row.static .w-name{transform:none!important}
 .work-slot{position:sticky;top:calc(var(--hdr) + 32px);margin-top:clamp(24px,2.8vw,36px);aspect-ratio:4/5;background:var(--surface);overflow:hidden;box-shadow:var(--shadow-panel);border:1px solid transparent}
 .work-slot img{position:absolute;left:50%;top:50%;width:auto;height:auto;max-width:84%;max-height:88%;translate:-50% -50%;opacity:0;transform:translateY(16px) scale(.985);transition:opacity var(--t-exit) var(--ease-in),transform var(--t-exit) var(--ease-in)}
-.work-slot[data-active="0"] img:nth-child(1),.work-slot[data-active="1"] img:nth-child(2),.work-slot[data-active="2"] img:nth-child(3){opacity:1;transform:none;transition:opacity var(--t-enter) var(--ease-out),transform var(--t-enter) var(--ease-out)}
+.work-slot[data-active="0"] img:nth-child(1),.work-slot[data-active="1"] img:nth-child(2),.work-slot[data-active="2"] img:nth-child(3){opacity:1;transform:none;transition:opacity var(--t-fast) var(--ease-out),transform var(--t-enter) var(--ease-out)}
 @media (max-width:980px),(hover:none){
   .work-split{grid-template-columns:1fr}
   .work-slot{display:none}
@@ -469,8 +476,8 @@ figure.ph{margin:0}
 
 /* ---------- site update 2026: Vantage rebuild + DaEX ---------- */
 /* work slot: fourth preview (DaEX) */
-.work-slot[data-active="3"] img:nth-child(4){opacity:1;transform:none;transition:opacity var(--t-enter) var(--ease-out),transform var(--t-enter) var(--ease-out)}
-.work-slot[data-active="4"] img:nth-child(5){opacity:1;transform:none;transition:opacity var(--t-enter) var(--ease-out),transform var(--t-enter) var(--ease-out)}
+.work-slot[data-active="3"] img:nth-child(4){opacity:1;transform:none;transition:opacity var(--t-fast) var(--ease-out),transform var(--t-enter) var(--ease-out)}
+.work-slot[data-active="4"] img:nth-child(5){opacity:1;transform:none;transition:opacity var(--t-fast) var(--ease-out),transform var(--t-enter) var(--ease-out)}
 .fx [data-sig="work"].seen li:nth-child(5) .work-row{transition-delay:200ms}
 /* Vantage 2026 token swatches */
 .sw-D43D14{--sw:#D43D14}.sw-034854{--sw:#034854}.sw-E2E2E2{--sw:#E2E2E2}.sw-6B7A80{--sw:#6B7A80}
