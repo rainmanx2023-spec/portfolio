@@ -95,7 +95,7 @@ html[lang="zh-Hant"] .display{font-weight:500;letter-spacing:0;line-height:1.15}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent;color:var(--text);border-color:transparent;box-shadow:inset 0 0 0 1px var(--line-strong)}
 .tlink{position:relative;min-height:44px;display:inline-flex;align-items:center;width:fit-content;color:var(--mute);transition:color var(--t-fast) var(--ease-ui),transform var(--t-fast) var(--ease-ui)}
-.tlink{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent)}
+.tlink{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:currentColor}
 .behance-links{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:20px}
 .behance-links .tlink{text-decoration-color:currentColor;text-wrap:balance}
 .behance-links .tlink.primary{color:var(--text);gap:12px;text-wrap:pretty}
@@ -614,7 +614,7 @@ html[lang="ja"] body{font-family:var(--sans-ja)}
 /* a11y repairs 2026-12-08 */
 img:focus-visible,.m-scroll img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .ctab:focus-visible,.hero-ctl .ctab:focus-visible{box-shadow:0 0 0 4px var(--focus-halo)}
-@media (max-width:760px){html{scroll-padding-bottom:calc(52px + env(safe-area-inset-bottom) + 16px)}}
+@media (max-width:860px){html{scroll-padding-bottom:calc(52px + env(safe-area-inset-bottom) + 16px)}}
 @media (forced-colors:active){.ctab,.btn,.m-scroll{border:1px solid ButtonText}.ctab[aria-selected="true"],.ctab[aria-pressed="true"]{border-color:Highlight;box-shadow:none}.btn.ghost{border-color:ButtonText}}
 .c-sub{margin-bottom:20px}
 .flow-steps{align-items:start}
