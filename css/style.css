@@ -96,6 +96,14 @@ html[lang="zh-Hant"] .display{font-weight:500;letter-spacing:0;line-height:1.15}
 .btn.ghost{background:transparent;color:var(--text);border-color:transparent;box-shadow:inset 0 0 0 1px var(--line-strong)}
 .tlink{position:relative;min-height:44px;display:inline-flex;align-items:center;width:fit-content;color:var(--mute);transition:color var(--t-fast) var(--ease-ui),transform var(--t-fast) var(--ease-ui)}
 .tlink{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent)}
+.behance-links{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:20px}
+.behance-links .tlink{text-decoration-color:currentColor;text-wrap:balance}
+.behance-links .tlink.primary{color:var(--text);gap:12px;text-wrap:pretty}
+.behance-links .tlink.primary>span:first-child{min-width:0}
+@media (max-width:360px){.behance-links .tlink.primary>span:first-child{max-inline-size:11.25em}html[lang="ja"] .behance-links .tlink.primary>span:first-child{max-inline-size:10.625em}}
+@media (max-width:370px){html[lang="zh-Hant"] .behance-links .tlink.primary>span:first-child{max-inline-size:10.5625em}}
+@media (hover:hover){.behance-links .tlink:hover{text-decoration-thickness:2px}}
+.behance-links .tlink:focus-visible{text-decoration-thickness:2px}
 
 /* every hover lives behind a real pointer, so touch never keeps a stuck state */
 @media (hover:hover) and (pointer:fine){
