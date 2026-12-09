@@ -1,4 +1,4 @@
-/* v12 motion layer: Lenis smooth scroll on desktop, hairline grid and grain, title reveals, section signatures, tilted real screens. No cursor, no corner readouts.
+/* motion layer: Lenis smooth scroll on desktop, grain, title reveal, tilted real screens. No cursor, no corner readouts.
    Rules: every loop is event-driven and stops when nothing is moving (idle = 0 frames); nothing runs while the tab is hidden;
    reduced-motion, touch and small screens get static states. No WebGL. */
 (() => {
@@ -34,7 +34,6 @@
   /* ---------- chrome: grain and hairline grid ---------- */
   const mk = (tag, cls, txt) => { const e = d.createElement(tag); e.className = cls; if (txt) e.textContent = txt; d.body.appendChild(e); e.setAttribute('aria-hidden', 'true'); return e; };
   mk('div', 'grain');
-  const grid = mk('div', 'vgrid'); const gin = d.createElement('div'); for (let i = 0; i < 4; i++) gin.appendChild(d.createElement('i')); grid.appendChild(gin);
 
   /* ---------- smooth scroll: Lenis 1.3.4 (MIT, vendored, read through: no network, eval or storage calls) ---------- */
   let lenis = null, lenisRaf = 0, lenisIdle = 0;
@@ -46,7 +45,7 @@
   };
   const lenisWake = () => { if (lenis && !lenisRaf && !d.hidden) { lenisIdle = performance.now(); lenisRaf = requestAnimationFrame(lenisTick); } };
   if (window.Lenis && fine && wide && !isStatic) {
-    lenis = new Lenis({ duration: 0.8, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: true });
+    lenis = new Lenis({ duration: 0.5, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: true });
     ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll', 'resize', 'hashchange'].forEach((ev) => addEventListener(ev, lenisWake, { passive: true }));
     d.addEventListener('visibilitychange', () => { if (d.hidden) { cancelAnimationFrame(lenisRaf); lenisRaf = 0; } else lenisWake(); });
     addEventListener('pagehide', () => { cancelAnimationFrame(lenisRaf); lenisRaf = 0; lenis.destroy(); lenis = null; });
@@ -101,29 +100,6 @@
     });
   }
 
-  /* ---------- section signatures: each section plays its own entrance once (.seen) ---------- */
-  const sigs = $$('[data-sig]');
-  if (reduce || isStatic || !('IntersectionObserver' in window)) sigs.forEach((s) => s.classList.add('seen'));
-  else {
-    const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); so.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
-    sigs.forEach((s) => so.observe(s));
-  }
-
-  /* ---------- masked reveals on the way down: each block opens once, 600ms ---------- */
-  if (!reduce && !isStatic && 'IntersectionObserver' in window) {
-    const blocks = $$('.c-stage, .screen-shot, .chap .big, .decs > li, .ledger, .trio');
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const el = e.target; io.unobserve(el); el.classList.add('in');
-      setTimeout(() => el.classList.remove('mk', 'in'), 900);   // clip-path off again afterwards, so nothing stays clipped
-    }), { rootMargin: '0px 0px -6% 0px', threshold: 0 });
-    blocks.forEach((el) => {
-      if (el.getBoundingClientRect().top < innerHeight * 0.9) return;   // already on screen at load: no mask
-      el.style.setProperty('--k', String(Array.from(el.parentElement.children).indexOf(el) % 4));
-      el.classList.add('mk'); io.observe(el);
-    });
-  }
-
   /* ---------- case pages: a running total for the single-screen numbers ---------- */
   $$('.screen-stack').forEach((st) => {
     const shots = $$('.screen-shot', st);
@@ -160,7 +136,11 @@
       };
       btns.forEach((b, j) => b.addEventListener('click', () => { touched = true; stop(); show(j); }));
       const pauseBtn = $('#hero-pause');
-      if (pauseBtn) pauseBtn.addEventListener('click', () => { userPaused = !userPaused; pauseBtn.setAttribute('aria-pressed', String(userPaused)); d.dispatchEvent(new CustomEvent('heropause', { detail: userPaused })); if (userPaused) stop(); else play(); });
+      const pauseLabels = { en: ['Pause motion', 'Resume motion'], zh: ['暫停動態', '繼續動態'], ja: ['動きを止める', '動きを再開する'] };
+      const applyPauseLabel = () => { if (!pauseBtn) return; const cur = (d.documentElement.lang || 'en').slice(0, 2); const key = pauseLabels[cur] ? cur : 'en'; pauseBtn.textContent = pauseLabels[key][userPaused ? 1 : 0]; pauseBtn.dataset.zh = pauseLabels.zh[userPaused ? 1 : 0]; pauseBtn.dataset.ja = pauseLabels.ja[userPaused ? 1 : 0]; };
+      new MutationObserver(applyPauseLabel).observe(d.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      d.addEventListener('langchange', applyPauseLabel);
+      if (pauseBtn) pauseBtn.addEventListener('click', () => { userPaused = !userPaused; pauseBtn.setAttribute('aria-pressed', String(userPaused)); applyPauseLabel(); d.dispatchEvent(new CustomEvent('heropause', { detail: userPaused })); if (userPaused) stop(); else play(); });
       stage.addEventListener('pointerenter', stop);
       stage.addEventListener('pointerleave', play);
       stage.addEventListener('focusin', stop);
@@ -171,37 +151,18 @@
   }
 })();
 
-/* ---------- P1 signature: hero drift on scroll + JST clock ---------- */
+/* ---------- JST clock ---------- */
 (() => {
   'use strict';
   const d = document;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const isStatic = d.documentElement.classList.contains('static');
-  // hero drift: transform-only, stops when scroll stops, off for reduced-motion/touch/narrow
-  const stage = d.querySelector('#hero-stage .hero-screen, #hero-stage');
-  if (stage && !reduce && !isStatic && fine && innerWidth > 1024) {
-    let raf = 0, lastY = -1;
-    const tick = () => {
-      raf = 0;
-      if (d.hidden) return;
-      const y = scrollY;
-      if (y === lastY) return;
-      lastY = y;
-      const p = Math.min(1, Math.max(0, y / 600));
-      stage.style.transform = 'translateY(' + (-12 * p).toFixed(2) + 'px)';
-      raf = requestAnimationFrame(tick);
-    };
-    const wake = () => { if (!raf && !d.hidden) raf = requestAnimationFrame(tick); };
-    addEventListener('scroll', wake, { passive: true });
-    d.addEventListener('visibilitychange', () => { if (!d.hidden) wake(); });
-    wake();
-  }
   // JST clock in footer
   const clocks = d.querySelectorAll('.jst-clock');
   if (clocks.length) {
     const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false });
-    const paint = () => { if (d.hidden) return; const s = ' · ' + fmt.format(new Date()); clocks.forEach((c) => { c.textContent = s; }); };
+    const paint = () => { if (d.hidden) return; const s = ' ' + fmt.format(new Date()); clocks.forEach((c) => { c.textContent = s; }); };
     paint();
     setInterval(paint, 30000);
     d.addEventListener('visibilitychange', paint);

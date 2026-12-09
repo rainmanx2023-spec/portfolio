@@ -35,7 +35,7 @@
       el.setAttribute('aria-label', lang === 'zh' ? (el.dataset.zhLabel || el.dataset.enLabel) : lang === 'ja' ? (el.dataset.jaLabel || el.dataset.enLabel) : el.dataset.enLabel);
     });
     $$('img[data-zh-alt],img[data-ja-alt]').forEach((img) => {
-      if (!img.dataset.enAlt) img.dataset.enAlt = img.alt;
+      if (img.dataset.enAlt === undefined) img.dataset.enAlt = img.alt;
       img.alt = lang === 'zh' ? (img.dataset.zhAlt || img.dataset.enAlt) : lang === 'ja' ? (img.dataset.jaAlt || img.dataset.enAlt) : img.dataset.enAlt;
     });
     const te = $('meta[name="title-en"]');
@@ -270,12 +270,13 @@
   document.addEventListener('keydown', function (e) {
     if (!lb.classList.contains('open')) return;
     if (e.key === 'Tab') {
-      var current = controls.indexOf(document.activeElement);
+      var visible = controls.filter(function (b) { return b && !b.hidden; });
+      var current = visible.indexOf(document.activeElement);
       var next = current === -1
-        ? (e.shiftKey ? controls.length - 1 : 0)
-        : (current + (e.shiftKey ? -1 : 1) + controls.length) % controls.length;
+        ? (e.shiftKey ? visible.length - 1 : 0)
+        : (current + (e.shiftKey ? -1 : 1) + visible.length) % visible.length;
       e.preventDefault();
-      controls[next].focus();
+      visible[next].focus();
       return;
     }
     if (e.key === 'Escape') {
