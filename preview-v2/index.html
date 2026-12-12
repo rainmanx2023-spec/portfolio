@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROY XIONG — Senior Product Designer, Tokyo</title>
+<meta name="description" content="Trading products, designed as systems. Fintech product design, design systems and UX review by Roy Xiong, Tokyo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--bg2:#0a0a0a;--bg3:#141414;--tx:#fff;--mut:#a0a0a0;--mut2:#888;--line:rgba(255,255,255,.15);--line-hi:rgba(255,255,255,.6);--pad:clamp(20px,4.5vw,72px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--tx);font-family:Inter,"Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:#fff;color:#000}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+.jp{font-family:"Noto Sans JP",sans-serif;line-height:1.9}
+/* cursor */
+#cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;display:none}
+@media(pointer:fine){#cursor-dot,#cursor-ring{display:flex}}
+#cursor-dot{width:6px;height:6px;background:#fff;transform:translate(-50%,-50%)}
+#cursor-ring{width:36px;height:36px;border:1px solid rgba(255,255,255,.5);transform:translate(-50%,-50%);align-items:center;justify-content:center;transition:width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),background .35s,border-color .35s}
+#cursor-ring span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;color:#000;opacity:0;transition:opacity .25s}
+#cursor-ring.is-view{width:84px;height:84px;background:#fff;border-color:#fff}
+#cursor-ring.is-view span{opacity:1}
+#cursor-ring.is-link{width:56px;height:56px;border-color:rgba(255,255,255,.9)}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:900;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);mix-blend-mode:difference}
+.logo{font-family:Syne,sans-serif;font-weight:800;letter-spacing:.14em;font-size:15px}
+nav.main{display:flex;gap:34px}
+nav.main a{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;position:relative;padding:4px 0}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+nav.main a:hover::after{transform:scaleX(1);transform-origin:left}
+#burger{display:none;background:none;border:0;color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;cursor:pointer}
+#menu{position:fixed;inset:0;background:#000;z-index:950;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.76,0,.24,1);visibility:hidden}
+#menu.open{clip-path:inset(0 0 0 0);visibility:visible}
+#menu a{font-family:Syne,sans-serif;font-size:clamp(38px,9vw,72px);font-weight:700;letter-spacing:-.02em;line-height:1.25;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s}
+#menu.open a{opacity:1;transform:none}
+#menu-close{position:absolute;top:20px;right:var(--pad);background:none;border:0;color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;cursor:pointer}
+/* reveal */
+.mask{overflow:hidden;display:block}
+.mask>span{display:block;will-change:transform}
+.fade{opacity:1}
+/* hero */
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 48px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55) brightness(.5) contrast(1.08);transform:scale(1.08)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%,transparent 55%,rgba(0,0,0,.88))}
+.hero-eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;color:var(--mut);margin-bottom:18px}
+.hero h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(52px,11.5vw,168px);line-height:.95;letter-spacing:-.03em}
+.hero-slogan{margin-top:34px;font-size:clamp(17px,2.2vw,26px);font-weight:300;line-height:1.75}
+.hero-meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--mut)}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff}
+.scroll-cue i{width:1px;height:56px;background:rgba(255,255,255,.25);position:relative;overflow:hidden;display:block}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:#fff;animation:cue 2.1s cubic-bezier(.76,0,.24,1) infinite}
+@keyframes cue{0%{top:-100%}55%{top:0}100%{top:100%}}
+/* sections */
+section{padding:clamp(90px,12vw,170px) var(--pad)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:18px;margin-bottom:clamp(44px,6vw,84px)}
+.sec-head .idx{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;color:var(--mut)}
+.sec-title{font-family:Syne,sans-serif;font-size:clamp(34px,5.4vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 2.2fr;gap:clamp(32px,6vw,110px)}
+.about-grid .side{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;color:var(--mut)}
+.about-lead{font-size:clamp(28px,4vw,54px);font-weight:500;letter-spacing:-.02em;line-height:1.3}
+.about-body{margin-top:38px;max-width:640px;color:var(--mut);font-size:16px}
+.about-body p+p{margin-top:22px}
+.tags{margin-top:56px;display:flex;flex-wrap:wrap;border-top:1px solid var(--line)}
+.tags li{list-style:none;flex:1 1 180px;padding:22px 18px 22px 0;border-bottom:1px solid var(--line);font-family:Syne,sans-serif;font-weight:600;font-size:17px;position:relative;overflow:hidden;cursor:default}
+.tags li::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.22,1,.36,1);z-index:-1}
+.tags li:hover{color:#000}
+.tags li:hover::before{transform:scaleY(1)}
+.tags small{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.25em;color:var(--mut2);margin-bottom:8px}
+.tags li:hover small{color:#444}
+/* works */
+.works-head{display:grid;grid-template-columns:1fr auto;gap:24px;padding:0 0 14px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;color:var(--mut)}
+.work-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:24px;padding:30px 0;border-top:1px solid var(--line);position:relative;transition:opacity .4s}
+.work-row:last-child{border-bottom:1px solid var(--line)}
+.work-row .no{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut2)}
+.work-name{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(22px,3.6vw,46px);letter-spacing:-.02em;line-height:1.08;height:1.08em;overflow:hidden}
+.work-name .roll{display:block;transition:transform .55s cubic-bezier(.76,0,.24,1)}
+.work-name .roll span{display:block;height:1.08em}
+.work-row:hover .roll{transform:translateY(-1.08em)}
+.work-fmt{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--mut);text-align:right}
+.work-row::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.work-row:hover::after{transform:scaleX(1);transform-origin:left}
+.works.dim .work-row{opacity:.35}
+.works.dim .work-row:hover{opacity:1}
+#work-preview{position:fixed;top:0;left:0;width:min(400px,34vw);aspect-ratio:4/3;z-index:800;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-58%) rotate(-3deg) scale(.92);transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1)}
+#work-preview.on{opacity:1;transform:translate(-50%,-58%) rotate(-2deg) scale(1)}
+#work-preview img{width:100%;height:100%;object-fit:cover}
+/* service */
+.service{padding-left:0;padding-right:0;overflow:hidden;background:var(--bg2)}
+.service .sec-head,.service .svc-top{margin-left:var(--pad);margin-right:var(--pad)}
+.marquee{white-space:nowrap;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.marquee-track{display:inline-flex;animation:mq 26s linear infinite;will-change:transform}
+.marquee span{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(64px,10vw,150px);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28);padding-right:.45em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-end;margin-top:52px;gap:24px}
+.svc-counter{font-family:"JetBrains Mono",monospace;font-size:clamp(20px,2.6vw,34px);letter-spacing:.1em}
+.svc-counter b{font-weight:500}
+.svc-counter .dim{color:var(--mut2)}
+.svc-kanji{font-size:clamp(20px,2.6vw,34px);font-weight:300}
+.svc-kanji small{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.35em;color:var(--mut);margin-top:6px}
+.svc-viewport{margin-top:44px;overflow:hidden}
+.svc-track{display:flex;gap:24px;padding:0 var(--pad);will-change:transform}
+.svc-card{flex:0 0 min(560px,82vw);border:1px solid var(--line);background:var(--bg);padding:38px;display:flex;flex-direction:column;min-height:480px;transition:border-color .4s}
+.svc-card.active{border-color:var(--line-hi)}
+.svc-card .no{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;color:var(--mut)}
+.svc-card h3{margin-top:26px;font-size:clamp(26px,3vw,38px);font-weight:500;letter-spacing:-.01em;line-height:1.35}
+.svc-card .en{font-family:Syne,sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;color:var(--mut);margin-top:10px}
+.svc-card p{margin-top:24px;color:var(--mut);font-size:15px}
+.svc-card .rate{margin-top:auto;padding-top:34px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.2em}
+.svc-progress{margin:44px var(--pad) 0;height:1px;background:var(--line);position:relative}
+.svc-progress i{position:absolute;left:0;top:0;height:1px;background:#fff;width:20%;transition:width .2s linear}
+/* member */
+.member-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.member .ph{aspect-ratio:3/4;overflow:hidden;background:var(--bg3)}
+.member .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.92);transition:filter .6s,transform .8s cubic-bezier(.22,1,.36,1)}
+.member:hover .ph img{filter:grayscale(0) contrast(1.02);transform:scale(1.04)}
+.member .role{margin-top:20px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.22em;color:var(--mut);line-height:1.9}
+.member h3{font-family:Syne,sans-serif;font-size:21px;font-weight:700;letter-spacing:.02em;margin-top:6px}
+.member p{margin-top:14px;color:var(--mut);font-size:14px}
+/* blog */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.post .ph{aspect-ratio:16/10;overflow:hidden;background:var(--bg3)}
+.post .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) brightness(.85);transition:transform .8s cubic-bezier(.22,1,.36,1),filter .6s}
+.post:hover .ph img{transform:scale(1.05);filter:grayscale(0) brightness(1)}
+.post time{display:block;margin-top:20px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--mut2)}
+.post h3{margin-top:10px;font-size:19px;font-weight:500;line-height:1.55;background-image:linear-gradient(#fff,#fff);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .5s;display:inline}
+.post:hover h3{background-size:100% 1px}
+.post .hash{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.post .hash li{list-style:none;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:4px 11px}
+.more-link{display:inline-flex;gap:12px;align-items:center;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em}
+.more-link .arr{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.more-link:hover .arr{transform:translateX(8px)}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(36px,6vw,110px)}
+.contact-note{color:var(--mut);font-size:15px}
+.contact-note ul{margin-top:26px;list-style:none}
+.contact-note li{padding:14px 0;border-top:1px solid var(--line);font-size:14px}
+.contact-note li b{color:#fff;font-weight:500}
+.field{margin-bottom:34px}
+.field label{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.25em;color:var(--mut);margin-bottom:12px}
+.field label .req{color:#fff}
+.field input[type=text],.field input[type=email],.field input[type=tel],.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:#fff;font:inherit;font-size:17px;padding:10px 2px;outline:none;border-radius:0;resize:vertical}
+.field .underline{height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1);margin-top:-1px}
+.field:focus-within .underline{transform:scaleX(1)}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills button{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:10px 18px;font:inherit;font-size:13px;cursor:pointer;transition:all .3s}
+.pills button:hover{border-color:var(--line-hi);color:#fff}
+.pills button.sel{background:#fff;color:#000;border-color:#fff}
+.privacy{border:1px solid var(--line);height:180px;overflow-y:auto;padding:22px;color:var(--mut);font-size:13px;background:var(--bg2)}
+.privacy h4{color:#fff;font-size:14px;margin-bottom:12px}
+.privacy p{margin-bottom:12px}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:22px 0 30px;font-size:14px;color:var(--mut);cursor:pointer}
+.agree input{width:18px;height:18px;accent-color:#fff;margin-top:2px}
+.submit{width:100%;background:#fff;color:#000;border:0;padding:20px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.35em;cursor:pointer;transition:opacity .3s,transform .3s}
+.submit:disabled{opacity:.25;cursor:not-allowed}
+.submit:not(:disabled):hover{transform:translateY(-2px)}
+.form-msg{margin-top:16px;font-size:14px;min-height:20px}
+.form-msg.err{color:#ff7a7a}.form-msg.ok{color:#8fe6c3}
+/* footer */
+footer{border-top:1px solid var(--line);padding:70px var(--pad) 34px;overflow:hidden}
+.foot-logo{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,11.4vw,168px);letter-spacing:-.02em;line-height:.95;white-space:nowrap}
+.foot-row{margin-top:52px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--mut)}
+.foot-row a:hover{color:#fff}
+.telemetry{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--mut2);font-variant-numeric:tabular-nums}
+@media(max-width:1023px){
+ nav.main{display:none}#burger{display:block}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .member-grid{grid-template-columns:repeat(2,1fr)}
+ .blog-grid{grid-template-columns:1fr}
+ #work-preview{display:none}
+ .work-row{grid-template-columns:1fr;gap:8px;padding:24px 0}
+ .work-row .no{display:none}.work-fmt{text-align:left}
+ .svc-viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+ .svc-track{transform:none!important}
+ .svc-card{scroll-snap-align:start;min-height:420px}
+}
+@media(max-width:560px){.member-grid{grid-template-columns:1fr}.hero-meta{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== grampixel observed system overrides ===== */
+#scanlines{position:fixed;inset:0;z-index:60;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+#hud-coords,#hud-clock{position:fixed;bottom:18px;z-index:890;font-size:10px;letter-spacing:.22em;color:rgba(255,255,255,.75);mix-blend-mode:difference}
+#hud-coords{left:var(--pad)}#hud-clock{right:var(--pad)}
+header{mix-blend-mode:difference}
+nav.main{gap:14px}nav.main a{font-size:12px}
+nav.main a+a::before{content:"|";margin-right:14px;color:rgba(255,255,255,.5)}
+.hero{justify-content:center;align-items:center;text-align:center;padding-bottom:0}
+.hero h1{font-size:clamp(30px,4.6vw,58px);font-weight:300;letter-spacing:.45em;text-indent:.45em;line-height:1.5}
+.hero-eyebrow{letter-spacing:.4em}
+.hero-slogan{font-size:clamp(14px,1.5vw,17px);letter-spacing:.35em;text-indent:.35em;line-height:2.1}
+.hero-meta{position:absolute;left:var(--pad);right:var(--pad);bottom:64px;border-top:0}
+.hero-bg img{filter:grayscale(.45) brightness(.26) contrast(1.15) blur(2px) saturate(.75)}
+section.inset{padding-left:17.5%;padding-right:6%}
+.inset-inner{margin-left:calc(17.5% - var(--pad));margin-right:2%}
+@media(max-width:1023px){section.inset{padding-left:var(--pad);padding-right:var(--pad)}.inset-inner{margin:0}}
+/* works: small rows, amber hover, center preview */
+#works{padding-left:24px;padding-right:24px}
+.work-row{grid-template-columns:56px 1fr auto;padding:13px 10px;gap:18px}
+.work-name{font-family:Inter,"Noto Sans JP",sans-serif;font-weight:500;font-size:15px;letter-spacing:.28em;height:1.5em}
+.work-name .roll span{height:1.5em;line-height:1.5}
+.work-row:hover .roll{transform:translateY(-1.5em)}
+.work-row:hover{background:#f2b146;color:#000}
+.work-row:hover .no,.work-row:hover .work-fmt{color:#000}
+.work-row::after{display:none}
+.works.dim .work-row{opacity:1}
+#work-preview{left:50%;top:50%;width:min(936px,58vw);aspect-ratio:4/3;transform:translate(-50%,-50%) scale(.96);transition:opacity .3s,transform .45s cubic-bezier(.22,1,.36,1)}
+#work-preview.on{transform:translate(-50%,-50%) scale(1)}
+/* service pinned panels */
+.service{background:#000}
+.svc-pin{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#svc-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.svc-pin .svc-top{position:absolute;top:96px;left:8%;right:var(--pad);margin:0;z-index:2}
+.svc-panels{position:relative;z-index:2;margin-left:8%;width:min(47%,760px);min-height:420px}
+.svc-panel{position:absolute;inset:0;opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.svc-panel.active{opacity:1;transform:none;pointer-events:auto;position:relative}
+.svc-panel .no{font-size:11px;letter-spacing:.35em;color:var(--mut)}
+.svc-panel h3{font-size:clamp(34px,4.4vw,58px);font-weight:700;letter-spacing:.04em;line-height:1.3;margin-top:22px}
+.svc-panel .en{font-family:Syne,sans-serif;font-weight:600;letter-spacing:.14em;color:var(--mut);margin-top:12px}
+.svc-panel .body{margin-top:30px;color:#d8d8d8;font-size:16px;max-width:600px}
+.svc-panel .rate{margin-top:38px;font-size:12px;letter-spacing:.3em;color:#f2b146}
+.svc-scroll{position:absolute;left:8%;bottom:44px;z-index:2;font-size:10px;letter-spacing:.4em;color:var(--mut);display:flex;flex-direction:column;gap:10px}
+.svc-scroll i{width:1px;height:52px;background:rgba(255,255,255,.25);position:relative;overflow:hidden;display:block}
+.svc-scroll i::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:#fff;animation:cue 2.1s cubic-bezier(.76,0,.24,1) infinite}
+.svc-progress{position:absolute;left:8%;right:var(--pad);bottom:44px;margin:0;z-index:2}
+@media(max-width:1023px){.svc-panels{margin:0 var(--pad);width:auto;min-height:0}.svc-panel{position:relative;opacity:1;transform:none;padding:56px 0;border-top:1px solid var(--line)}.svc-pin{min-height:0;padding:110px 0 90px}.svc-pin .svc-top{top:34px;left:var(--pad)}}
+/* member 3col, blog amber date */
+.member-grid{grid-template-columns:repeat(3,1fr);gap:48px}
+@media(max-width:1023px){.member-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.member-grid{grid-template-columns:1fr}}
+.post time{color:#f2b146}
+/* contact white */
+.contact-white{background:#fff;color:#000}
+.contact-white .sec-head{border-top-color:rgba(0,0,0,.2)}
+.contact-white .idx{color:#666}
+.contact-note{color:#444}.contact-note li{border-top-color:rgba(0,0,0,.15)}.contact-note li b{color:#000}
+.contact-white .field label{color:#666}.contact-white .field label .req{color:#c0392b}
+.contact-white .field input,.contact-white .field textarea{color:#000;border-bottom-color:rgba(0,0,0,.3)}
+.contact-white .field .underline{background:#000}
+.contact-white .pills button{color:#444;border-color:rgba(0,0,0,.3)}
+.contact-white .pills button:hover{border-color:#000;color:#000}
+.contact-white .pills button.sel{background:#000;color:#fff;border-color:#000}
+.contact-white .privacy{background:#fafafa;border-color:rgba(0,0,0,.2);color:#555}
+.contact-white .privacy h4{color:#000}
+.contact-white .agree{color:#444}.contact-white .agree input{accent-color:#000}
+.contact-white .submit{background:transparent;color:#000;border:1px solid #000;max-width:480px;letter-spacing:.3em;font-weight:700}
+.contact-white .submit:not(:disabled):hover{background:#000;color:#fff;transform:none}
+.contact-white .form-msg.err{color:#c0392b}.contact-white .form-msg.ok{color:#177245}
+/* footer small */
+footer{padding:64px var(--pad) 84px}
+.foot-flex{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.foot-logo-sm{font-family:Syne,sans-serif;font-weight:700;letter-spacing:.4em;font-size:20px}
+#to-top{background:none;border:0;color:#fff;cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.4em;writing-mode:vertical-rl;padding:6px}
+#to-top:hover{color:#f2b146}
+
+/* QA fixes 20261212 */
+.page-title,.sec-title,.next-case .t,.finale h2,.foot-logo{font-family:Inter,"Noto Sans JP",sans-serif;font-weight:700;letter-spacing:-.01em}
+.page-hero .bg img{filter:brightness(.2) saturate(.75) blur(5px);transform:scale(1.06)}
+.hero-bg img{filter:grayscale(.5) brightness(.2) contrast(1.15) blur(5px) saturate(.7)}
+#cursor-dot,#cursor-ring{opacity:0;transition:opacity .3s}
+body.cursor-on #cursor-dot,body.cursor-on #cursor-ring{opacity:1}
+footer{padding-bottom:110px}
+.contact-white .inset-inner{margin-left:0;margin-right:0}
+.contact-white{padding-left:17.5%;padding-right:6%}
+@media(max-width:1023px){.contact-white{padding-left:var(--pad);padding-right:var(--pad)}}
+</style>
+</head>
+<body>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"><span>VIEW</span></div>
+<header>
+  <a class="logo" href="#top">ROY XIONG</a>
+  <nav class="main">
+    <a href="#about">ABOUT</a><a href="#works">WORKS</a><a href="#service">SERVICE</a><a href="#member">MEMBER</a><a href="#blog">BLOG</a><a href="#contact">CONTACT</a>
+  </nav>
+  <button id="burger" aria-label="Open menu">MENU</button>
+</header>
+<div id="menu">
+  <button id="menu-close">CLOSE</button>
+  <a href="#about">ABOUT</a><a href="#works">WORKS</a><a href="#service">SERVICE</a><a href="#member">MEMBER</a><a href="#blog">BLOG</a><a href="#contact">CONTACT</a>
+</div>
+
+<main id="top">
+<!-- 1 HERO -->
+<div class="hero">
+  <div class="hero-bg"><img id="hero-img" src="assets/hero-vt-chart.jpg" alt="VT Markets candlestick chart design"></div>
+  <p class="hero-eyebrow fade">SENIOR PRODUCT DESIGNER — TOKYO, JAPAN</p>
+  <h1><span class="mask"><span>ROY</span></span><span class="mask"><span>XIONG</span></span></h1>
+  <p class="hero-slogan jp fade">ベストパートナーであり続けるために、<br>私たちができることを全力で。<br><span style="color:var(--mut)">Trading products, designed as systems.</span></p>
+  <div class="hero-meta fade">
+    <span>FINTECH / DESIGN SYSTEMS / UX REVIEW</span>
+    <span class="scroll-cue">SCROLL<i></i></span>
+    <span>US$15–25/HR — REMOTE WORLDWIDE</span>
+  </div>
+</div>
+
+<!-- 2 ABOUT -->
+<section id="about">
+  <div class="sec-head"><span class="idx">01 / ABOUT</span><span class="idx">TOKYO — JST (UTC+9)</span></div>
+  <div class="about-grid">
+    <div class="side fade">About Us</div>
+    <div>
+      <h2 class="about-lead jp"><span class="mask"><span>金融プロダクトを、</span></span><span class="mask"><span>ピクセル単位で設計する</span></span></h2>
+      <div class="about-body jp fade">
+        <p>私は東京を拠点とするシニアプロダクトデザイナーです。取引アプリとその背後にあるデザインシステムを、最初のフローから出荷可能なUIまで一貫して設計します。10年の実務、274コンポーネントのシステム、13言語対応のチャート画面——数字で語れる仕事だけを積み重ねてきました。</p>
+        <p>いつもクライアントのそばで、どんな些細なことも気軽に相談できる。そんな存在でありつづけます。規模を問わず、フィンテックからSaaSダッシュボードまで幅広い領域のプロダクト設計を支援します。</p>
+        <p style="color:#fff">I design fintech trading apps and the design systems behind them — based in Tokyo, working worldwide.</p>
+      </div>
+      <ul class="tags fade">
+        <li><small>01</small>Product Design</li>
+        <li><small>02</small>Design Systems</li>
+        <li><small>03</small>UX Review</li>
+        <li><small>04</small>Fintech</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 WORKS -->
+<section id="works">
+  <div class="sec-head"><span class="idx">02 / SELECTED WORKS</span><span class="idx">2022 — 2026</span></div>
+  <div class="works-head"><span>Client</span><span>Format</span></div>
+  <div class="works" id="works-list"></div>
+</section>
+<div id="work-preview"><img alt=""></div>
+
+<!-- 4 SERVICE: pinned panels -->
+<section id="service" class="service">
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+<div class="svc-pin" id="svc-pin">
+<canvas id="svc-canvas"></canvas>
+<div class="svc-top">
+<div class="svc-counter"><b id="svc-now">01</b> <span class="dim">— 05</span></div>
+<div class="svc-kanji jp">創造<small>CREATIVE</small></div>
+</div>
+<div class="svc-panels" id="svc-panels"></div>
+<div class="svc-scroll mono">SCROLL<i></i></div>
+<div class="svc-progress"><i id="svc-bar"></i></div>
+</div>
+</section>
+
+<!-- 5 MEMBER -->
+<section id="member" class="inset">
+<div class="sec-head"><span class="idx">04 / MEMBER</span><span class="idx">ONE DESIGNER, FOUR DISCIPLINES</span></div>
+<h2 class="sec-title mask"><span>MEMBER</span></h2>
+<div class="member-grid" id="member-grid" style="margin-top:56px"></div>
+</section>
+
+<!-- 6 BLOG -->
+<section id="blog" class="inset">
+<div class="sec-head"><span class="idx">05 / BLOG</span><a class="more-link" href="#blog">MORE <span class="arr">⟶</span></a></div>
+<div class="blog-grid" id="blog-grid"></div>
+<div style="text-align:right;margin-top:44px"><a class="more-link" href="#blog">MORE <span class="arr">⟶</span></a></div>
+</section>
+
+<!-- 7 CONTACT: white -->
+<section id="contact" class="contact-white">
+<div class="inset-inner">
+<div class="sec-head dark"><span class="idx">06 / CONTACT</span><span class="idx">REPLY WITHIN 2–3 BUSINESS DAYS</span></div>
+<h2 class="sec-title mask"><span>CONTACT</span></h2>
+<div class="contact-grid" style="margin-top:56px">
+<div class="contact-note jp fade">
+<p>ご相談は下記フォームよりお送りください。内容を確認のうえ、2〜3営業日以内にご返信いたします。スムーズなご提案のため、下記の記載をお願いいたします。</p>
+<ul>
+<li><b>01</b>　プロジェクトの概要（何を作りたいか）</li>
+<li><b>02</b>　ご希望の時期・期間</li>
+<li><b>03</b>　貴社・事業の概要</li>
+</ul>
+<p style="margin-top:26px">直接メールでも受け付けています：<br><a href="mailto:harry61033@gmail.com" style="text-decoration:underline">harry61033@gmail.com</a></p>
+</div>
+<form id="contact-form" novalidate>
+<div class="field"><label>ご相談内容 <span class="req">＊</span></label>
+<div class="pills" id="topic-pills">
+<button type="button">プロダクトデザインのご依頼</button>
+<button type="button">デザインシステムのご依頼</button>
+<button type="button">UXレビューのご依頼</button>
+<button type="button">AIデザイン評価のご依頼</button>
+<button type="button">その他お問い合わせ</button>
+</div>
+</div>
+<div class="field"><label for="f-name">お名前 <span class="req">＊</span></label><input id="f-name" type="text" autocomplete="name"><div class="underline"></div></div>
+<div class="field"><label for="f-kana">フリガナ</label><input id="f-kana" type="text"><div class="underline"></div></div>
+<div class="field"><label for="f-email">メール <span class="req">＊</span></label><input id="f-email" type="email" autocomplete="email"><div class="underline"></div></div>
+<div class="field"><label for="f-tel">電話番号 <span class="req">＊</span></label><input id="f-tel" type="tel" autocomplete="tel"><div class="underline"></div></div>
+<div class="field"><label for="f-company">貴社名</label><input id="f-company" type="text" autocomplete="organization"><div class="underline"></div></div>
+<div class="field"><label for="f-budget">ご予算</label><input id="f-budget" type="text" placeholder="例：US$15–25/hr、UXレビュー US$50"><div class="underline"></div></div>
+<div class="field"><label for="f-msg">ご相談内容 <span class="req">＊</span></label><textarea id="f-msg" rows="5"></textarea><div class="underline"></div></div>
+<div class="privacy jp" tabindex="0">
+<h4>個人情報の取り扱いについて</h4>
+<p>1. 取得する情報：お名前、メールアドレス、電話番号、貴社名、ご相談内容など、フォームにご入力いただいた情報。</p>
+<p>2. 利用目的：お問い合わせへの回答、ご提案・お見積りの作成、業務連絡のためにのみ利用します。</p>
+<p>3. 第三者提供：法令に基づく場合を除き、本人の同意なく第三者に提供しません。</p>
+<p>4. 安全管理：取得した情報は適切に管理し、漏えい・滅失・毀損の防止に努めます。</p>
+<p>5. 開示・訂正・削除：ご本人からの請求があった場合、合理的な範囲で速やかに対応します。</p>
+<p>6. 保存期間：対応完了後、業務上必要な期間を経て適切に削除します。</p>
+<p>7. お問い合わせ窓口：harry61033@gmail.com（Roy Xiong）</p>
+</div>
+<label class="agree jp"><input type="checkbox" id="agree">個人情報の取り扱いに同意します</label>
+<button class="submit" id="submit-btn" type="submit" disabled>SEND — 送信する</button>
+<p class="form-msg" id="form-msg" role="status"></p>
+</form>
+</div>
+</div>
+</section>
+
+<!-- 8 FOOTER -->
+<footer>
+<div class="inset-inner foot-flex">
+<div>
+<div class="foot-logo-sm">ROY XIONG</div>
+<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>SENIOR PRODUCT DESIGNER — TOKYO, JAPAN</p>
+</div>
+<button id="to-top" aria-label="Back to top"><span>BACK TO TOP</span></button>
+</div>
+</footer>
+</main>
+
+<!-- fixed HUD -->
+<div id="hud-coords" class="mono">35.6762° N, 139.6503° E — TOKYO</div>
+<div id="hud-clock" class="mono">----/--/-- --:--:-- JST</div>
+<div id="scanlines" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('static');
+const fine=matchMedia('(pointer: fine)').matches;
+const A='assets/';
+
+/* ---------- data ---------- */
+const WORKS=[
+['MONETA MARKETS','CONCEPT REDESIGN / ORDER FLOW','hero-moneta.jpg'],
+['VANTAGE','1,591 PAGES REBUILT / 11 SCREENS','hero-vantage.jpg'],
+['VT MARKETS','DESIGN SYSTEM / 274 COMPONENTS','hero-vt-system.jpg'],
+['VT MARKETS — CHART','CANDLESTICK / TRADING UI','hero-vt-chart.jpg'],
+['STARTRADER','ONE CHART / 13 LANGUAGES','hero-startrader.jpg'],
+['DAEX','AUDIENCE INTELLIGENCE / DASHBOARD','hero-daex.jpg'],
+['UX REVIEW','1-HOUR SESSION / WRITTEN SUMMARY','moneta-inner-1-order.jpg'],
+['DESIGN EVALUATION','AI OUTPUT / RUBRIC REVIEW','vt-inner-5-library.jpg']];
+$('#works-list').innerHTML=WORKS.map((w,i)=>`
+<a class="work-row" href="${['works/moneta.html','works/vantage.html','works/vt-markets.html','works/vt-markets.html','works/startrader.html','works/daex.html','service.html','service.html'][i]}" data-img="${A}${w[2]}" data-name="${w[0]}">
+<span class="no">${String(i+1).padStart(2,'0')}</span>
+<span class="work-name"><span class="roll"><span>${w[0]}</span><span>${w[0]}</span></span></span>
+<span class="work-fmt">${w[1]}</span></a>`).join('');
+
+const SERVICES=[
+['01','プロダクトデザイン','Product Design','取引アプリ、ダッシュボード、SaaSプロダクトを、最初のフローから出荷可能なUIまで。コアフローと全画面セット、状態・例外・空画面まで描き切ります。','US$15–25 / HR'],
+['02','デザインシステム','Design Systems','274コンポーネントの実績に基づく、トークン設計からガバナンスまで。ライト／ダーク両対応、命名・バージョニング・採用ルールまで含めて構築します。','US$15–25 / HR'],
+['03','UXレビュー','UX Review','1時間でプロダクトのコアフローを歩き、摩擦を名指しし、優先順位付きの書面サマリーをお送りします。大きなリデザインの前に、セカンドオピニオンとして。','US$50 / SESSION'],
+['04','AIデザイン評価','AI Design Evaluation','AI生成UIの品質評価、ルーブリック設計、デザイン判断のレビュー。速さではなく、製品として成立するかを見ます。','US$15–25 / HR'],
+['05','その他のお悩み','Anything Else','「まだイメージが固まっていない」「少しだけ変えたい」——そんな漠然としたご相談も歓迎です。技術的な知識は不要です。まずはお気軽に。','CONSULTATION']];
+$('#svc-panels').innerHTML=SERVICES.map((s,i)=>`
+<article class="svc-panel${i===0?' active':''}">
+<p class="no mono">${s[0]} <span class="jp">— ${['設計','体系','診断','評価','相談'][i]}</span></p>
+<h3 class="jp">${s[1]}</h3><p class="en">${s[2]}</p>
+<p class="jp body">${s[3]}</p><p class="rate mono">${s[4]}</p></article>`).join('');
+$('#mq').innerHTML=('<span>ROY XIONG</span>').repeat(6);
+
+const MEMBERS=[
+['Founder, Senior Product Designer','ROY XIONG','portrait.jpg','金融プロダクトのUI/UXとデザインシステムを10年。取引画面の「速さ」と「正確さ」を両立させる設計が専門。座右の銘は「数字で語れる仕事だけを」。'],
+['Design Systems Architect','SYSTEMS','vt-inner-5-library.jpg','274コンポーネント、トークン階層、ライト／ダーク両テーマ。画面が増えても崩れない仕組みを作ります。'],
+['UX Reviewer','DIAGNOSIS','moneta-inner-2-margin.jpg','コアフローを歩き、摩擦を名指しする1時間レビュー。優先順位付き書面サマリーを2営業日以内に。'],
+['AI Design Evaluator','EVALUATION','daex-inner-2-trend.jpg','AI生成デザインの品質評価とルーブリック設計。人間の判断基準で、機械の出力を製品水準へ。']];
+$('#member-grid').innerHTML=MEMBERS.map(m=>`
+<article class="member fade"><div class="ph"><img loading="lazy" src="${A}${m[2]}" alt="${m[1]}"></div>
+<p class="role">${m[0].toUpperCase()}</p><h3>${m[1]}</h3><p class="jp">${m[3]}</p></article>`).join('');
+
+const POSTS=[
+['2026.12.10','AI時代にプロダクトデザインは必要？自作とプロ制作の違い','hero-vt-chart.jpg',['#ProductDesign','#AI','#Fintech']],
+['2026.12.08','274コンポーネントのデザインシステムをどう統治するか','vt-inner-1-layers.jpg',['#DesignSystems','#Tokens','#Figma']],
+['2026.12.05','1時間UXレビューで何が見えるか — 摩擦の名指し方','vantage-inner-1-order.jpg',['#UXReview','#TradingUI','#UIUX']]];
+$('#blog-grid').innerHTML=POSTS.map(p=>`
+<article class="post fade"><div class="ph"><img loading="lazy" src="${A}${p[2]}" alt=""></div>
+<time>${p[0]}</time><h3 class="jp">${p[1]}</h3>
+<ul class="hash">${p[3].map(h=>`<li>${h}</li>`).join('')}</ul></article>`).join('');
+
+/* ---------- scramble ---------- */
+const CHARS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$';
+function scramble(el){
+if(reduced||el.dataset.busy)return; el.dataset.busy=1;
+const target=el.dataset.text||el.textContent; el.dataset.text=target;
+let frame=0; const total=Math.max(14,target.length*1.4);
+(function tick(){
+frame++;
+el.textContent=target.split('').map((c,i)=>c===' '?' ':(frame/total>i/target.length?c:CHARS[Math.random()*CHARS.length|0])).join('');
+if(frame<total)requestAnimationFrame(tick); else{el.textContent=target;delete el.dataset.busy;}
+})();
+}
+
+/* ---------- clock / HUD ---------- */
+function clock(){
+const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+const p=n=>String(n).padStart(2,'0');
+$('#hud-clock').textContent=`${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())} JST`;
+}
+clock(); setInterval(clock,1000);
+
+/* ---------- cursor ---------- */
+if(fine){
+const dot=$('#cursor-dot'),ring=$('#cursor-ring');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener('mousemove',e=>{document.body.classList.add('cursor-on');mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.addEventListener('mouseover',e=>{
+ring.classList.toggle('is-view',!!e.target.closest('.work-row'));
+ring.classList.toggle('is-link',!!e.target.closest('a,button,.pills button')&&!e.target.closest('.work-row'));
+});
+}
+
+/* ---------- works hover preview (center) ---------- */
+const preview=$('#work-preview'),pimg=preview.querySelector('img'),worksEl=$('#works-list');
+if(fine){
+$$('.work-row').forEach(row=>{
+row.addEventListener('mouseenter',()=>{pimg.src=row.dataset.img;preview.classList.add('on');worksEl.classList.add('dim');
+const n=row.querySelector('.work-name.roll span'); if(n)scramble(n);});
+row.addEventListener('mouseleave',()=>{preview.classList.remove('on');worksEl.classList.remove('dim');});
+});
+}
+
+/* ---------- menu ---------- */
+const menu=$('#menu');
+$('#burger').onclick=()=>{menu.classList.add('open');$$('#menu a').forEach((a,i)=>a.style.transitionDelay=(0.15+i*0.06)+'s');};
+const closeMenu=()=>menu.classList.remove('open');
+$('#menu-close').onclick=closeMenu;
+$$('#menu a').forEach(a=>a.onclick=closeMenu);
+
+/* ---------- form ---------- */
+let topic='';
+$$('#topic-pills button').forEach(b=>b.onclick=()=>{$$('#topic-pills button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');topic=b.textContent;});
+const agree=$('#agree'),submitBtn=$('#submit-btn'),msg=$('#form-msg');
+agree.onchange=()=>submitBtn.disabled=!agree.checked;
+$('#contact-form').addEventListener('submit',e=>{
+e.preventDefault();
+const name=$('#f-name').value.trim(),email=$('#f-email').value.trim(),tel=$('#f-tel').value.trim(),body=$('#f-msg').value.trim();
+const err=!topic?'ご相談内容を選択してください。':!name?'お名前を入力してください。':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'メールアドレスの形式をご確認ください。':!tel?'電話番号を入力してください。':!body?'ご相談内容を入力してください。':'';
+if(err){msg.textContent=err;msg.className='form-msg err jp';return;}
+const subject=encodeURIComponent(`${topic} — ${name}`);
+const text=encodeURIComponent(`ご相談内容: ${topic}\nお名前: ${name}\nフリガナ: ${$('#f-kana').value}\nメール: ${email}\n電話番号: ${tel}\n貴社名: ${$('#f-company').value}\nご予算: ${$('#f-budget').value}\n\n${body}`);
+msg.textContent='メールアプリを開きます。内容をご確認のうえ送信してください。';msg.className='form-msg ok jp';
+location.href=`mailto:harry61033@gmail.com?subject=${subject}&body=${text}`;
+});
+
+/* ---------- service canvas network ---------- */
+const cv=$('#svc-canvas'),ctx=cv.getContext('2d');let nodes=[],hue=80,hueTarget=80;
+function sizeCanvas(){const r=cv.parentElement.getBoundingClientRect();cv.width=r.width;cv.height=r.height;
+nodes=Array.from({length:70},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));}
+sizeCanvas();addEventListener('resize',sizeCanvas);
+(function draw(){
+if(!reduced){
+hue+=(hueTarget-hue)*.04;
+ctx.clearRect(0,0,cv.width,cv.height);
+for(const n of nodes){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>cv.width)n.vx*=-1;if(n.y<0||n.y>cv.height)n.vy*=-1;}
+ctx.lineWidth=1;
+for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+if(d<170){ctx.strokeStyle=`hsla(${hue},55%,55%,${(1-d/170)*.35})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+for(const n of nodes){ctx.fillStyle=`hsla(${hue},60%,65%,.8)`;ctx.beginPath();ctx.arc(n.x,n.y,1.6,0,7);ctx.fill();}
+}
+requestAnimationFrame(draw);
+})();
+
+/* ---------- motion: Lenis + GSAP ---------- */
+let lenis=null;
+if(window.Lenis&&!reduced){lenis=new Lenis({lerp:.09,smoothWheel:true});
+if(window.gsap){lenis.on('scroll',()=>window.ScrollTrigger&&ScrollTrigger.update());
+gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+else{(function raf(t){lenis.raf(t);requestAnimationFrame(raf);})(0);}}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
+lenis?lenis.scrollTo(t,{offset:0,duration:1.4}):t.scrollIntoView({behavior:reduced?'auto':'smooth'});}));
+$('#to-top').onclick=()=>lenis?lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+
+const panels=$$('.svc-panel');
+function setService(i){
+panels.forEach((p,j)=>p.classList.toggle('active',i===j));
+$('#svc-now').textContent=String(i+1).padStart(2,'0');
+$('#svc-bar').style.width=((i+1)/5*100)+'%';
+hueTarget=[80,25,0,210,265][i];
+}
+if(window.gsap&&window.ScrollTrigger&&!reduced){
+gsap.registerPlugin(ScrollTrigger);
+gsap.fromTo('#hero-img',{scale:1.14},{scale:1.02,duration:2.2,ease:'power3.out'});
+gsap.utils.toArray('.mask>span').forEach(s=>{
+gsap.fromTo(s,{yPercent:115},{yPercent:0,duration:1.15,ease:'power4.out',
+scrollTrigger:{trigger:s,start:'top 88%'}});});
+gsap.utils.toArray('.fade').forEach(el=>{
+gsap.fromTo(el,{y:36,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',
+scrollTrigger:{trigger:el,start:'top 90%'}});});
+gsap.utils.toArray('.sec-title,.about-lead').forEach(el=>{
+ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>{const s=el.querySelector('span span')||el;}});});
+if(matchMedia('(min-width:1024px)').matches){
+ScrollTrigger.create({trigger:'#svc-pin',start:'top top',end:'+=2600',pin:true,scrub:.4,
+onUpdate:self=>setService(Math.min(4,Math.floor(self.progress*5)))});
+}else{
+panels.forEach((p,i)=>ScrollTrigger.create({trigger:p,start:'top 60%',end:'bottom 40%',
+onToggle:s=>s.isActive&&setService(i)}));
+}
+}else{ panels.forEach(p=>p.classList.add('active'));}
+setService(0);
+if(location.search.includes('static')&&location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>scrollTo(0,t.offsetTop),60);}
+</script>
+</body>
+</html>
