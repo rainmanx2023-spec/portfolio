@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>交易下單確認 Before / After：Roy Xiong</title>
-<meta name="description" content="Design-100 挑戰產出 #1：交易下單確認畫面概念改版。三步進度加確認勾選，送出前先理解風險。">
+<meta name="description" content="Design-100 挑戰產出 #1：交易下單確認畫面概念改版。步驟留給手機，同屏留給桌面，勾選留給異常，硬攔截留給系統。">
 <style>
 /* Hallmark · genre: editorial · macrostructure: case-study · theme: dark-ledger */
 :root{
@@ -22,31 +22,39 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-he
 .kicker{font-size:var(--t-xs);color:var(--faint);font-weight:700}
 h1{font-size:var(--t-h);line-height:1.25;margin-top:8px;text-wrap:balance}
 .claim{font-size:var(--t-lg);color:var(--accent);font-weight:700;margin-top:8px}
-.lead{color:var(--muted);font-size:var(--t-md);margin-top:16px;max-width:640px}
+.lead{color:var(--muted);font-size:var(--t-md);margin-top:16px;max-width:680px}
 .board{margin-top:32px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .board img{display:block;width:100%;height:auto}
+.board a:hover img{outline:1px solid var(--accent);outline-offset:3px}
+.cap{font-size:var(--t-xs);color:var(--muted);margin-top:12px}
 .pair{display:flex;gap:24px;margin-top:40px;flex-wrap:wrap}
 .col{flex:1 1 300px;min-width:0}
 .lbl{font-size:var(--t-xs);font-weight:800;margin-bottom:8px}
-.lbl.b{color:var(--before)}.lbl.a{color:var(--accent)}a:active{opacity:.75}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lbl.b{color:var(--before)}.lbl.a{color:var(--accent)}
 .frame{border:1px solid var(--line);border-radius:24px;overflow:hidden;max-width:390px}
 .frame img{display:block;width:100%;height:auto}
 h2{font-size:var(--t-xl);margin-top:48px;text-wrap:balance}
+.sub{color:var(--muted);font-size:var(--t-md);margin-top:8px;max-width:680px}
 .notes{margin-top:8px}
 .note{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--hairline);align-items:center}
 .n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:var(--t-sm);display:flex;align-items:center;justify-content:center;flex:none}
 .note b{font-size:var(--t-md)}
 .note p{font-size:var(--t-sm);color:var(--muted);margin-top:4px}
-.cap{font-size:var(--t-xs);color:var(--muted);margin-top:12px}
+.states{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.statecard{color:var(--text);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.statecard img{display:block;width:100%;height:auto}
+.statecard .sc{padding:16px}
+.statecard b{font-size:var(--t-md)}
+.statecard p{font-size:var(--t-sm);color:var(--muted);margin-top:4px}
 .foot{margin-top:32px;font-size:var(--t-xs);color:var(--faint);border-top:1px solid var(--hairline);padding-top:16px}
 a{color:var(--accent)}a:active{opacity:.75}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .foot a:hover{color:var(--text);text-decoration-thickness:2px}
-.board a:hover img{outline:1px solid var(--accent);outline-offset:3px}
 @media (max-width:640px){
   .wrap{padding:32px 16px 56px}
   h1{font-size:var(--t-hm)}
   .claim{font-size:var(--t-md)}
   .frame{max-width:100%}
+  .states{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
@@ -54,32 +62,58 @@ a{color:var(--accent)}a:active{opacity:.75}a:focus-visible{outline:2px solid var
 <div class="wrap">
   <div class="kicker">Design-100 挑戰，Week 1 產出 #1</div>
   <h1>交易下單確認 Before / After</h1>
-  <p class="claim">三步進度加確認勾選，送出前先理解風險。</p>
-  <p class="lead">下單確認是交易流程裡最容易出錯的一頁。常見版本把費用藏在連結後面、兩個按鈕同等權重、數字沒有對齊，使用者送出前其實沒有真的看懂自己在買什麼。這次改版把確認拆成可理解的步驟，讓風險在送出前先被看見。</p>
+  <p class="claim">步驟留給手機，同屏留給桌面，勾選留給異常，硬攔截留給系統。</p>
+  <p class="lead">下單確認是交易流程裡最容易出錯的一頁。常見版本把費用藏在連結後面、兩個按鈕同等權重、數字沒有對齊，使用者送出前其實沒有真的看懂自己在買什麼。這次改版先查了主用戶在哪個裝置交易：活躍交易全球以手機為主場，日本股票全齡仍以桌面為主場，大額與複雜訂單偏桌面。因此桌面版把價格偏離、總金額與保證金後果放在同一眼內，手機版保留分步，兩邊不是同一畫面的大小版。</p>
 
-  <div class="board"><a href="../assets/img/design100-01-board.png"><img src="../assets/img/design100-01-board.png" width="3200" height="2320" fetchpriority="high" alt="交易下單確認 Before 與 After 對照圖，含四項改版決策與按鈕狀態"></a></div>
-  <p class="cap">對照圖可點開全尺寸原圖放大閱讀。按鈕狀態：預設、懸停、按下、停用、載入、送出成功、重複送出錯誤提示；勾選狀態：未勾選確認時送出鈕停用，已勾選後可送出；步進器到下限與購買力上限時停用。</p>
+  <h2>桌面終端：同屏看見風險</h2>
+  <p class="sub">桌面空間足夠，錯誤的本質是欄位之間的矛盾，矛盾只有同屏才看得見。左邊是市場參照與價格偏離，中間是訂單本體與一句話摘要，右邊是送出前的風險衝擊三欄對照。常態訂單不出現勾選，因為每筆都勾選會被習慣性點穿。</p>
+  <div class="board"><span class="concept-tag">Concept</span><a href="../assets/img/design100-01/desktop-normal.png"><img src="../assets/img/design100-01/desktop-normal.png" width="2880" height="1882" fetchpriority="high" alt="桌面交易終端下單確認：市場參照、訂單本體、風險衝擊三欄同屏，送出按鈕寫明買入股數與金額"></a></div>
+  <p class="cap">桌面主畫面，可點開全尺寸原圖。價格偏離 0.0% 時無勾選，送出按鈕直接寫明動作與金額。手機閱讀時看下方放大裁圖，裁圖亦可點開。桌面狀態另含賣出余力回補、保證金跨 80% 勾選、超余力停用、賣出超持倉停用、價格無效欄位錯誤，皆在終端畫面即時連動。</p>
+  <div class="states">
+    <div class="statecard"><a href="../assets/img/design100-01/crop4x-desktop-dev.png"><img src="../assets/img/design100-01/crop4x-desktop-dev.png" width="572" height="188" loading="lazy" alt="放大裁圖：價格偏離條與偏離百分比文字"></a><div class="sc"><b>偏離條放大</b><p>指値與賣價的距離即時可見，偏離 3.6% 時條轉金色並寫明需要確認。</p></div></div>
+    <div class="statecard"><a href="../assets/img/design100-01/crop4x-desktop-ack.png"><img src="../assets/img/design100-01/crop4x-desktop-ack.png" width="1212" height="240" loading="lazy" alt="放大裁圖：異常勾選框與寫出異常本身的文案"></a><div class="sc"><b>勾選放大</b><p>勾選文案寫出異常本身，兩項異常一併列出：價格高於賣價 3.6%，保證金使用率 98.4%，我確認這是我的意圖。</p></div></div>
+  </div>
+
+  <div class="states">
+    <div class="statecard">
+      <a href="../assets/img/design100-01/desktop-warning.png"><img src="../assets/img/design100-01/desktop-warning.png" width="2880" height="1882" loading="lazy" alt="桌面軟警告狀態：價格偏離 3.6% 與保證金 98.4% 雙異常時出現具體勾選，送出鈕停用直到勾選"></a>
+      <div class="sc"><b>異常才出現勾選</b><p>價格偏離 3.6%、保證金使用率 98.4% 時，勾選文案把兩項異常一併寫出，送出鈕在勾選前停用。警告稀有且具體，才不會被點穿。</p></div>
+    </div>
+    <div class="statecard">
+      <a href="../assets/img/design100-01/desktop-blocked.png"><img src="../assets/img/design100-01/desktop-blocked.png" width="2880" height="1882" loading="lazy" alt="桌面硬攔截狀態：價格偏離 12.4% 超過 10% 上限、同時超過買付余力且保證金使用率 106.7%，三項原因並列，送出鈕停用"></a>
+      <div class="sc"><b>硬攔截不給覆寫</b><p>偏離超過 10% 上限時送出直接停用並寫明原因，此圖同時超過買付余力且保證金使用率 106.7%，三項原因並列於攔截文。警告不是攔截，可覆寫的警告在壓力下等於沒有警告。</p></div>
+    </div>
+  </div>
+
+  <h2>手機版：同一模型，更少空間</h2>
+  <p class="sub">手機分步是寬度限制，不是分步本身比較安全。手機版保留三步進度與確認勾選，總額固定在底部動作列，讓取捨與層級在小螢幕上經得起壓縮。同一套元件與狀態規格跨裝置共用，桌面與手機的狀態定義一致。</p>
+  <div class="board"><a href="../assets/img/design100-01/board-final.png"><img src="../assets/img/design100-01/board-final.png" width="3200" height="2320" loading="lazy" alt="手機版交易下單確認 Before 與 After 對照圖，含四項改版決策與按鈕狀態"></a></div>
+  <p class="cap">手機對照圖可點開全尺寸原圖放大閱讀。按鈕狀態：預設、懸停、按下、停用、載入、送出成功、重複送出錯誤提示；勾選狀態：未勾選確認時送出鈕停用，已勾選後可送出；步進器到下限與購買力上限時停用。</p>
 
   <div class="pair">
     <div class="col">
       <div class="lbl b">Before，常見問題版</div>
-      <div class="frame"><img src="../assets/img/design100-01-before.png" width="780" height="1688" loading="lazy" alt="改版前：費用藏在連結後、雙按鈕同權重、數字未對齊"></div>
+      <div class="frame"><img src="../assets/img/design100-01/before.png" width="780" height="1688" loading="lazy" alt="改版前：費用藏在連結後、雙按鈕同權重、數字未對齊"></div>
     </div>
     <div class="col">
       <div class="lbl a">After，理解後送出</div>
-      <div class="frame"><img src="../assets/img/design100-01-after.png" width="780" height="1822" loading="lazy" alt="改版後：三步進度、帳本式費用列、確認勾選、單一主動作"></div>
+      <div class="frame"><img src="../assets/img/design100-01/after.png" width="780" height="1822" loading="lazy" alt="改版後：三步進度、帳本式費用列、確認勾選、單一主動作"></div>
     </div>
   </div>
 
   <h2>四個改版決策</h2>
   <div class="notes">
-    <div class="note"><span class="n">1</span><div><b>進度可見</b><p>三段進度條標明已在最後一步，降低中途不安。</p></div></div>
-    <div class="note"><span class="n">2</span><div><b>數量可就地調整</b><p>步進器放在商品卡內，改數量不用退回上一頁，邊界時按鈕停用。</p></div></div>
-    <div class="note"><span class="n">3</span><div><b>帳本式費用列</b><p>費用與成交後購買力同一張帳本，逐行核對。</p></div></div>
-    <div class="note"><span class="n">4</span><div><b>理解後才送出</b><p>勾選確認未達價不成交，總額固定在底部動作列。</p></div></div>
+    <div class="note"><span class="n">1</span><div><b>裝置分化，不做大小版</b><p>桌面同屏照合欄位矛盾，手機分步承載寬度限制；主裝置依查證的主用戶分布決定，不預設手機優先。</p></div></div>
+    <div class="note"><span class="n">2</span><div><b>風險衝擊三欄對照</b><p>成交金額、買付余力、保證金使用率以現在、變化、成交後同屏呈現，後果在送出前可見。</p></div></div>
+    <div class="note"><span class="n">3</span><div><b>勾選留給異常</b><p>常態訂單不出現勾選；偏離超門檻時勾選文案寫出異常本身，超硬上限直接停用送出。</p></div></div>
+    <div class="note"><span class="n">4</span><div><b>按鈕寫明動作與金額</b><p>送出鈕寫「買入 100 股 · ¥285,350」（含手續費），摘要句複述價格、股數與有效期；Enter 不等於送出，警告出現時以即時播報提醒且不劫持輸入焦點，送出後焦點落狀態訊息。</p></div></div>
   </div>
 
-  <p class="foot">概念改版，練習作品，非客戶專案。Before 為依常見缺陷重建的對照版，金額與費用為示範數字。這是 Design-100 公開挑戰的第一件產出，20 週共 100 件。回到 <a href="../index.html">作品集首頁</a>。</p>
+  
+<section class="recruiter-card" aria-label="Recruiter summary"><h2>Recruiter summary</h2><dl class="recruiter-grid"><div><dt>Problem</dt><dd>Order confirmation is where trading errors happen: fees hidden behind links, two equal-weight buttons, unaligned numbers, so users submit without understanding what they are buying.</dd></div><div><dt>My responsibility</dt><dd>Solo concept redesign, Design-100 challenge week 1 output 1. Device strategy was researched first: desktop carries the evidence where field contradictions must be seen together, mobile keeps steps.</dd></div><div><dt>Key decision</dt><dd>Steps stay on mobile, same-screen comparison stays on desktop, checkboxes appear only for anomalies, and hard limits block submission without override.</dd></div><div><dt>Verified result</dt><dd>Concept work, not a client project. Desktop terminal and mobile flow share one component and state specification, with anomaly, margin and hard-limit states shown live.</dd></div></dl><p lang="ja">日本語要約：注文確認は取引の誤りが起きやすい画面です。デスクトップでは価格乖離、総額、証拠金への影響を同画面で比較し、モバイルでは段階表示を維持しました。確認チェックは異常時のみに表示し、上限超過は送信自体を止めます。概念改版であり、クライアント案件ではありません。</p></section>
+<section class="chap reflection"><div class="wrap chap-grid"><div class="rail mono">Reflection</div><div class="body"><p class="big">What this concept does not yet prove is behaviour under pressure. The next evidence is a five-person task test on the anomaly state: whether traders read the checkbox text as their own intent or click through it. If they click through, the threshold moves, not the wording.</p></div></div></section>
+<section class="chap project-cta" aria-label="Project inquiries"><div class="wrap chap-grid"><div class="body"><h2>Hiring a product designer?</h2><p>I am seeking a full-time product design role in Japan, remote or hybrid, starting April 2027. I reply within one business day.</p><div class="hero-cta"><a class="btn" href="mailto:harry61033@gmail.com?subject=Product%20design%20role"><span>Email Roy</span></a><a class="btn ghost" href="../resume-en.pdf" download><span>Download English resume</span></a></div></div></div></section>
+<p class="foot">概念改版，練習作品，非客戶專案。Before 為依常見缺陷重建的對照版，金額與費用為示範數字。裝置策略查證：全球 FX/CFD 手機交易占比 64.6%（Finance Magnates Intelligence 2025），日本股票 PC/平板 53.6%（日本証券業協会 2026），硬攔截門檻量級參照 IBKR 公開的 10%。這是 Design-100 公開挑戰的第一件產出，20 週共 100 件。回到 <a href="../index.html">作品集首頁</a>。</p>
 </div>
 </body>
 </html>

@@ -20,7 +20,7 @@
 <link rel="preload" href="../fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
-<script src="../js/boot.js"></script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready');},600);</script>
 <script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script>
 </head>
 <body id="top">
@@ -54,7 +54,7 @@
       <p class="crumb mono"><a href="../index.html#style" data-zh="工作方式" data-ja="働き方">Working style</a><span aria-hidden="true">/</span><span aria-current="page" data-zh="生產方式詳述" data-ja="制作の進め方の詳細">How I run production</span></p>
       <h1 class="c-title" id="ct" data-zh="生產方式詳述" data-ja="制作の進め方の詳細">How I run production</h1>
       <p class="ja-notice" data-ja-only hidden>このケーススタディの要約は日本語でご覧いただけます。本文は英語で掲載しています。</p>
-      <p class="c-sub" data-zh="工具負責量體，我負責方向、品味與最後驗收。每一幀畫面都對照設計系統檢查間距、顏色與對比度，讀回確認過，才算完成。" data-ja="大規模なデザイン業務でも、一貫性が保たれ、項目ごとに確認できる成果物をお渡しします。方向性とルールは私が決め、すべての画面をデザインシステムと照合して間隔、色、コントラストを確認し、読み戻して初めて完了とします。最終判断は私が行います。">You get large design work that stays consistent and can be checked line by line. I set the direction and the rules, every screen is checked against the design system for spacing, color and contrast, and nothing counts as done until it has been read back and verified. The final judgement is mine.</p>
+      <p class="c-sub" data-zh="工具負責量體，我負責方向、品味與最後驗收。每一幀畫面都對照設計系統檢查間距、顏色與對比度，讀回確認過，才算完成。" data-ja="大規模なデザイン業務でも、一貫性が保たれ、項目ごとに確認できる成果物をお渡しします。方向性とルールは私が決め、すべての画面をデザインシステムと照合して間隔、色、コントラストを確認し、読み戻して初めて完了とします。最終判断は私が行います。">Large design work stays consistent here because the rules are written down and each screen is compared with them. I set the direction and the rules, every screen is checked against the design system for spacing, color and contrast, and I count a screen as done only after I have opened the finished frame and checked it against the rules. The final judgement is mine.</p>
       <dl class="meta">
         <div><dt class="mono" data-zh="範圍" data-ja="範囲">Scope</dt><dd data-zh="設計生產流程，2026" data-ja="デザイン生産フロー、2026年">Design production workflow, 2026</dd></div>
         <div><dt class="mono" data-zh="角色" data-ja="役割">Role</dt><dd data-zh="方向、規則與最終驗收由我負責。建置與檢查依這些寫下來的規則進行，建置的人不驗收自己的工作。" data-ja="方向性、ルール、最終確認は私の担当です。構築と確認は文書化されたルールに従って進み、作った本人が自分の仕事を検収しません。">Direction, rules and final acceptance are mine. Build and checking follow those written rules, and whoever builds a page does not accept their own work.</dd></div>
@@ -82,7 +82,7 @@
         <div class="rail mono" data-zh="流程" data-ja="プロセス">The pipeline</div>
         <div>
           <h2 data-zh="四個步驟，順序不能換。" data-ja="4つのステップ、順序は変えません。">Four steps, in an order that does not change.</h2>
-          <p data-zh="順序本身就是品質控管：沒有分母就不開工，沒有系統就不做頁面，沒有定稿文案就不建置，沒有驗證就不算完成。" data-ja="順序そのものが品質管理です。分母がなければ始めず、システムがなければ画面を作らず、確定したコピーがなければ構築せず、確認がなければ完了にしません。">The order is the quality control: no build without a denominator, no pages without a system, no screens without final copy, and nothing is complete before it is verified.</p>
+          <p data-zh="順序本身在做品質工作：先數清範圍，再建系統，接著定稿文案，然後建置畫面並逐幀檢查。" data-ja="順序そのものが品質管理です。分母がなければ始めず、システムがなければ画面を作らず、確定したコピーがなければ構築せず、確認がなければ完了にしません。">The order does the quality work. I count the scope first, build the system next, lock the copy, then build screens and check each finished frame.</p>
         </div>
       </div>
       <div class="cs-body"><ol class="flow-steps" role="list">
@@ -109,6 +109,18 @@
         <li><b data-zh="逐項檢查，人工決策" data-ja="項目ごとの確認、判断は人が行う">Item-by-item checks, human decisions</b><span data-zh="一致性、對齊、間距、顏色與元件使用逐項檢查，交付前每一幀畫面都驗證對比度與無障礙。檢查輔助我的判斷，不取代真實使用者的易用性測試。" data-ja="一貫性、整列、間隔、色、コンポーネントの使い方は項目ごとに確認し、納品前に全画面でコントラストとアクセシビリティを検証します。確認は私の判断を支えるもので、実ユーザーによるテストの代わりにはなりません。">Consistency, alignment, spacing, color and component use are checked item by item, and contrast and accessibility are verified on every screen before delivery. The checks support my judgment and never replace usability testing with real users.</span></li>
         <li><b data-zh="獨立驗收" data-ja="独立した検収">Independent checking</b><span data-zh="Vantage 重建的 11 頁全數以一份與建置紀錄分開的驗收清單驗收。只有建置紀錄支撐的那一頁維持「待查」標記。標記留在紀錄裡，沒有被湊成通過。" data-ja="Vantage再構築の11ページはすべて、構築記録とは別の検収チェックリストで検収しました。構築記録だけに支えられた1ページは「要確認」の印のままです。その印は記録に残り、合格には丸められていません。">On the Vantage rebuild, all eleven pages were accepted against a checklist kept separate from the build notes. The one page backed only by a build note stayed marked still to check. The flag stayed in the record instead of being rounded up to a pass.</span></li>
       </ul></div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="實例" data-ja="実例">Worked example</div>
+        <div>
+          <h2 data-zh="複查抓到的，是建置當下看不見的錯。" data-ja="確認で見つかるのは、構築中には見えない誤りです。">The second look catches what building misses.</h2>
+          <p data-zh="兩件實事說明這套流程怎麼運作。第一件是 Vantage 重建的盤點：我先把公開站的 4,506 頁用主導覽、頁尾連結與網站地圖三方對照，歸納成 16 個模板家族，再把範圍固定為 249 項才開始做頁面。盤點數字只當盤點用，沒有一頁是靠盤點數字冒充完成的。第二件是樣式檢查：CSS 有效性稽核找到三處把 minmax 巢狀寫進另一個 minmax 的 grid 宣告。瀏覽器會直接丟棄這種宣告且不報錯，VT Markets 頁的旅程圖因此塌成單欄巨圖，頁高拉到 53,906px。修法是把三處改回合法的單層 minmax。旅程圖恢復 7 欄，頁高降到 16,683px，全站 13 頁以桌機與手機寬度重跑，溢出與錯誤都是零。建置的人不驗收自己的頁面，所以這類錯誤是在交出之前被攔下，不是在上線之後。" data-ja="2つの実例でこのフローの動きを示します。1つ目はVantage再構築の棚卸しです。公開サイトの4,506ページをメインナビゲーション、フッターリンク、サイトマップの3方向で照合し、16のテンプレート群にまとめてから、範囲を249項目に固定して画面作りを始めました。棚卸しの数字は棚卸しとして扱い、完成ページの代わりには使っていません。2つ目はスタイル確認です。CSS有効性監査で、minmaxの中にminmaxを入れ子にしたgrid指定が3か所見つかりました。ブラウザはこの指定をエラーなしで捨てるため、VT Marketsページのジャーニー図は1列の大きな画像に崩れ、ページ高は53,906pxまで伸びていました。3か所を有効な単層minmaxへ直すと、ジャーニーは7列に戻り、ページ高は16,683pxになり、全13ページをデスクトップとモバイル幅で再確認して、あふれもエラーもゼロでした。作った本人が検収しないため、この種の誤りは公開後ではなく、渡す前に止まります。">Two pieces of real work show how this runs. The first is the Vantage rebuild audit. I cross-checked the public site's 4,506 pages three ways, through the main navigation, the footer links and the sitemap files, grouped them into 16 template families, and fixed the scope at 249 items before building any page. The inventory count stayed an inventory count. No page was counted as finished because it appeared in the inventory. The second is style checking. A CSS validity audit found three grid declarations written as a minmax nested inside another minmax. Browsers drop a declaration like that without any error message, so the journey strip on the VT Markets page collapsed into a single column of oversized images and the page stretched to 53,906 pixels tall. The fix replaced each nested declaration with a valid single minmax. The strip returned to seven columns, the page height fell to 16,683 pixels, and a re-run across all 13 pages at desktop and mobile widths showed no overflow and no errors. Because whoever builds a page does not accept their own work, errors of this kind are stopped before handoff, while there is still time to fix them properly.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -147,8 +159,8 @@
   <section class="chap project-cta" aria-label="Project inquiries">
     <div class="wrap chap-grid">
       <div class="body">
-        <h2 data-zh="正在招募產品設計師？" data-ja="プロダクトデザイナーをお探しですか">Hiring a product designer?</h2>
-        <p data-zh="我希望自 2027 年 4 月起在日本擔任全職產品設計職，可遠距或混合辦公。英文履歷可直接下載，我會在一個工作日內回覆。" data-ja="2027年4月から、日本国内でフルタイムのプロダクトデザイン職に就くことを希望しています。リモートとハイブリッドに対応できます。英語版履歴書はダウンロードできます。1営業日以内に返信します。">I am seeking a full-time product design role in Japan, remote or hybrid, starting April 2027. The English resume is ready to download, and I reply within one business day. The English resume is ready to download, and I reply within one business day.</p>
+        <h2 data-zh="正在招募產品設計師？" data-ja="プロダクトデザイナーをお探しですか。">Hiring a product designer?</h2>
+        <p data-zh="我希望自 2027 年 4 月起在日本擔任全職產品設計職，可遠距或混合辦公。英文履歷可直接下載，我會在一個工作日內回覆。" data-ja="2027年4月から、日本国内でフルタイムのプロダクトデザイン職に就くことを希望しています。リモートとハイブリッドに対応できます。英語版履歴書はダウンロードできます。1営業日以内に返信します。">I am seeking a full-time product design role in Japan, remote or hybrid, starting April 2027. The English resume is ready to download, and I reply within one business day.</p>
         <div class="hero-cta"><a class="btn" href="mailto:harry61033@gmail.com?subject=Product%20design%20role"><span data-zh="寄信給 Roy" data-ja="Royにメール">Email Roy</span></a><a class="btn ghost" href="../resume-en.pdf" download><span data-zh="下載英文履歷" data-ja="英語版履歴書をダウンロード">Download English resume</span></a></div>
       </div>
     </div>

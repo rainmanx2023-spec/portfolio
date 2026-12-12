@@ -17,7 +17,7 @@
 <link rel="preload" href="../fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
-<script src="../js/boot.js"></script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready');},600);</script>
 <script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script>
 </head>
 <body id="top">
@@ -58,10 +58,11 @@
       <p class="ja-notice" data-ja-only hidden>このページの要約は日本語でご覧いただけます。本文は英語で掲載しています。</p>
       <p class="lead" data-zh="元件庫與 Token 系統，讓多平台產品保持一致，也讓不同時區的團隊能直接實作。">Component libraries and token systems that keep multi-platform products consistent, and buildable by teams in other time zones.</p>
       <dl class="meta">
-        <div><dt class="mono">Components</dt><dd>274 in the VT Markets library</dd></div><div><dt class="mono">Tokens</dt><dd>193 in the Vantage rebuild</dd></div><div><dt class="mono">Variables</dt><dd>44 in the STARTRADER system</dd></div><div><dt class="mono">Coverage</dt><dd>iOS, Android and Web</dd></div>
+        <div><dt class="mono">Components</dt><dd>274 in the VT Markets library</dd></div><div><dt class="mono">Tokens</dt><dd>193 in the Vantage rebuild</dd></div><div><dt class="mono">Variables</dt><dd>44 in the STARTRADER system</dd></div><div><dt class="mono">Coverage</dt><dd>iOS, Android and Web</dd></div><div><dt class="mono" data-zh="期間" data-ja="期間">Duration</dt><dd>VT Markets 2023; STARTRADER 2024; Vantage study 2026</dd></div><div><dt class="mono" data-zh="團隊" data-ja="チーム">Team</dt><dd>Sole designer on the systems; Hytech teams on client work</dd></div><div><dt class="mono" data-zh="上線" data-ja="公開">Shipped</dt><dd>VT system shipped 2023; study systems labelled as studies</dd></div><div><dt class="mono" data-zh="成果" data-ja="成果">Result</dt><dd>274 components; 44 variables for 13 languages; 193 tokens</dd></div><div><dt class="mono" data-zh="來源" data-ja="出典">Source</dt><dd>Counts read back from the Figma files described</dd></div>
       </dl>
     </div>
   </section>
+  <section class="recruiter-card" aria-label="Recruiter summary" data-zh-label="招募者摘要" data-ja-label="採用担当者向けサマリー"><h2 data-zh="招募者摘要" data-ja="採用担当者向けサマリー">Recruiter summary</h2><dl class="recruiter-grid"><div><dt data-zh="面對的問題" data-ja="課題">Problem</dt><dd data-zh="交易產品同時活在手機、平板與網頁上，跨多種語言與明暗主題；沒有系統，每個畫面都會長出自己的規則。" data-ja="取引製品はスマートフォン、タブレット、Webに同時に存在し、多言語とライト・ダークの両テーマを持ちます。システムがなければ、画面ごとに独自のルールが生まれます。">Trading products live on phones, tablets and the web at once, in many languages and in light and dark themes. Without a system, every screen grows its own rules.</dd></div><div><dt data-zh="我的責任範圍" data-ja="担当範囲">My responsibility</dt><dd data-zh="我設計並交付元件庫與代幣系統，讓多平台產品保持一致，且能被其他時區的團隊建置。" data-ja="コンポーネントライブラリとトークンシステムを設計・納品し、多プラットフォーム製品の一貫性を保ち、他タイムゾーンのチームが構築できる状態にします。">I design and ship component libraries and token systems that keep multi-platform products consistent and buildable by teams in other time zones.</dd></div><div><dt data-zh="關鍵決策" data-ja="主要な判断">Key decision</dt><dd data-zh="系統完成的標準，是工程師能只靠規格建置、不需要開會，且建出來的東西與設計一致。" data-ja="システムの完成基準は、エンジニアが会議なしに仕様から構築でき、構築結果がデザインと一致することです。">A system is done when engineers can build from the spec without a meeting, and what they build matches the design.</dd></div><div><dt data-zh="已核實的結果" data-ja="確認済みの成果">Verified result</dt><dd data-zh="VT Markets 274 個元件、STARTRADER 44 個變數承載 13 種語言、Vantage 重建研究 193 個代幣值，皆可逐項查證。" data-ja="VT Marketsの274コンポーネント、13言語を担うSTARTRADERの44変数、Vantage再構築研究の193トークン値は、いずれも項目ごとに確認できます。">274 components at VT Markets, 44 variables carrying 13 languages at STARTRADER, and 193 token values in the Vantage rebuild study, each verifiable item by item.</dd></div></dl></section>
   <section class="chap brief">
     <div class="wrap chap-grid">
       <div class="rail mono">Background</div>
@@ -125,6 +126,21 @@
         </div>
         
       </a>
+    </div>
+  </section>
+
+  
+  <section class="chap cross-brand">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="跨品牌判斷" data-ja="ブランド横断の判断">Across four broker brands</div>
+      <div class="body"><p class="big" data-zh="同一個交易任務，我在四個經紀商品牌用不同解法處理，差異來自約束而不是偏好。VT Markets 是三平台共用一套元件語言，問題是規則漂移。STARTRADER 是一組變數同時承載明暗與 13 種語言，問題是組合爆炸。Vantage 是四階段共用一個外殼、跟單放進訂單流，問題是首次工作階段的連續性。Moneta 是閱讀順序先行、規格承載決策，問題是跨時區非同步交付。四案放在一起看，判斷的形狀是：先找出哪個約束最貴，再讓系統承載它。" data-ja="同じ取引タスクを4つのブローカーブランドで異なる解法で扱いました。違いは好みではなく制約から来ています。VT Marketsは3プラットフォームで1つのコンポーネント言語を共有し、課題はルールのずれでした。STARTRADERは1つの変数セットで明暗と13言語を担い、課題は組み合わせの爆発でした。Vantageは4段階を1つの構成で通し、コピートレードを注文フローに入れ、課題は初回セッションの連続性でした。Monetaは読み順を優先し、仕様が判断を担い、課題はタイムゾーンを跨ぐ非同期納品でした。4件を通して見える判断の形は、最も高くつく制約を先に見つけ、システムに担わせることです。">I have solved the same trading tasks four ways across four broker brands, and the differences come from constraints, not preference. VT Markets shared one component language across three platforms; the expensive problem was rule drift. STARTRADER carried light, dark and 13 languages on one variable set; the problem was combination explosion. Vantage held four stages in one shell with copy trading inside orders; the problem was first-session continuity. Moneta put reading order first and let specifications carry decisions; the problem was asynchronous delivery across time zones. Read together, the judgment has one shape: find the constraint that costs the most, then make the system carry it.</p></div>
+    </div>
+  </section>
+
+  <section class="chap reflection">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="反思" data-ja="振り返り">Reflection</div>
+      <div class="body"><p class="big" data-zh="我在自己的系統裡盯著的治理缺口是退役：不再值得占位的元件留在庫裡，會對之後每個決策課稅。我現在的做法，是對照生產使用檢視元件庫，把沒有畫面引用的退役或合併。這頁下一步欠的證據，是一份公開的治理說明，附採用與退役數字，讓這裡的系統以長期使用被評價，而不是交付當天的規模。" data-ja="自分のシステムで見ているガバナンスの欠落は廃止です。役割を果たさなくなったコンポーネントがライブラリに残ると、その後のすべての判断に負担をかけます。現在の進め方は、本番利用と照らしてライブラリを見直し、どの画面からも参照されていないものを廃止または統合することです。このページに次に必要な証拠は、採用数と廃止数を含むガバナンス説明の公開であり、システムを納品日の規模ではなく長期の利用で評価できるようにすることです。">The governance gap I watch in my own systems is retirement: components that stop earning their place stay in the library and tax every later decision. My current practice is to review the library against production use and retire or merge what no screen references. The next evidence I owe this page is a published governance note with adoption and retirement counts, so the systems here are judged by use over time, not by size on delivery day.</p></div>
     </div>
   </section>
 </main>

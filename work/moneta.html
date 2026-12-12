@@ -20,7 +20,7 @@
 <link rel="preload" href="../fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
-<script src="../js/boot.js"></script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready');},600);</script>
 <script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script>
 </head>
 <body id="top">
@@ -57,17 +57,19 @@
         <span aria-hidden="true">/</span>
         <span data-zh="案例研究" data-ja="ケーススタディ">Case study</span>
       </p>
-      <h1 class="c-title" id="ct">Moneta Markets</h1>
+      <h1 class="c-title" id="ct">Moneta Markets</h1><a class="outcome-jump" href="#outcome">Skip to outcome</a>
       <p class="ja-notice" data-ja-only hidden>このケーススタディの要約は日本語でご覧いただけます。本文は英語で掲載しています。</p>
       <dl class="meta">
         <div><dt class="mono" data-zh="客戶" data-ja="クライアント">Client</dt><dd data-zh="Moneta Markets，外匯與差價合約經紀商">Moneta Markets, FX/CFD broker</dd></div>
         <div><dt class="mono" data-zh="年份" data-ja="年">Year</dt><dd>2025 to 2026</dd></div>
-        <div><dt class="mono" data-zh="角色" data-ja="役割">Role</dt><dd data-zh="UI/UX Designer，遠距全職合約">UI/UX Designer, Full-time remote contract</dd></div>
-        <div><dt class="mono" data-zh="範圍" data-ja="範囲">Scope</dt><dd data-zh="交易畫面、下單流程與帳戶導覽" data-ja="取引画面、注文フロー、アカウント導線">Trading screens, order flow and account navigation</dd></div>
+        <div><dt class="mono" data-zh="角色" data-ja="役割">Role</dt><dd data-zh="UI/UX Designer，八個月遠距合約">UI/UX Designer, eight-month remote contract</dd></div>
+        <div><dt class="mono" data-zh="範圍" data-ja="範囲">Scope</dt><dd data-zh="交易畫面、下單流程與帳戶導覽" data-ja="取引画面、注文フロー、アカウント導線">Trading screens, order flow and account navigation</dd></div><div><dt class="mono" data-zh="期間" data-ja="期間">Duration</dt><dd>Dec 2025 – Jul 2026, remote contract</dd></div><div><dt class="mono" data-zh="團隊" data-ja="チーム">Team</dt><dd>Sole designer; Taiwan engineering team, async handoff</dd></div><div><dt class="mono" data-zh="上線" data-ja="公開">Shipped</dt><dd>Designs and component specs delivered to engineering</dd></div><div><dt class="mono" data-zh="成果" data-ja="成果">Result</dt><dd>3 workstreams handed off in one spec format; 6 case screens</dd></div><div><dt class="mono" data-zh="來源" data-ja="出典">Source</dt><dd>Case screens and design record; Positions and Account frames redrawn, sample data</dd></div>
       </dl>
-      <section class="recruiter-card" aria-label="Recruiter summary" data-zh-label="招募者摘要" data-ja-label="採用担当者向けサマリー"><h2 data-zh="招募者摘要" data-ja="採用担当者向けサマリー">Recruiter summary</h2><dl class="recruiter-grid"><div><dt data-zh="面對的問題" data-ja="課題">Problem</dt><dd data-zh="價格持續變動時，交易者得在同一個小畫面上四處找報價、持倉與下單動作。" data-ja="価格が動き続ける中、トレーダーは小さな画面で気配値、ポジション、注文操作を探し回らなければなりませんでした。">Traders had to hunt across one small screen for quotes, positions and order actions while prices kept moving.</dd></div><div><dt data-zh="我的責任範圍" data-ja="担当範囲">My responsibility</dt><dd data-zh="八個月全職遠距合約的 UI/UX Designer。我一人全程負責交易畫面、下單流程與帳戶管理。" data-ja="8か月間のフルタイム・リモート契約でUI/UXデザイナーを担当し、取引画面、注文フロー、アカウント管理を一貫して担当しました。">UI/UX Designer on an eight-month full-time remote contract. I owned trading screens, order flow and account management end to end.</dd></div><div><dt data-zh="關鍵決策" data-ja="主要な判断">Key decision</dt><dd data-zh="先定閱讀順序，讓報價、持倉與動作照交易者查看的次序排列。" data-ja="読み順を優先し、気配値、ポジション、操作をトレーダーが確認する順序に合わせました。">Reading order came first: quotes, positions and actions follow the order a trader checks them.</dd></div><div><dt data-zh="已核實的結果" data-ja="確認済みの成果">Verified result</dt><dd data-zh="三條工作線交付為 Figma 設計與元件規格，台灣工程團隊不必開會就能照著建置。" data-ja="3つのワークストリームをFigmaデザインとコンポーネント仕様として納品し、台湾のエンジニアリングチームが会議なしで作れる形にしました。">Three workstreams delivered as Figma designs and component specs the Taiwan engineering team could build from without meetings.</dd></div></dl></section>
+      <section class="recruiter-card" aria-label="Recruiter summary" data-zh-label="招募者摘要" data-ja-label="採用担当者向けサマリー"><h2 data-zh="招募者摘要" data-ja="採用担当者向けサマリー">Recruiter summary</h2><dl class="recruiter-grid"><div><dt data-zh="面對的問題" data-ja="課題">Problem</dt><dd data-zh="價格持續變動時，交易者得在同一個小畫面上四處找報價、持倉與下單動作。" data-ja="価格が動き続ける中、トレーダーは小さな画面で気配値、ポジション、注文操作を探し回らなければなりませんでした。探す時間は動く価格との競争であり、誤タップによる注文や入金の失敗はサポート案件となり、ブローカーを離れる理由になります。">On the old layout, a trader checking a position had to leave the quote, find the position list, then come back to place the order. Prices moved during that detour, and a wrong tap meant a wrong order or a deposit that failed.</dd></div><div><dt data-zh="我的責任範圍" data-ja="担当範囲">My responsibility</dt><dd data-zh="八個月遠距合約的 UI/UX Designer。我一人全程負責交易畫面、下單流程與帳戶管理。" data-ja="8か月のリモート契約でUI/UXデザイナーを担当し、取引画面、注文フロー、アカウント管理を一貫して担当しました。">UI/UX Designer on an eight-month remote contract. I owned trading screens, order flow and account management across three workstreams.</dd></div><div><dt data-zh="關鍵決策" data-ja="主要な判断">Key decision</dt><dd data-zh="每張交易畫面都用同一個閱讀順序：先報價，再持倉，最後下單動作。" data-ja="すべての取引画面で読み順を1つに固定しました。気配値、ポジション、注文操作の順です。">I fixed one reading order for every trading screen. Quotes come first, then positions, then the order actions.</dd></div><div><dt data-zh="已核實的結果" data-ja="確認済みの成果">Verified result</dt><dd data-zh="三條工作線以 Figma 設計與元件規格交給台灣團隊。規格寫明狀態、間距與行為，工程師照檔案建置，不必另外開會問。" data-ja="3つのワークストリームをFigmaデザインとコンポーネント仕様で台湾チームへ渡しました。仕様に状態、間隔、挙動を書いたため、エンジニアは確認の会議なしでファイルから実装できました。">Three workstreams went to the Taiwan team as Figma designs with component specs. The specs named the states, spacing and behaviour, so engineers built from the file instead of booking a call to ask.</dd></div></dl></section>
+      <ul class="ledger scale-line" role="list"><li><b>8</b><span data-zh="個月遠距合約" data-ja="か月のリモート契約">months on a remote contract</span></li><li><b>3</b><span data-zh="條工作線：交易畫面、下單流程、帳戶管理" data-ja="つのワークストリーム：取引画面、注文フロー、アカウント管理">workstreams: trading screens, order flow, account management</span></li><li><b>6</b><span data-zh="幀本案例畫面" data-ja="点のケース画面">screens in this case study</span></li><li><b data-zh="規格" data-ja="仕様">Specs</b><span data-zh="交付格式：Figma 設計加元件規格" data-ja="納品形式：Figmaデザインとコンポーネント仕様">handoff format: Figma designs with component specifications</span></li></ul>
+      <section class="ja-case-summary" lang="ja" aria-label="日本語サマリー"><h2>日本語サマリー</h2><dl class="ja-case-grid"><div><dt>課題</dt><dd>価格が動き続ける中、トレーダーは小さな画面で気配値、ポジション、注文操作を探し回らなければなりませんでした。探す時間は動く価格との競争であり、誤タップによる注文や入金の失敗はサポート案件となり、ブローカーを離れる理由になります。</dd></div><div><dt>担当範囲</dt><dd>8か月のリモート契約でUI/UXデザイナーを担当し、取引画面、注文フロー、アカウント管理を一貫して担当しました。</dd></div><div><dt>主要な判断</dt><dd>すべての取引画面で読み順を1つに固定しました。気配値、ポジション、注文操作の順です。</dd></div><div><dt>確認済みの成果</dt><dd>3つのワークストリームをFigmaデザインとコンポーネント仕様で台湾チームへ渡しました。仕様に状態、間隔、挙動を書いたため、エンジニアは確認の会議なしでファイルから実装できました。本ケースには画面6点を掲載し、保有ポジションとアカウントの2点は設計記録をもとに再描画しています。</dd></div></dl></section>
       <div class="c-stage">
-        <figure class="board"><img src="../assets/img/board-v7-moneta.webp" srcset="../assets/img/board-v7-moneta-960.webp 960w, ../assets/img/board-v7-moneta.webp 1792w" sizes="(max-width: 900px) 100vw, 1150px" width="1792" height="1344" alt="Moneta Markets place-order presentation board: every cost, before the trade; concept redesign study" fetchpriority="high" decoding="async"></figure>
+        <figure class="board"><span class="concept-tag">Concept redesign study</span><img src="../assets/img/board-v7-moneta.webp" srcset="../assets/img/board-v7-moneta-960.webp 960w, ../assets/img/board-v7-moneta.webp 1792w" sizes="(max-width: 900px) 100vw, 1150px" width="1792" height="1344" alt="Moneta Markets place-order presentation board: every cost, before the trade; concept redesign study" fetchpriority="high" decoding="async"></figure>
         <div class="stage">
           <div class="phones">
             <figure class="ph"><img fetchpriority="high" src="../assets/img/moneta-home.webp" srcset="../assets/img/moneta-home-400.webp 400w, ../assets/img/moneta-home.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="Moneta Markets markets screen with watchlist, quotes and account summary" decoding="async"></figure>
@@ -88,11 +90,11 @@
     </div>
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="挑戰" data-ja="課題">Challenge</div>
-      <div class="body"><p class="big" data-zh="報價、持倉和下單動作擠在同一個小畫面上，每一項都要能一眼讀完，順序還要對得上交易者實際查看的次序。">Quotes, positions and order actions share one small screen. Each has to be readable in a single glance, in the order a trader actually checks them.</p></div>
+      <div class="body"><p class="big" data-zh="報價、持倉和下單動作擠在同一個小畫面上，每一項都要能一眼讀完，順序還要對得上交易者實際查看的次序。">Quotes, positions and order actions share one small screen. A trader reads them in that order under time pressure, so the layout has to match the checking order, not fight it.</p></div>
     </div>
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="角色" data-ja="役割">Role</div>
-      <div class="body"><p class="copy" data-zh="全職合約的 UI/UX Designer，在日本遠距工作。工程團隊在台灣，合作以非同步進行，溝通主要落在 Figma 檔案與規格上。">UI/UX Designer on a full-time contract, remote from Japan. The engineering team sat in Taiwan, so the work ran asynchronously and the Figma files carried the conversation.</p></div>
+      <div class="body"><p class="copy" data-zh="八個月遠距合約的 UI/UX Designer，在日本遠距工作。工程團隊在台灣，合作以非同步進行，溝通主要落在 Figma 檔案與規格上。">UI/UX Designer on an eight-month remote contract, working from Japan. The engineering team sat in Taiwan, so the work ran asynchronously and the Figma files carried the conversation.</p></div>
     </div>
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="限制" data-ja="制約">Constraints</div>
@@ -114,7 +116,6 @@
           <h2 data-zh="先定閱讀順序，再談造型。">Reading order first, then styling.</h2>
         </div>
       </div>
-      <figure class="board"><img src="../assets/img/board-inner-moneta-1.webp" srcset="../assets/img/board-inner-moneta-1-960.webp 960w, ../assets/img/board-inner-moneta-1.webp 1600w" sizes="(max-width: 900px) 100vw, 1150px" width="1600" height="1200" alt="Moneta Markets inner board, concept redesign: every cost, before the trade; the place-order screen with margin stated up front" loading="lazy" decoding="async"></figure>
       <div class="cs-body"><ul class="principles" role="list">
           <li><b data-zh="報價、持倉、下單排成一條閱讀線">Quotes, positions, orders in one reading order</b><span data-zh="交易版面重整後，三類資訊固定成一個順序，眼睛不用再找。">The trading layout was reorganized so the three kinds of information sit in a fixed sequence and the eye stops hunting.</span></li>
           <li><b data-zh="關鍵動作與狀態拉開層級">Key actions and states set apart</b><span data-zh="下單流程裡，主要動作和目前狀態用最強的對比，其餘資訊退後。">In the order flow, the primary action and the current state carry the strongest contrast on the screen; everything else steps back.</span></li>
@@ -128,7 +129,7 @@
       <div class="cs-h">
         <div class="rail mono" data-zh="設計流程" data-ja="プロセス">Process</div>
         <div>
-          <h2 data-zh="八個月，三條工作線，一種交付格式。">Eight months, three workstreams, one handoff format.</h2>
+          <h2 data-zh="八個月，三條工作線，規格交付格式。" data-ja="8か月、3つのワークストリーム、仕様納品形式です。">Eight months, three workstreams, a spec handoff format.</h2>
         </div>
       </div>
       <ol class="flow-steps" role="list">
@@ -150,7 +151,6 @@
           <p data-zh="畫面不含個人資料，帳號與餘額都是產品的範例數值。">Personal data does not appear on these screens; account numbers and balances are the app’s sample values.</p>
         </div>
       </div>
-      <figure class="board"><img src="../assets/img/board-inner-moneta-2.webp" srcset="../assets/img/board-inner-moneta-2-960.webp 960w, ../assets/img/board-inner-moneta-2.webp 1600w" sizes="(max-width: 900px) 100vw, 1150px" width="1600" height="1200" alt="Moneta Markets inner board, concept redesign: required margin and margin level after trading, shown before the order is placed" loading="lazy" decoding="async"></figure>
       <ol class="journey" role="list">
         <li><figure><img src="../assets/img/moneta-home.webp" srcset="../assets/img/moneta-home-400.webp 400w, ../assets/img/moneta-home.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="Moneta Markets markets screen with watchlist and account summary" loading="eager" fetchpriority="high" decoding="async"><figcaption><p class="jt"><i>01</i><b data-zh="行情">Markets</b></p><span data-zh="自選、報價與帳戶摘要在同一畫面。">Watchlist, quotes and the account summary on one screen.</span></figcaption></figure></li>
         <li><figure><img src="../assets/img/moneta-trade.webp" srcset="../assets/img/moneta-trade-400.webp 400w, ../assets/img/moneta-trade.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="Moneta Markets place order screen with market order selected" loading="lazy" decoding="async"><figcaption><p class="jt"><i>02</i><b data-zh="下單">Place order</b></p><span data-zh="市價與掛單、手數、保證金與停利在同一流程。">Market and pending orders, volume, margin and take-profit in one flow.</span></figcaption></figure></li>
@@ -158,7 +158,7 @@
         <li><figure><img src="../assets/img/moneta-analysis.webp" srcset="../assets/img/moneta-analysis-400.webp 400w, ../assets/img/moneta-analysis.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="Moneta Markets instrument analysis feed" loading="lazy" decoding="async"><figcaption><p class="jt"><i>04</i><b data-zh="分析">Analysis</b></p><span data-zh="個別商品的分析資訊，與圖表和資訊分頁並列。">A per-instrument analysis feed beside the chart and information tabs.</span></figcaption></figure></li>
         <li><figure><img src="../assets/img/moneta-deposit.webp" srcset="../assets/img/moneta-deposit-400.webp 400w, ../assets/img/moneta-deposit.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="Moneta Markets QR deposit screen" loading="lazy" decoding="async"><figcaption><p class="jt"><i>05</i><b data-zh="入金">Deposit</b></p><span data-zh="QR 入金，訂單狀態一次點擊就能確認。">QR deposit with the order status one tap away.</span></figcaption></figure></li>
         <li><figure><img src="../assets/img/moneta-account.webp" srcset="../assets/img/moneta-account-400.webp 400w, ../assets/img/moneta-account.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="Moneta Markets account screen with quick fund actions" loading="lazy" decoding="async"><figcaption><p class="jt"><i>06</i><b data-zh="帳戶">Account</b></p><span data-zh="帳戶總覽、資金操作與設定集中在同一區。此幀依設計紀錄重繪。">Account overview, fund actions and settings in one section. This frame is redrawn from the design record.</span></figcaption></figure></li>
-      </ol>      <figure class="board"><img src="../assets/img/board-inner-moneta-3.webp" srcset="../assets/img/board-inner-moneta-3-960.webp 960w, ../assets/img/board-inner-moneta-3.webp 1600w" sizes="(max-width: 900px) 100vw, 1150px" width="1600" height="1200" alt="Moneta Markets inner board, concept redesign: the markets home screen in its reading order, watchlist, quotes and account summary" loading="lazy" decoding="async"></figure>
+      </ol>
     </div>
   </section>
 
@@ -170,7 +170,6 @@
           <h2 data-zh="限制改變了什麼。">What the constraints changed.</h2>
         </div>
       </div>
-      <figure class="board"><img src="../assets/img/board-inner-moneta-4.webp" srcset="../assets/img/board-inner-moneta-4-960.webp 960w, ../assets/img/board-inner-moneta-4.webp 1600w" sizes="(max-width: 900px) 100vw, 1150px" width="1600" height="1200" alt="Moneta Markets inner board, concept redesign: volume stepping and the keypad on the place-order screen" loading="lazy" decoding="async"></figure>
       <ul class="tradeoffs" role="list">
         <li><b data-zh="用範例數據，不用遮蔽截圖">Sample data over masked screenshots</b><span data-zh="展示畫面用產品範例數值，完整版面得以保留，不必被遮蔽塊蓋住。">The shown screens use the app’s sample values, so full layouts stay visible instead of being covered by masking blocks.</span></li>
         <li><b data-zh="意圖寫進規格裡">Specifications carry the intent</b><span data-zh="團隊非同步合作，設計決定寫進元件規格，不靠會議口頭說明。">Because the team worked asynchronously, decisions were written into the component specifications rather than explained on calls.</span></li>
@@ -182,20 +181,26 @@
   <section class="chap result">
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="結果" data-ja="結果">Result</div>
-      <div class="body">
-
-                <figure class="board"><img src="../assets/img/board-inner-moneta-5.webp" srcset="../assets/img/board-inner-moneta-5-960.webp 960w, ../assets/img/board-inner-moneta-5.webp 1600w" sizes="(max-width: 900px) 100vw, 1150px" width="1600" height="1200" alt="Moneta Markets inner board, concept redesign: one blue; the color system behind the screens" loading="lazy" decoding="async"></figure><p class="big" data-zh="八個月的成果是一份工程團隊不必開會就能照著建置的交付，跨時區完成了三次。交易版面、下單流程與帳戶導覽以 Figma 設計與元件規格交付，設計決定寫進規格裡，因為團隊在日本與台灣兩地非同步合作。三條工作線共用一種交付格式，台灣團隊每次收到的都是同一種檔案。本案例不宣稱轉換數字，主張的是三條工作線完整可建置的交付。">The outcome of the eight months is a delivery engineering could build from without meetings, across time zones, three times over. Trading layout, order flow and account navigation arrived as Figma designs with component specifications, and the decisions were written into the specifications because the team worked asynchronously between Japan and Taiwan. One handoff format carried all three workstreams, so the Taiwan team received the same kind of file every time. No conversion figures are claimed for this work. The claim is a complete, buildable delivery across the three workstreams.</p>
+      <div class="body"><p class="big" data-zh="八個月的成果是一份工程團隊不必開會就能照著建置的交付，跨時區完成了三次。交易版面、下單流程與帳戶導覽以 Figma 設計與元件規格交付，設計決定寫進規格裡，因為團隊在日本與台灣兩地非同步合作。三條工作線共用一種交付格式，台灣團隊每次收到的都是同一種檔案。本案例不宣稱轉換數字，主張的是三條工作線完整可建置的交付。">Eight months produced three deliveries the Taiwan team could build from the files alone, with no meeting needed to explain them. Trading layout, order flow and account navigation arrived as Figma designs with component specifications, and the decisions were written into the specifications because the team worked asynchronously between Japan and Taiwan. One handoff format carried all three workstreams, so the Taiwan team received the same kind of file every time. No conversion figures are claimed for this work. The claim is a complete, buildable delivery across the three workstreams.</p>
         <ul class="ledger u-mt16" role="list"><li><b>8</b><span data-zh="個月合約期間">months on contract</span></li><li><b>3</b><span data-zh="條工作線">workstreams</span></li><li><b>6</b><span data-zh="幀本案例畫面">screens in this case study</span></li></ul>
         <p class="copy u-mt16"><a href="https://play.google.com/store/apps/details?id=cn.com.moneta" target="_blank" rel="noopener" data-zh="Moneta Markets AppTrader 已在 iOS 與 Android 上架。">Moneta Markets AppTrader ships on iOS and Android.</a></p>
       </div>
     </div>
   </section>
 
+  
+  <div class="decision-block"><h3>Decision, tradeoff, evidence boundary</h3><p>We set the reading order before any styling: quotes first, positions second, actions third, matching how a trader scans a moving market. What we ruled out: a decorative dashboard home that would have buried positions below promotions. What is not claimed: conversion figures for this contract work. The verified claim is a complete, buildable delivery across three workstreams, checked frame by frame.</p></div><section class="chap reflection" id="outcome">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="反思" data-ja="振り返り">Reflection</div>
+      <div class="body"><p class="big" data-zh="這個專案被否決的選項，是用會議解釋決策、讓檔案保持單薄。工程團隊在台灣、工作非同步進行，會議優先的流程會讓每個決策都等一場會議。把決策寫進元件規格，每個畫面成本更高，但消除了等待。下次我會補一件合約沒有包含的事：交付前用五名交易者對下單流程做一輪簡短可用性測試，讓閱讀順序的主張經過使用者驗證，而不只是版面論證。" data-ja="このプロジェクトで却下した選択肢は、会議で判断を説明し、ファイル自体は薄く保つ進め方でした。エンジニアリングチームが台湾にあり非同期で進む以上、会議優先の進め方ではすべての判断が会議待ちになります。判断をコンポーネント仕様に書く方法は画面ごとのコストが上がりますが、待ち時間をなくしました。次回は契約に含まれなかったことを一つ加えます。納品前に5名のトレーダーで注文フローの短いユーザビリティ確認を行い、読み順の主張をレイアウトの議論だけでなく利用者で検証することです。">The rejected option on this project was explaining decisions on calls and letting the files stay thin. With the engineering team in Taiwan and the work running asynchronously, a call-first process would have made every decision wait for a meeting. Writing decisions into component specifications cost more per screen and removed the waiting. Next time I would add one thing the contract did not include: a short usability pass with five traders on the order flow before final delivery, so the reading-order claim is tested with users, not only argued from layout.</p></div>
+    </div>
+  </section>
+
   <section class="chap project-cta" aria-label="Project inquiries">
     <div class="wrap chap-grid">
       <div class="body">
-        <h2 data-zh="正在招募產品設計師？" data-ja="プロダクトデザイナーをお探しですか">Hiring a product designer?</h2>
-        <p data-zh="我希望自 2027 年 4 月起在日本擔任全職產品設計職，可遠距或混合辦公。英文履歷可直接下載，我會在一個工作日內回覆。" data-ja="2027年4月から、日本国内でフルタイムのプロダクトデザイン職に就くことを希望しています。リモートとハイブリッドに対応できます。英語版履歴書はダウンロードできます。1営業日以内に返信します。">I am seeking a full-time product design role in Japan, remote or hybrid, starting April 2027. The English resume is ready to download, and I reply within one business day. The English resume is ready to download, and I reply within one business day.</p>
+        <h2 data-zh="正在招募產品設計師？" data-ja="プロダクトデザイナーをお探しですか。">Hiring a product designer?</h2>
+        <p data-zh="我希望自 2027 年 4 月起在日本擔任全職產品設計職，可遠距或混合辦公。英文履歷可直接下載，我會在一個工作日內回覆。" data-ja="2027年4月から、日本国内でフルタイムのプロダクトデザイン職に就くことを希望しています。リモートとハイブリッドに対応できます。英語版履歴書はダウンロードできます。1営業日以内に返信します。">I am seeking a full-time product design role in Japan, remote or hybrid, starting April 2027. The English resume is ready to download, and I reply within one business day.</p>
         <div class="hero-cta"><a class="btn" href="mailto:harry61033@gmail.com?subject=Product%20design%20role"><span data-zh="寄信給 Roy" data-ja="Royにメール">Email Roy</span></a><a class="btn ghost" href="../resume-en.pdf" download><span data-zh="下載英文履歷" data-ja="英語版履歴書をダウンロード">Download English resume</span></a></div>
       </div>
     </div>

@@ -20,7 +20,7 @@
 <link rel="preload" href="../fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
-<script src="../js/boot.js"></script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready');},600);</script>
 <script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script><script src="../js/case.js" defer></script>
 </head>
 <body id="top">
@@ -51,7 +51,7 @@
 
 <main id="main" tabindex="-1">
   <div class="wrap chap-break">
-    <p class="crumb mono"><span data-zh="案例研究，2026" data-ja="ケーススタディ、2026">Case study, 2026</span></p>
+    <p class="crumb mono"><span data-zh="獨立研究 · 案例研究，2026" data-ja="独立研究 · ケーススタディ、2026">Independent study · Case study, 2026</span></p>
     <h1 class="c-title" id="ct" data-zh="網站重建" data-ja="Webサイト再構築">Website rebuild</h1>
       <p class="ja-notice" data-ja-only hidden>このケーススタディの要約は日本語でご覧いただけます。本文は英語で掲載しています。</p>
     <p class="copy u-mt16" data-zh="這是對 Vantage 公開網站的獨立重建研究，與 Vantage 無客戶或合作關係。研究對象的公開網站在此：" data-ja="これはVantageの公開Webサイトに対する独立した再構築研究であり、Vantageとの顧客関係や提携関係はありません。研究対象の公開サイトはこちらです。">This is an independent reconstruction study of the public Vantage website, with no client or partnership relationship. The public website under study:</p>
@@ -70,7 +70,7 @@
       <div><dt class="mono" data-zh="年份與性質" data-ja="年と種別">Year and type</dt><dd data-zh="2026，網站重建" data-ja="2026、Webサイト再構築">2026, Website reconstruction</dd></div>
       <div><dt class="mono" data-zh="範圍" data-ja="範囲">Scope</dt><dd data-zh="全站盤點、設計系統、網頁流程、文案定稿、Figma 驗證">Site inventory, design system, web flows, final copy, Figma QA</dd></div>
       <div><dt class="mono" data-zh="盤點與系統">Inventory and system</dt><dd data-zh="249 項盤點分母，193 個 token 值">249 inventory items, 193 token values</dd></div>
-      <div><dt class="mono" data-zh="成品">Output</dt><dd data-zh="11 頁 Hi-Fi，桌機與手機共 22 幀">11 hi-fi pages, 22 frames at 1440 and 390</dd></div>
+      <div><dt class="mono" data-zh="成品">Output</dt><dd data-zh="11 頁 Hi-Fi，桌機與手機共 22 幀">11 hi-fi pages, 22 frames at 1440 and 390</dd></div><div><dt class="mono" data-zh="期間" data-ja="期間">Duration</dt><dd>2026, independent study</dd></div><div><dt class="mono" data-zh="團隊" data-ja="チーム">Team</dt><dd>Solo, independent reconstruction study</dd></div><div><dt class="mono" data-zh="上線" data-ja="公開">Shipped</dt><dd>Study only; no client launch</dd></div><div><dt class="mono" data-zh="成果" data-ja="成果">Result</dt><dd>4,506 pages inventoried; 16 template families; 11 hi-fi pages</dd></div><div><dt class="mono" data-zh="來源" data-ja="出典">Source</dt><dd>Three-way inventory cross-check; acceptance checklist kept separate from build notes</dd></div>
     </dl>
   </div>
 
@@ -98,7 +98,9 @@
   <section class="cs alt">
     <div class="wrap">
       <div class="cs-h">
-        <div class="rail mono" data-zh="問題與做法">Problem and approach</div>
+        <div class="rail mono" data-zh="問題與做法">
+      <section class="ja-case-summary" lang="ja" aria-label="日本語サマリー"><h2>日本語サマリー</h2><dl class="ja-case-grid"><div><dt>課題</dt><dd>一部のページだけを再構築すると、フロー間の一貫性が最初に失われます。公開サイトはマーケティング、口座情報、検索、告知、高リスクなフォームを1つのナビゲーションで扱っています。</dd></div><div><dt>担当範囲</dt><dd>独立した再構築研究として、サイト全体の棚卸し、情報設計、トークン、最終コピー、Figmaのハイファイ構築、ページごとの検証を単独で担当しました。クライアント案件ではありません。</dd></div><div><dt>主要な判断</dt><dd>構築の前に棚卸しを終え、分母を249件に固定しました。記事1,324件は2つのテンプレートで扱い、記事数を完成ページ数として数えていません。</dd></div><div><dt>確認済みの成果</dt><dd>249件の棚卸しから、193トークン値のシステムで11ページを1440と390の両幅で完成させ、口座開設の6ステップ全体を再構築しました。</dd></div></dl></section>
+Problem and approach</div>
         <div>
           <h2 data-zh="只挑幾頁重畫，最先失去的是流程之間的一致性。">Rebuild only a few pages, and the first thing lost is consistency between flows.</h2>
           <p data-zh="原站把行銷內容、帳戶資訊、搜尋、公告與高風險表單放在同一套導覽下。開戶尤其明顯：使用者要依序處理居住地、登入資料、推薦碼、驗證碼與證明文件。每一步的欄位、說明與返回路徑都不同，卻必須看起來像同一次申請，也必須讓使用者隨時知道自己在哪一步、剛完成了什麼、下一步要做什麼。">The live site puts marketing content, account information, search, notices and high-risk forms under one navigation. Account opening shows it most clearly: residence, login details, a referral code, a verification code and documents, in that order. Every step has different fields, explanations and ways back, yet it has to read as one application, and the applicant has to know where they are, what they just finished and what comes next.</p>
@@ -308,11 +310,19 @@
       </div>
     </div>
   </section>
-<section class="chap project-cta" aria-label="Project inquiries">
+
+  <section class="chap reflection">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="反思" data-ja="振り返り">Reflection</div>
+      <div class="body"><p class="big" data-zh="這個研究呈現的是盤點與系統工作的順序：先數清範圍，再做頁面，完成後逐頁打開檢查。它沒有證明重建版在真實訪客身上轉換更好，因為沒有流量可以量測。誠實的下一步，是把帳戶開立流程拿去做五人任務測試，量測申請人能否在無引導下說出自己在哪一步、剛完成什麼、下一步是什麼。在那之前，這個案例主張的是可建置性與一致性，不是商業成果。" data-ja="この研究が証明するのは棚卸しとシステムの規律です。分母を先に固定し、次にページを作り、各ページを読み戻して検証しました。再構築版が実際の訪問者で転換を上げることは証明していません。測るためのトラフィックがないためです。誠実な次の一手は、口座開設フローを5名のタスクテストにかけ、申請者が案内なしで現在地と完了事項と次の一手を示せるかを測ることです。それまでは、このケースが主張するのは構築可能性と一貫性であり、商業成果ではありません。">This study shows the inventory and system work in order. The count came first, the pages followed, and I opened each finished page to check it. It does not prove the rebuild converts better with real visitors, because there is no traffic to measure. The honest next step is a five-person task test on the account-opening flow, measuring whether applicants can state where they are, what they just finished and what comes next, without guidance. Until then, this case claims buildability and consistency, not commercial outcomes.</p></div>
+    </div>
+  </section>
+
+  <section class="chap project-cta" aria-label="Project inquiries">
     <div class="wrap chap-grid">
       <div class="body">
-        <h2 data-zh="正在招募產品設計師？" data-ja="プロダクトデザイナーをお探しですか">Hiring a product designer?</h2>
-        <p data-zh="我希望自 2027 年 4 月起在日本擔任全職產品設計職，可遠距或混合辦公。英文履歷可直接下載，我會在一個工作日內回覆。" data-ja="2027年4月から、日本国内でフルタイムのプロダクトデザイン職に就くことを希望しています。リモートとハイブリッドに対応できます。英語版履歴書はダウンロードできます。1営業日以内に返信します。">I am seeking a full-time product design role in Japan, remote or hybrid, starting April 2027. The English resume is ready to download, and I reply within one business day. The English resume is ready to download, and I reply within one business day.</p>
+        <h2 data-zh="正在招募產品設計師？" data-ja="プロダクトデザイナーをお探しですか。">Hiring a product designer?</h2>
+        <p data-zh="我希望自 2027 年 4 月起在日本擔任全職產品設計職，可遠距或混合辦公。英文履歷可直接下載，我會在一個工作日內回覆。" data-ja="2027年4月から、日本国内でフルタイムのプロダクトデザイン職に就くことを希望しています。リモートとハイブリッドに対応できます。英語版履歴書はダウンロードできます。1営業日以内に返信します。">I am seeking a full-time product design role in Japan, remote or hybrid, starting April 2027. The English resume is ready to download, and I reply within one business day.</p>
         <div class="hero-cta"><a class="btn" href="mailto:harry61033@gmail.com?subject=Product%20design%20role"><span data-zh="寄信給 Roy" data-ja="Royにメール">Email Roy</span></a><a class="btn ghost" href="../resume-en.pdf" download><span data-zh="下載英文履歷" data-ja="英語版履歴書をダウンロード">Download English resume</span></a></div>
       </div>
     </div>

@@ -17,7 +17,7 @@
 <link rel="preload" href="../fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
-<script src="../js/boot.js"></script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready');},600);</script>
 <script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script>
 </head>
 <body id="top">
@@ -55,9 +55,9 @@
         <span aria-current="page" data-zh="完整流程" data-ja="進め方の詳細">The full process</span>
       </p>
       <h1 class="c-title" id="ct" data-zh="完整流程" data-ja="進め方の詳細">The full process</h1>
-      <p class="lead" data-zh="與 PM 和工程師一起規劃、決策寫進規格、研究先行——本站每個案例背後都是同一套方法。" data-ja="PMとエンジニアと一緒に計画し、決定は仕様に残し、調査を先に行う。このサイトの全ケーススタディの背後にある方法は同じです。">Planning with PMs and engineers, decisions carried in specs, research first, the same method behind every case study on this site.</p>
+      <p class="lead" data-zh="會議更少、意外更少：範圍先與 PM 和工程師談定，決策寫進規格，研究排在改版之前。" data-ja="会議も想定外も減らします。範囲はPMとエンジニアと先に合意し、判断は仕様に書き、調査は改修の前に置きます。">Fewer meetings, fewer surprises: scope agreed with PMs and engineers, decisions written into specs, research before redesign., the same method behind every case study on this site.</p>
       <dl class="meta">
-        <div><dt class="mono" data-zh="規劃" data-ja="計画">Planning</dt><dd data-zh="與 PM 和工程師一起做 sprint 規劃" data-ja="PMとエンジニアとのスプリント計画">Sprint planning with PMs and engineers</dd></div><div><dt class="mono" data-zh="交接" data-ja="引き継ぎ">Handoff</dt><dd data-zh="承載決策的 Figma 規格" data-ja="決定を担うFigma仕様">Figma specs that carry the decisions</dd></div><div><dt class="mono" data-zh="同步" data-ja="共有">Updates</dt><dd data-zh="跨時區的書面非同步同步" data-ja="時差を越えた書面での非同期共有">Written and async, across time zones</dd></div><div><dt class="mono" data-zh="驗證" data-ja="確認">Verification</dt><dd data-zh="每個畫面親手檢查" data-ja="全画面を手作業で確認">Every frame checked by hand</dd></div>
+        <div><dt class="mono" data-zh="規劃" data-ja="計画">Planning</dt><dd data-zh="與 PM 和工程師一起做 sprint 規劃" data-ja="PMとエンジニアとのスプリント計画">Sprint planning with PMs and engineers</dd></div><div><dt class="mono" data-zh="交接" data-ja="引き継ぎ">Handoff</dt><dd data-zh="承載決策的 Figma 規格" data-ja="決定を担うFigma仕様">Figma specs that carry the decisions</dd></div><div><dt class="mono" data-zh="同步" data-ja="共有">Updates</dt><dd data-zh="跨時區的書面非同步同步" data-ja="時差を越えた書面での非同期共有">Written and async, across time zones</dd></div><div><dt class="mono" data-zh="驗證" data-ja="確認">Verification</dt><dd data-zh="每個畫面親手檢查" data-ja="全画面を手作業で確認">I open and check every frame myself</dd></div>
       </dl>
     </div>
   </section>
@@ -74,7 +74,7 @@
           <h2 data-zh="與團隊一起規劃。" data-ja="チームと計画する。">Plan with the team.</h2>
         </div>
       </div>
-      <div class="cs-body"><p class="copy" data-zh="在 Hytech，我與 PM 和工程師一起做 sprint 規劃，橫跨 10 個以上的跨平台專案，讓設計範圍與工程產能放在同一個討論裡。範圍的爭論在像素之前解決，不留到交接時。" data-ja="Hytechでは、10件以上のクロスプラットフォーム案件でPMとエンジニアとスプリント計画を行い、デザインの範囲と開発のキャパシティを同じ議論の場に置きました。範囲の議論はピクセルの前に済ませ、引き継ぎの場に残しません。">At Hytech I planned sprints with PMs and engineers across 10+ cross-platform projects, keeping design scope and engineering capacity in the same conversation. Scope arguments happen before pixels, not during handoff.</p></div>
+      <div class="cs-body"><p class="copy" data-zh="在 Hytech，我與 PM 和工程師一起規劃 sprint，橫跨 10 個以上的跨平台專案，讓設計範圍不承諾超過工程做得到的程度。" data-ja="HytechではPMやエンジニアとスプリント計画を行い、10件以上のクロスプラットフォーム案件で、デザインの範囲が開発で実現できる範囲を超えないようにしました。">At Hytech I planned sprints with PMs and engineers across 10+ cross-platform projects, so design scope never promised more than engineering could build. Scope arguments happen before pixels, not during handoff.</p></div>
     </div>
   </section>
   <section class="cs alt">
@@ -85,7 +85,7 @@
           <h2 data-zh="研究先行。" data-ja="改修の前に調査する。">Research before redesign.</h2>
         </div>
       </div>
-      <div class="cs-body"><p class="copy" data-zh="在 Stellar Software，我先做使用者訪談與易用性測試，再改版新手引導與課程導覽，研究發現決定了修正優先順序。審計也一樣：先盤點與證據、再生產頁面——Vantage 重建在畫任何一頁之前，先盤點了現行網站 1,591 列。" data-ja="Stellar Softwareでは、オンボーディングとコース案内の改修に先立ってユーザーインタビューとユーザビリティテストを行い、その結果が優先順位を決めました。監査でも順序は同じです。棚卸しと証拠が先、ページ制作は後。Vantageの再構築では、1ページも描く前に現行サイトの1,591行を棚卸ししました。">At Stellar Software, user interviews and usability tests came before the redesign of onboarding and course navigation, and the findings set the priorities. The same order applies to audits: inventory and evidence first, page production second, the Vantage rebuild audited 1,591 rows of the live site before drawing a single page.</p></div>
+      <div class="cs-body"><p class="copy" data-zh="在 Stellar Software，訪談與易用性測試排在最前面，讓新手引導與課程導覽的改版把力氣花在使用者真正卡住的地方。" data-ja="Stellar Softwareでは、インタビューとユーザビリティテストを先に行い、オンボーディングとコース導線の改修を、ユーザーが実際に困る場所へ集中させました。">At Stellar Software, interviews and usability tests came first, so the onboarding and course navigation redesign spent effort where users actually struggled. The same order applies to audits: inventory and evidence first, page production second, the Vantage rebuild audited 1,591 rows of the live site before drawing a single page.</p></div>
     </div>
   </section>
   <section class="cs">
@@ -107,7 +107,7 @@
           <h2 data-zh="交付前逐項檢查。" data-ja="納品前の確認。">Checked before it ships.</h2>
         </div>
       </div>
-      <div class="cs-body"><p class="copy" data-zh="每一幀畫面都對照設計系統檢查間距、顏色與對比度，再換一組眼睛複查，工具處理盤點與草稿，我本人審核後才算完成。速度來自工具，標準不因此移動。" data-ja="すべての画面をデザインシステムと照合して間隔、色、コントラストを確認し、別の目でもう一度確認します。棚卸しと下書きはツールが担い、自身で確認してから完了とします。速さはツールから得ますが、基準は動きません。">Every screen is checked against the design system for spacing, color and contrast, then reviewed again with fresh eyes. Tooling handles inventory and drafting, and every frame passes my own review before it counts as done. Speed comes from the tooling; the standard does not move.</p><p class="u-mt24"><a class="tlink" href="method.html" data-zh="生產方式詳述" data-ja="制作の進め方の詳細">How I run production</a></p></div>
+      <div class="cs-body"><p class="copy" data-zh="每一幀畫面都對照設計系統檢查間距、顏色與對比度，再換一組眼睛複查，工具處理盤點與草稿，我本人審核後才算完成。工具省下時間，但我簽核的標準不因此降低。" data-ja="すべての画面をデザインシステムと照合して間隔、色、コントラストを確認し、別の目でもう一度確認します。棚卸しと下書きはツールが担い、自身で確認してから完了とします。ツールは時間を節約します。私が承認する基準は下がりません。">Every screen is checked against the design system for spacing, color and contrast, then reviewed again with fresh eyes. Tooling handles inventory and drafting, and every frame passes my own review before it counts as done. The tools save the hours. They do not lower the bar for what I sign off.</p><p class="u-mt24"><a class="tlink" href="method.html" data-zh="生產方式詳述" data-ja="制作の進め方の詳細">How I run production</a></p></div>
     </div>
   </section>
   <section class="cs">
@@ -118,7 +118,7 @@
           <h2 data-zh="交接與品管。" data-ja="引き継ぎと品質確認。">Handoff and QA.</h2>
         </div>
       </div>
-      <div class="cs-body"><p class="copy" data-zh="交付用審查者的方式檢查：畫面與規格逐一對照、數字從來源檔案讀回核對、無法驗證的部分就如實標示，不湊數。出貨的就是檢查過的。" data-ja="納品はレビュアーの目で確認します。画面と仕様を照合し、数字は元ファイルから読み戻して確かめ、検証できないものは水増しせずその旨を明記します。出荷されるのは、確認済みのものだけです。">Delivery is checked the way a reviewer would: frames are compared against the spec, numbers are read back from the source files, and anything that cannot be verified is marked as such instead of rounded up. What ships is what was checked.</p><ul class="principles" role="list"><li><b data-zh="預設用文字" data-ja="書面を前提に">Written by default</b><span data-zh="決策、變更與未決問題都留在文件與規格裡，不只存在通話中。" data-ja="決定、変更、未解決の論点は通話ではなく、ドキュメントと仕様に残します。">Decisions, changes and open questions live in documents and specs, not in calls.</span></li><li><b data-zh="數字經過核實" data-ja="確認済みの数字">Verified numbers</b><span data-zh="本站的數字——274 個元件、193 個 Token、1,591 列——都從所描述的檔案讀回核對。" data-ja="このサイトの数字、274コンポーネント、193トークン、1,591行は、対象ファイルから読み戻して確認しています。">Counts on this site, 274 components, 193 tokens, 1,591 rows, are read back from the files they describe.</span></li><li><b data-zh="不交半成品" data-ja="未完成のまま出さない">Nothing half-shipped</b><span data-zh="頁面在完成並檢查後才發布，不是在草稿階段。" data-ja="ページは下書きの段階ではなく、完成して確認が済んだときに公開します。">A page is published when it is finished and checked, not when it is drafted.</span></li></ul></div>
+      <div class="cs-body"><p class="copy" data-zh="交付用審查者的方式檢查：畫面與規格逐一對照、數字從來源檔案讀回核對、無法驗證的部分就如實標示，不湊數。沒有通過這些檢查的頁面，就留在草稿階段。" data-ja="納品はレビュアーの目で確認します。画面と仕様を照合し、数字は元ファイルから読み戻して確かめ、検証できないものは水増しせずその旨を明記します。この確認を通っていないページは下書きのままです。">Delivery is checked the way a reviewer would: frames are compared against the spec, numbers are read back from the source files, and anything that cannot be verified is marked as such instead of rounded up. If a page has not passed those checks, it stays in draft.</p><ul class="principles" role="list"><li><b data-zh="預設用文字" data-ja="書面を前提に">Written by default</b><span data-zh="決策、變更與未決問題都留在文件與規格裡，不只存在通話中。" data-ja="決定、変更、未解決の論点は通話ではなく、ドキュメントと仕様に残します。">I write decisions, changes and open questions into the documents and specs. A call alone leaves no record to build from.</span></li><li><b data-zh="數字經過核實" data-ja="確認済みの数字">Verified numbers</b><span data-zh="本站數字是打開檔案重新數過的：274 個元件、193 個 Token、1,591 列。" data-ja="このサイトの数字、274コンポーネント、193トークン、1,591行は、対象ファイルから読み戻して確認しています。">The counts on this site come from opening the files and counting again: 274 components, 193 tokens, 1,591 rows.</span></li><li><b data-zh="不交半成品" data-ja="未完成のまま出さない">Nothing half-shipped</b><span data-zh="頁面通過檢查後才發布。草稿不發布。" data-ja="ページは下書きの段階ではなく、完成して確認が済んだときに公開します。">I publish a page after the checks pass. Drafts stay unpublished.</span></li></ul></div>
     </div>
   </section>
   <section class="cs">
