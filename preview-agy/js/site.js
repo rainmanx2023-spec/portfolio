@@ -1,5 +1,16 @@
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* i18n: ja default, ?lang= override, localStorage persistence */
+const DICT=window.I18N||{},LANGS={ja:'ja',en:'en',zh:'zh-Hant'};
+let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('roy-lang')||'ja';
+if(!LANGS[lang])lang='ja';
+window.__lang=lang;window.__t=k=>(DICT[k]&&DICT[k][lang])||k;
+function applyLang(l){lang=l;window.__lang=l;document.documentElement.lang=LANGS[l];
+$$('[data-i18n]').forEach(el=>{const v=DICT[el.dataset.i18n]&&DICT[el.dataset.i18n][l];if(v!=null){el.innerHTML=v;if(el.hasAttribute('data-scramble'))el.dataset.t=el.textContent}});
+$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+const mb0=$('#menu-btn span');if(mb0&&$('#menu').classList.contains('open'))mb0.textContent=window.__t('close')}
+applyLang(lang);
+$$('.lang button').forEach(b=>b.onclick=()=>{localStorage.setItem('roy-lang',b.dataset.lang);applyLang(b.dataset.lang)});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('static');
 const fine=matchMedia('(pointer: fine)').matches;
 /* HUD clock JST */
@@ -9,7 +20,7 @@ clk.textContent=`${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d
 tick();setInterval(tick,1000);
 /* menu */
 const menu=$('#menu'),mb=$('#menu-btn');
-if(mb){mb.onclick=()=>{const o=menu.classList.toggle('open');mb.querySelector('span').textContent=o?'CLOSE':'MENU';document.body.style.overflow=o?'hidden':''};
+if(mb){mb.onclick=()=>{const o=menu.classList.toggle('open');mb.querySelector('span').textContent=window.__t(o?'close':'menu');document.body.style.overflow=o?'hidden':''};
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');document.body.style.overflow=''}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))mb.click()})}
 /* cursor: hidden until first move */
@@ -72,11 +83,12 @@ if(!reduced)requestAnimationFrame(d)})()}
 /* contact form */
 const f=$('#cform');
 if(f){let topic='';const btn=$('#sbtn'),ag=$('#agree'),msg=$('#msg');
-$$('#pills button').forEach(b=>b.onclick=()=>{$$('#pills button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');topic=b.textContent});
+$$('#pills button').forEach(b=>b.onclick=()=>{$$('#pills button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');topic=b.dataset.topic});
 ag.onchange=()=>btn.disabled=!ag.checked;
 f.addEventListener('submit',e=>{e.preventDefault();const g=id=>$('#'+id).value.trim();
-const err=!topic?'ご相談内容を選択してください。':!g('f-name')?'お名前を入力してください。':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('f-mail'))?'メールアドレスの形式をご確認ください。':!g('f-msg')?'ご相談内容を入力してください。':'';
+const err=!topic?window.__t('err_topic'):!g('f-name')?window.__t('err_name'):!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('f-mail'))?window.__t('err_mail'):!g('f-msg')?window.__t('err_msg'):'';
 if(err){msg.textContent=err;msg.className='msg err';return}
-msg.textContent='メールアプリを開きます。内容をご確認のうえ送信してください。';msg.className='msg ok';
-if(!location.search.includes('nomail'))location.href=`mailto:harry61033@gmail.com?subject=${encodeURIComponent(topic+' — '+g('f-name'))}&body=${encodeURIComponent(`ご相談内容: ${topic}\nお名前: ${g('f-name')}\nメール: ${g('f-mail')}\n貴社名: ${g('f-co')}\n\n${g('f-msg')}`)}`})}
+msg.textContent=window.__t('ok_mail');msg.className='msg ok';
+const tp=window.__t(topic);
+if(!location.search.includes('nomail'))location.href=`mailto:harry61033@gmail.com?subject=${encodeURIComponent(tp+' — '+g('f-name'))}&body=${encodeURIComponent(`${tp}\n${g('f-name')} / ${g('f-mail')} / ${g('f-co')}\n\n${g('f-msg')}`)}`})}
 })();
