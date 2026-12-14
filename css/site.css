@@ -160,7 +160,7 @@ footer{padding:90px var(--pad) 120px;border-top:1px solid var(--line)}
 @media(max-width:900px){
  .stats,.nums,.meta{grid-template-columns:repeat(2,1fr)}
  .mem-grid,.post-grid,.dec,.svc-list{grid-template-columns:1fr}
- .work-row{grid-template-columns:36px 1fr}.work-row .fm{display:none}
+ .work-row{grid-template-columns:36px 1fr}.work-row .fm{display:block;grid-column:2;margin-top:6px;white-space:normal}
  .contact-white{padding-left:var(--pad);padding-right:var(--pad)}
  .svc-wrap{margin-left:0;height:68vh}.svc-title{top:80px}.svc-prog{display:none}
  #about canvas{width:120%;right:-40%}
