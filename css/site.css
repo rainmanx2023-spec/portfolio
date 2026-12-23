@@ -177,3 +177,4 @@ html[lang="zh-Hant"] body{font-family:Inter,"Noto Sans TC","Noto Sans JP",system
 html[lang="zh-Hant"] .h-jp{font-family:"Noto Sans TC",Inter,sans-serif}
 @media(max-width:640px){.hdr-r{gap:16px}.lang{font-size:10px;gap:5px;letter-spacing:.1em}.menu-btn span{display:none}.logo{letter-spacing:.18em}}
 @media(max-width:640px){header.top{padding:18px 16px}.logo{font-size:11px;letter-spacing:.14em}.hdr-r{gap:12px}.lang{gap:4px}.menu-btn i{width:24px}#hud-l,#hud-r{font-size:8px;letter-spacing:.1em;bottom:12px}#hud-l{left:16px}#hud-r{right:16px}}
+h2.sec-head{margin-top:0;font-weight:400}
