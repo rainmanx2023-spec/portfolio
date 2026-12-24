@@ -185,3 +185,5 @@ h2.sec-head{margin-top:0;font-weight:400}
 .skip:focus{transform:none}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.idx{padding:2rem 5vw;font:13px/2.1 JetBrains Mono,monospace}.idx h2{font-size:13px;letter-spacing:.15em}.idx ul{list-style:none;padding:0}.idx a{color:inherit}
