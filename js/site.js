@@ -50,7 +50,7 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 $$('[data-count]').forEach(e=>cio.observe(e));
 /* works preview */
 const pv=$('#preview');
-if(pv){const im=$('img',pv);$$('.work-row').forEach(r=>{r.addEventListener('mouseenter',()=>{im.src=r.dataset.img;pv.classList.add('on')});r.addEventListener('mouseleave',()=>pv.classList.remove('on'))});
+if(pv){const im=$('img',pv);$$('.work-row').forEach(r=>{const on=()=>{im.src=r.dataset.img;pv.classList.add('on')},off=()=>pv.classList.remove('on');r.addEventListener('mouseenter',on);r.addEventListener('mouseleave',off);r.addEventListener('focus',on);r.addEventListener('blur',off)});
 addEventListener('scroll',()=>pv.classList.remove('on'),{passive:true})}
 /* canvases */
 function fit(c){const r=c.parentElement.getBoundingClientRect();c.width=r.width;c.height=r.height}
