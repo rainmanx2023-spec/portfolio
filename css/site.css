@@ -32,9 +32,8 @@ header.top{position:fixed;top:0;left:0;right:0;z-index:950;display:flex;justify-
 section{padding:clamp(80px,12vw,170px) var(--pad);position:relative}
 .sec-head{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;margin-bottom:clamp(40px,6vw,90px)}
 .h-jp{font-family:"Noto Sans JP",Inter,sans-serif;font-weight:700;letter-spacing:-.01em}
-.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-.noscript .rv{opacity:1;transform:none}
 /* hero */
 #hero{height:100vh;height:100svh;min-height:560px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 #hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
@@ -165,7 +164,7 @@ footer{padding:90px var(--pad) 120px;border-top:1px solid var(--line)}
  .svc-wrap{margin-left:0;height:68vh}.svc-title{top:80px}.svc-prog{display:none}
  #about canvas{width:120%;right:-40%}
 }
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}*{animation:none!important}}
 /* language switcher */
 .hdr-r{display:flex;align-items:center;gap:26px}
 .lang{display:flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em}
