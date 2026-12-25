@@ -35,7 +35,7 @@ section{padding:clamp(80px,12vw,170px) var(--pad);position:relative}
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 /* hero */
-#hero{height:100vh;height:100svh;min-height:560px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+#hero{min-height:100vh;min-height:100svh;padding:120px var(--pad) 110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 #hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hero-logo{font-weight:700;letter-spacing:.5em;font-size:clamp(14px,1.6vw,20px);margin-right:-.5em}
 .hero-slogan{margin-top:26px;font-size:clamp(22px,3.6vw,48px);font-weight:700;line-height:1.5;letter-spacing:.04em}
@@ -201,3 +201,14 @@ h1,h2,h3{text-wrap:balance}
 /* anchor offset under fixed header + mobile text/tap defaults (2026-12-25) */
 html{scroll-padding-top:calc(84px + env(safe-area-inset-top));-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-tap-highlight-color:transparent}
+
+.hero-sub{margin-top:18px;color:#cfcfcf;font-size:16px}
+.hero-paths{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:min(880px,100%);margin-top:44px;text-align:left}
+.hero-path{border:1px solid var(--line);padding:26px 28px;background:rgba(0,0,0,.45)}
+.hero-path h2{font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.3;margin:12px 0 10px}
+.hero-path p{color:#cfcfcf;font-size:15px}
+.hero-path .lab{color:var(--amber)}
+.hero-links{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:18px}
+.hero-links a{padding-bottom:4px;border-bottom:1px solid #fff;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;transition:color .3s,border-color .3s}
+.hero-links a:hover{color:var(--amber);border-color:var(--amber)}
+@media(max-width:720px){.hero-paths{grid-template-columns:1fr}.scroll-cue{display:none}}
