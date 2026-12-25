@@ -9,6 +9,8 @@ window.__lang=lang;window.__t=k=>(DICT[k]&&DICT[k][lang])||k;
 function applyLang(l){lang=l;window.__lang=l;document.documentElement.lang=LANGS[l];
 $$('[data-i18n]').forEach(el=>{const v=DICT[el.dataset.i18n]&&DICT[el.dataset.i18n][l];if(v!=null){el.innerHTML=v;if(el.hasAttribute('data-scramble'))el.dataset.t=el.textContent}});
 $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+const dm=document.querySelector('meta[name="description-'+l+'"]'),dd=document.querySelector('meta[name="description"]');
+if(dd&&dm){if(!dd.dataset.enDesc)dd.dataset.enDesc=dd.content;dd.content=dm.content}else if(dd&&dd.dataset.enDesc)dd.content=dd.dataset.enDesc;
 const mb0=$('#menu-btn span');if(mb0&&$('#menu').classList.contains('open'))mb0.textContent=window.__t('close')}
 applyLang(lang);
 $$('.lang button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('roy-lang',b.dataset.lang)}catch(e){}applyLang(b.dataset.lang)});
