@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+ <channel>
+  <title>BLOG — ROY XIONG</title>
+  <link>https://rainmanx2023-spec.github.io/portfolio/blog.html</link>
+  <description>Notes by Roy Xiong on fintech UX audits, design-system governance and product design in the AI era, from trading-platform design work in Japan.</description>
+  <language>ja</language>
+  <atom:link href="https://rainmanx2023-spec.github.io/portfolio/feed.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <item>
+    <title>AI時代にプロダクトデザインは必要？自作とプロ制作の違い — ROY XIONG</title>
+    <link>https://rainmanx2023-spec.github.io/portfolio/blog/ai-era-design.html</link>
+    <guid isPermaLink="true">https://rainmanx2023-spec.github.io/portfolio/blog/ai-era-design.html</guid>
+    <description>AIは画面を速く生成できます。しかし「速い」と「製品として成立する」は別物です。取引画面では、コストの見せ方ひとつでユーザーのお金が動きます。</description>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>デザインシステム統治の実務 — ROY XIONG</title>
+    <link>https://rainmanx2023-spec.github.io/portfolio/blog/design-system-governance.html</link>
+    <guid isPermaLink="true">https://rainmanx2023-spec.github.io/portfolio/blog/design-system-governance.html</guid>
+    <description>コンポーネントは作るより統治する方が難しい。命名・バージョニング・採用ルールがなければ、デザインシステムはただの部品置き場になります。</description>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>UX監査で何が見えるか — 摩擦の名指し方 — ROY XIONG</title>
+    <link>https://rainmanx2023-spec.github.io/portfolio/blog/ux-review-hour.html</link>
+    <guid isPermaLink="true">https://rainmanx2023-spec.github.io/portfolio/blog/ux-review-hour.html</guid>
+    <description>監査で見えるのは、コアフローの摩擦です。ユーザーが最初に触る流れを歩き、迷う場所、待つ場所、間違える場所を名指しします。</description>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 +0900</pubDate>
+  </item>
+ </channel>
+</rss>
