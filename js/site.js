@@ -20,8 +20,8 @@ clk.textContent=`${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d
 tick();setInterval(tick,1000);
 /* menu */
 const menu=$('#menu'),mb=$('#menu-btn');
-if(mb){mb.onclick=()=>{const o=menu.classList.toggle('open');mb.querySelector('span').textContent=window.__t(o?'close':'menu');document.body.style.overflow=o?'hidden':''};
-$$('#menu a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');document.body.style.overflow=''}));
+if(mb){mb.onclick=()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=window.__t(o?'close':'menu');document.body.style.overflow=o?'hidden':''};
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))mb.click()})}
 /* cursor: hidden until first move */
 if(fine){const dot=$('#cur-dot'),ring=$('#cur-ring');let x=0,y=0,rx=0,ry=0;
@@ -83,7 +83,7 @@ if(!reduced)requestAnimationFrame(d)})()}
 /* contact form */
 const f=$('#cform');
 if(f){let topic='';const btn=$('#sbtn'),ag=$('#agree'),msg=$('#msg');
-$$('#pills button').forEach(b=>b.onclick=()=>{$$('#pills button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');topic=b.dataset.topic});
+$$('#pills button').forEach(b=>b.onclick=()=>{$$('#pills button').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true');topic=b.dataset.topic});
 ag.onchange=()=>btn.disabled=!ag.checked;
 f.addEventListener('submit',e=>{e.preventDefault();const g=id=>$('#'+id).value.trim();
 const err=!topic?window.__t('err_topic'):!g('f-name')?window.__t('err_name'):!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('f-mail'))?window.__t('err_mail'):!g('f-msg')?window.__t('err_msg'):'';
