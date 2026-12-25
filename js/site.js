@@ -86,9 +86,12 @@ const f=$('#cform');
 if(f){let topic='';const btn=$('#sbtn'),ag=$('#agree'),msg=$('#msg');
 $$('#pills button').forEach(b=>b.onclick=()=>{$$('#pills button').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true');topic=b.dataset.topic});
 ag.onchange=()=>btn.disabled=!ag.checked;
+['f-name','f-mail','f-msg'].forEach(id=>$('#'+id).addEventListener('input',e=>e.target.removeAttribute('aria-invalid')));
 f.addEventListener('submit',e=>{e.preventDefault();const g=id=>$('#'+id).value.trim();
-const err=!topic?window.__t('err_topic'):!g('f-name')?window.__t('err_name'):!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('f-mail'))?window.__t('err_mail'):!g('f-msg')?window.__t('err_msg'):'';
-if(err){msg.textContent=err;msg.className='msg err';return}
+const bad=!topic?'pills':!g('f-name')?'f-name':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('f-mail'))?'f-mail':!g('f-msg')?'f-msg':'';
+const err=bad?window.__t(bad==='pills'?'err_topic':bad==='f-name'?'err_name':bad==='f-mail'?'err_mail':'err_msg'):'';
+['f-name','f-mail','f-msg'].forEach(id=>$('#'+id).removeAttribute('aria-invalid'));
+if(err){msg.textContent=err;msg.className='msg err';const el=bad==='pills'?$('#pills button'):$('#'+bad);if(bad!=='pills'){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','msg')}el.focus();return}
 msg.textContent=window.__t('ok_mail');msg.className='msg ok';
 const tp=window.__t(topic);
 if(!location.search.includes('nomail'))location.href=`mailto:harry61033@gmail.com?subject=${encodeURIComponent(tp+' — '+g('f-name'))}&body=${encodeURIComponent(`${tp}\n${g('f-name')} / ${g('f-mail')} / ${g('f-co')}\n\n${g('f-msg')}`)}`})}
