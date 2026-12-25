@@ -11,6 +11,8 @@ $$('[data-i18n]').forEach(el=>{const v=DICT[el.dataset.i18n]&&DICT[el.dataset.i1
 $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
 const dm=document.querySelector('meta[name="description-'+l+'"]'),dd=document.querySelector('meta[name="description"]');
 if(dd&&dm){if(!dd.dataset.enDesc)dd.dataset.enDesc=dd.content;dd.content=dm.content}else if(dd&&dd.dataset.enDesc)dd.content=dd.dataset.enDesc;
+[['meta[property="og:description"]',dm],['meta[name="twitter:description"]',dm]].forEach(([sel,src])=>{const el=document.querySelector(sel);if(!el)return;if(src){if(!el.dataset.enDesc)el.dataset.enDesc=el.content;el.content=src.content}else if(el.dataset.enDesc)el.content=el.dataset.enDesc});
+const ol=document.querySelector('meta[property="og:locale"]');if(ol)ol.content=l==='zh'?'zh_TW':l==='ja'?'ja_JP':'en_US';
 const mb0=$('#menu-btn span');if(mb0&&$('#menu').classList.contains('open'))mb0.textContent=window.__t('close')}
 applyLang(lang);
 $$('.lang button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('roy-lang',b.dataset.lang)}catch(e){}applyLang(b.dataset.lang)});
