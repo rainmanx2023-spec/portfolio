@@ -2,7 +2,8 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* i18n: ja default, ?lang= override, localStorage persistence */
 const DICT=window.I18N||{},LANGS={ja:'ja',en:'en',zh:'zh-Hant'};
-let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('roy-lang')||'ja';
+let savedLang=null;try{savedLang=localStorage.getItem('roy-lang')}catch(e){}
+let lang=new URLSearchParams(location.search).get('lang')||savedLang||'ja';
 if(!LANGS[lang])lang='ja';
 window.__lang=lang;window.__t=k=>(DICT[k]&&DICT[k][lang])||k;
 function applyLang(l){lang=l;window.__lang=l;document.documentElement.lang=LANGS[l];
@@ -10,7 +11,7 @@ $$('[data-i18n]').forEach(el=>{const v=DICT[el.dataset.i18n]&&DICT[el.dataset.i1
 $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
 const mb0=$('#menu-btn span');if(mb0&&$('#menu').classList.contains('open'))mb0.textContent=window.__t('close')}
 applyLang(lang);
-$$('.lang button').forEach(b=>b.onclick=()=>{localStorage.setItem('roy-lang',b.dataset.lang);applyLang(b.dataset.lang)});
+$$('.lang button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('roy-lang',b.dataset.lang)}catch(e){}applyLang(b.dataset.lang)});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('static');
 const fine=matchMedia('(pointer: fine)').matches;
 /* HUD clock JST */
