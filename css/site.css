@@ -198,3 +198,7 @@ h2.sec-head{margin-top:0;font-weight:400}
 ::selection{background:var(--amber);color:#000}
 a{overflow-wrap:anywhere}
 h1,h2,h3{text-wrap:balance}
+
+/* anchor offset under fixed header + mobile text/tap defaults (2026-12-25) */
+html{scroll-padding-top:calc(84px + env(safe-area-inset-top));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
