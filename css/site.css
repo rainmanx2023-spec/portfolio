@@ -190,3 +190,6 @@ h2.sec-head{margin-top:0;font-weight:400}
 
 /* forced-colors (Windows high contrast): selected pill + borderless btn */
 @media (forced-colors:active){.btn,.pills button{border:1px solid ButtonText}.pills button.sel,.pills button[aria-pressed="true"]{border-color:Highlight;outline:2px solid Highlight;outline-offset:1px}}
+
+/* print: clean paper/PDF for clients */
+@media print{*,*::before,*::after{background:#fff!important;color:#000!important;box-shadow:none!important;text-shadow:none!important}nav,.menu-btn,button{display:none!important}a{text-decoration:underline}a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;word-break:break-all}img,figure{max-width:100%!important;break-inside:avoid}h1,h2,h3{break-after:avoid}}
