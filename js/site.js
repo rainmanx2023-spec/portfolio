@@ -84,9 +84,10 @@ if(!reduced)requestAnimationFrame(d)})()}
 /* contact form */
 const f=$('#cform');
 if(f){let topic='';const btn=$('#sbtn'),ag=$('#agree'),msg=$('#msg');
-$$('#pills button').forEach(b=>b.onclick=()=>{$$('#pills button').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true');topic=b.dataset.topic});
+const clearErr=()=>{if(msg.classList.contains('err')){msg.textContent='';msg.className='msg'}};
+$$('#pills button').forEach(b=>b.onclick=()=>{$$('#pills button').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true');topic=b.dataset.topic;clearErr()});
 ag.onchange=()=>btn.disabled=!ag.checked;
-['f-name','f-mail','f-msg'].forEach(id=>$('#'+id).addEventListener('input',e=>e.target.removeAttribute('aria-invalid')));
+['f-name','f-mail','f-msg'].forEach(id=>$('#'+id).addEventListener('input',e=>{if(e.target.hasAttribute('aria-invalid'))clearErr();e.target.removeAttribute('aria-invalid')}));
 f.addEventListener('submit',e=>{e.preventDefault();const g=id=>$('#'+id).value.trim();
 const bad=!topic?'pills':!g('f-name')?'f-name':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('f-mail'))?'f-mail':!g('f-msg')?'f-msg':'';
 const err=bad?window.__t(bad==='pills'?'err_topic':bad==='f-name'?'err_name':bad==='f-mail'?'err_mail':'err_msg'):'';
