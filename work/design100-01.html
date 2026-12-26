@@ -51,6 +51,10 @@ h2{font-size:var(--t-xl);margin-top:48px;text-wrap:balance}
 .foot{margin-top:32px;font-size:var(--t-xs);color:var(--faint);border-top:1px solid var(--hairline);padding-top:16px}
 a{color:var(--accent)}a:active{opacity:.75}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .foot a:hover{color:var(--text);text-decoration-thickness:2px}
+.langbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+.langbar button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:600 var(--t-xs)/1.4 var(--font-sans);cursor:pointer;min-height:32px}
+.langbar button[aria-pressed="true"]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.langbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:640px){
   .wrap{padding:32px 16px 56px}
   h1{font-size:var(--t-hm)}
@@ -69,64 +73,107 @@ a{color:var(--accent)}a:active{opacity:.75}a:focus-visible{outline:2px solid var
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#0E0F0E"><meta name="color-scheme" content="dark"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "交易下單確認 Before / After：Roy Xiong", "url": "https://rainmanx2023-spec.github.io/portfolio/work/design100-01.html", "author": {"@id": "https://rainmanx2023-spec.github.io/portfolio/#roy-xiong"}, "description": "交易下單確認畫面概念改版：桌面同屏對照風險，手機分步，異常才出現確認勾選，超過硬上限直接停用送出。", "image": "https://rainmanx2023-spec.github.io/portfolio/assets/hero-vantage.jpg", "inLanguage": "zh-Hant"}</script><meta name="twitter:title" content="交易下單確認 Before / After：Roy Xiong"><meta name="twitter:description" content="交易下單確認畫面概念改版：桌面同屏對照風險，手機分步，異常才出現確認勾選，超過硬上限直接停用送出。"><meta name="twitter:image" content="https://rainmanx2023-spec.github.io/portfolio/assets/hero-vantage.jpg"><meta name="twitter:image:alt" content="交易下單確認 Before / After：Roy Xiong"><meta property="og:locale" content="zh_TW"></head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-zh="跳到主要內容" data-ja="コンテンツへスキップ">Skip to content</a>
 <main id="main" tabindex="-1">
 <div class="wrap">
-  <div class="kicker">交易下單確認 Before / After</div>
-  <h1>交易下單確認 Before / After</h1>
-  <p class="claim">桌面同屏對照風險，手機分步；異常才出現確認勾選，超過硬上限直接停用送出。</p>
-  <p class="lead">下單確認是交易流程裡最容易出錯的一頁。常見版本把費用藏在連結後面、兩個按鈕同等權重、數字沒有對齊，使用者送出前其實沒有真的看懂自己在買什麼。這次改版先查了主用戶在哪個裝置交易：活躍交易全球以手機為主場，日本股票全齡仍以桌面為主場，大額與複雜訂單偏桌面。因此桌面版把價格偏離、總金額與保證金後果放在同一眼內，手機版保留分步，兩邊不是同一畫面的大小版。</p>
+  <div class="langbar" role="group" aria-label="Language" data-zh-label="語言" data-ja-label="言語"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button></div>
+  <div class="kicker" data-en="Order Confirmation Before / After" data-ja="注文確認 Before / After">交易下單確認 Before / After</div>
+  <h1 data-en="Order Confirmation Before / After" data-ja="注文確認 Before / After">交易下單確認 Before / After</h1>
+  <p class="claim" data-en="Desktop puts risk side by side on one screen; mobile keeps steps. The confirmation checkbox appears only for anomalies, and exceeding a hard limit disables submission outright." data-ja="デスクトップではリスクを同画面で対照し、モバイルでは段階表示。確認チェックは異常時のみに現れ、ハード上限を超えると送信自体が無効になります。">桌面同屏對照風險，手機分步；異常才出現確認勾選，超過硬上限直接停用送出。</p>
+  <p class="lead" data-en="Order confirmation is the page where trading flows go wrong most easily. Common versions hide fees behind a link, give two buttons equal weight, and leave numbers unaligned, so users submit without really understanding what they are buying. This redesign first checked which device the main users trade on: active trading is mobile-first globally, Japanese equities across all ages still lean desktop, and large or complex orders prefer desktop. So the desktop version puts price deviation, total amount and margin consequences within one glance, while mobile keeps steps — the two are not the same screen at different sizes." data-ja="注文確認は取引フローで最も誤りが起きやすい画面です。よくある版は費用をリンクの後ろに隠し、2つのボタンに同等の重みを与え、数字を整列させないため、利用者は何を買うのか本当に理解しないまま送信します。この改版ではまず主利用者がどの端末で取引するかを確認しました。活発な取引は世界的にモバイルが主場、日本株は全年代で依然デスクトップが主場、大口・複雑な注文はデスクトップ寄りです。そこでデスクトップ版は価格乖離・総額・証拠金への影響を一目に収め、モバイル版は段階表示を維持しました。両者は同じ画面の大小版ではありません。">下單確認是交易流程裡最容易出錯的一頁。常見版本把費用藏在連結後面、兩個按鈕同等權重、數字沒有對齊，使用者送出前其實沒有真的看懂自己在買什麼。這次改版先查了主用戶在哪個裝置交易：活躍交易全球以手機為主場，日本股票全齡仍以桌面為主場，大額與複雜訂單偏桌面。因此桌面版把價格偏離、總金額與保證金後果放在同一眼內，手機版保留分步，兩邊不是同一畫面的大小版。</p>
 
-  <h2>桌面終端：同屏看見風險</h2>
-  <p class="sub">桌面空間足夠，錯誤的本質是欄位之間的矛盾，矛盾只有同屏才看得見。左邊是市場參照與價格偏離，中間是訂單本體與一句話摘要，右邊是送出前的風險衝擊三欄對照。常態訂單不出現勾選，因為每筆都勾選會被習慣性點穿。</p>
+  <h2 data-en="Desktop terminal: risk visible on one screen" data-ja="デスクトップ端末：リスクを同画面で見る">桌面終端：同屏看見風險</h2>
+  <p class="sub" data-en="Desktop has room; the essence of the error is contradiction between fields, and contradictions are only visible on the same screen. Left is market reference and price deviation, middle is the order itself with a one-line summary, right is the pre-submit risk impact in three columns. Normal orders show no checkbox, because a checkbox on every order gets clicked through by habit." data-ja="デスクトップには余裕があります。誤りの本質は項目同士の矛盾であり、矛盾は同画面でしか見えません。左は市場参照と価格乖離、中央は注文本体と一行要約、右は送信前のリスク影響3カラム対照です。通常の注文ではチェックを表示しません。毎回チェックさせると習慣で押し切られるからです。">桌面空間足夠，錯誤的本質是欄位之間的矛盾，矛盾只有同屏才看得見。左邊是市場參照與價格偏離，中間是訂單本體與一句話摘要，右邊是送出前的風險衝擊三欄對照。常態訂單不出現勾選，因為每筆都勾選會被習慣性點穿。</p>
   <div class="board"><span class="concept-tag">Concept</span><a href="../assets/img/design100-01/desktop-normal.png"><img src="../assets/img/design100-01/desktop-normal.webp" width="2880" height="1882" fetchpriority="high" alt="Desktop trading terminal order confirmation: market reference, order body and risk impact in three columns on one screen, submit button stating shares and amount" data-zh-alt="桌面交易終端下單確認：市場參照、訂單本體、風險衝擊三欄同屏，送出按鈕寫明買入股數與金額" data-ja-alt="デスクトップ取引端末の注文確認：市場参照・注文本体・リスク影響を3カラムで同画面表示、送信ボタンに株数と金額を明記" decoding="async"></a></div>
-  <p class="cap">桌面主畫面，可點開全尺寸原圖。價格偏離 0.0% 時無勾選，送出按鈕直接寫明動作與金額。手機閱讀時看下方放大裁圖，裁圖亦可點開。桌面狀態另含賣出余力回補、保證金跨 80% 勾選、超余力停用、賣出超持倉停用、價格無效欄位錯誤，皆在終端畫面即時連動。</p>
+  <p class="cap" data-en="Desktop main screen; click for the full-size original. At 0.0% price deviation there is no checkbox, and the submit button states the action and amount directly. On mobile, see the zoomed crops below; crops are clickable too. Other desktop states include sell-side buying-power recovery, a checkbox when margin crosses 80%, disabled over buying power, disabled sell over holdings, and field errors for invalid prices, all linked live in the terminal screen." data-ja="デスクトップのメイン画面。クリックで原寸画像を開けます。価格乖離0.0%ではチェックはなく、送信ボタンに動作と金額を直接明記します。モバイルでは下の拡大クロップをご覧ください。クロップもクリックできます。その他のデスクトップ状態には、売却による余力回復、証拠金80%超え時のチェック、余力超過時の無効化、保有超過売却の無効化、価格無効時の項目エラーがあり、すべて端末画面でリアルタイム連動します。">桌面主畫面，可點開全尺寸原圖。價格偏離 0.0% 時無勾選，送出按鈕直接寫明動作與金額。手機閱讀時看下方放大裁圖，裁圖亦可點開。桌面狀態另含賣出余力回補、保證金跨 80% 勾選、超余力停用、賣出超持倉停用、價格無效欄位錯誤，皆在終端畫面即時連動。</p>
   <div class="states">
-    <div class="statecard"><a href="../assets/img/design100-01/crop4x-desktop-dev.png"><img src="../assets/img/design100-01/crop4x-desktop-dev.png" width="572" height="188" loading="lazy" alt="Zoomed crop: price deviation bar and deviation percentage text" data-zh-alt="放大裁圖：價格偏離條與偏離百分比文字" data-ja-alt="拡大クロップ：価格乖離バーと乖離率のテキスト" decoding="async"></a><div class="sc"><b>偏離條放大</b><p>指値與賣價的距離即時可見，偏離 3.6% 時條轉金色並寫明需要確認。</p></div></div>
-    <div class="statecard"><a href="../assets/img/design100-01/crop4x-desktop-ack.png"><img src="../assets/img/design100-01/crop4x-desktop-ack.png" width="1212" height="240" loading="lazy" alt="Zoomed crop: anomaly checkbox with copy that names the anomaly itself" data-zh-alt="放大裁圖：異常勾選框與寫出異常本身的文案" data-ja-alt="拡大クロップ：異常チェックボックスと異常そのものを書いた文言" decoding="async"></a><div class="sc"><b>勾選放大</b><p>勾選文案寫出異常本身，兩項異常一併列出：價格高於賣價 3.6%，保證金使用率 98.4%，我確認這是我的意圖。</p></div></div>
+    <div class="statecard"><a href="../assets/img/design100-01/crop4x-desktop-dev.png"><img src="../assets/img/design100-01/crop4x-desktop-dev.png" width="572" height="188" loading="lazy" alt="Zoomed crop: price deviation bar and deviation percentage text" data-zh-alt="放大裁圖：價格偏離條與偏離百分比文字" data-ja-alt="拡大クロップ：価格乖離バーと乖離率のテキスト" decoding="async"></a><div class="sc"><b data-en="Deviation bar, zoomed" data-ja="乖離バー拡大">偏離條放大</b><p data-en="The distance between limit price and ask is visible in real time; at 3.6% deviation the bar turns gold and states that confirmation is required." data-ja="指値と売値の距離がリアルタイムで見えます。乖離3.6%でバーは金色に変わり、確認が必要と明記します。">指値與賣價的距離即時可見，偏離 3.6% 時條轉金色並寫明需要確認。</p></div></div>
+    <div class="statecard"><a href="../assets/img/design100-01/crop4x-desktop-ack.png"><img src="../assets/img/design100-01/crop4x-desktop-ack.png" width="1212" height="240" loading="lazy" alt="Zoomed crop: anomaly checkbox with copy that names the anomaly itself" data-zh-alt="放大裁圖：異常勾選框與寫出異常本身的文案" data-ja-alt="拡大クロップ：異常チェックボックスと異常そのものを書いた文言" decoding="async"></a><div class="sc"><b data-en="Checkbox, zoomed" data-ja="チェック拡大">勾選放大</b><p data-en="The checkbox copy names the anomalies themselves, both listed together: price 3.6% above ask, margin usage 98.4% — I confirm this is my intent." data-ja="チェック文言は異常そのものを書き、2件を併記します：価格が売値より3.6%高く、証拠金使用率98.4%。これが私の意図であることを確認します。">勾選文案寫出異常本身，兩項異常一併列出：價格高於賣價 3.6%，保證金使用率 98.4%，我確認這是我的意圖。</p></div></div>
   </div>
 
   <div class="states">
     <div class="statecard">
       <a href="../assets/img/design100-01/desktop-warning.png"><img src="../assets/img/design100-01/desktop-warning.webp" width="2880" height="1882" loading="lazy" alt="Desktop soft-warning state: price deviation 3.6% and margin 98.4% both abnormal, a specific checkbox appears and submit stays disabled until checked" data-zh-alt="桌面軟警告狀態：價格偏離 3.6% 與保證金 98.4% 雙異常時出現具體勾選，送出鈕停用直到勾選" data-ja-alt="デスクトップのソフト警告状態：価格乖離3.6%と証拠金98.4%の二重異常で具体的なチェックが現れ、チェックまで送信ボタンは無効" decoding="async"></a>
-      <div class="sc"><b>異常才出現勾選</b><p>價格偏離 3.6%、保證金使用率 98.4% 時，勾選文案把兩項異常一併寫出，送出鈕在勾選前停用。警告稀有且具體，才不會被點穿。</p></div>
+      <div class="sc"><b data-en="Checkbox only for anomalies" data-ja="異常時のみチェックが現れる">異常才出現勾選</b><p data-en="At 3.6% price deviation and 98.4% margin usage, the checkbox copy lists both anomalies together and submit stays disabled until checked. Warnings that are rare and specific do not get clicked through." data-ja="価格乖離3.6%、証拠金使用率98.4%のとき、チェック文言は2件の異常を併記し、送信ボタンはチェックまで無効です。警告は稀で具体的だからこそ押し切られません。">價格偏離 3.6%、保證金使用率 98.4% 時，勾選文案把兩項異常一併寫出，送出鈕在勾選前停用。警告稀有且具體，才不會被點穿。</p></div>
     </div>
     <div class="statecard">
       <a href="../assets/img/design100-01/desktop-blocked.png"><img src="../assets/img/design100-01/desktop-blocked.webp" width="2880" height="1882" loading="lazy" alt="Desktop hard-block state: price deviation 12.4% over the 10% limit, exceeding buying power with margin usage at 106.7%, three reasons listed, submit disabled" data-zh-alt="桌面硬攔截狀態：價格偏離 12.4% 超過 10% 上限、同時超過買付余力且保證金使用率 106.7%，三項原因並列，送出鈕停用" data-ja-alt="デスクトップのハードブロック状態：価格乖離12.4%が上限10%を超過、買付余力も超過し証拠金使用率106.7%、3つの理由を並記、送信ボタンは無効" decoding="async"></a>
-      <div class="sc"><b>硬攔截不給覆寫</b><p>偏離超過 10% 上限時送出直接停用並寫明原因，此圖同時超過買付余力且保證金使用率 106.7%，三項原因並列於攔截文。警告不是攔截，可覆寫的警告在壓力下等於沒有警告。</p></div>
+      <div class="sc"><b data-en="Hard block, no override" data-ja="ハードブロック、覆写不可">硬攔截不給覆寫</b><p data-en="When deviation exceeds the 10% limit, submission is disabled outright with the reason stated; this screen also exceeds buying power with margin usage at 106.7%, all three reasons listed in the block message. A warning is not a block — an overridable warning under pressure is no warning at all." data-ja="乖離が上限10%を超えると送信は直接無効化され理由が明記されます。この画面では買付余力も超過し証拠金使用率106.7%で、3つの理由がブロック文に並びます。警告はブロックではありません。圧力下で覆写できる警告は、警告がないのと同じです。">偏離超過 10% 上限時送出直接停用並寫明原因，此圖同時超過買付余力且保證金使用率 106.7%，三項原因並列於攔截文。警告不是攔截，可覆寫的警告在壓力下等於沒有警告。</p></div>
     </div>
   </div>
 
-  <h2>手機版：同一模型，更少空間</h2>
-  <p class="sub">手機分步是寬度限制，不是分步本身比較安全。手機版保留三步進度與確認勾選，總額固定在底部動作列，讓取捨與層級在小螢幕上經得起壓縮。同一套元件與狀態規格跨裝置共用，桌面與手機的狀態定義一致。</p>
+  <h2 data-en="Mobile: same model, less space" data-ja="モバイル：同じモデル、より少ない空間">手機版：同一模型，更少空間</h2>
+  <p class="sub" data-en="Mobile steps are a width constraint, not proof that steps are safer. The mobile version keeps three-step progress and the confirmation checkbox, with the total fixed in the bottom action bar, so trade-offs and hierarchy survive compression to a small screen. One component and state specification is shared across devices; desktop and mobile state definitions match." data-ja="モバイルの段階表示は幅の制約であり、段階表示自体が安全という意味ではありません。モバイル版は3ステップの進捗と確認チェックを維持し、総額を下部アクションバーに固定することで、取捨と階層が小画面への圧縮に耐えます。同一のコンポーネントと状態仕様を端末間で共有し、デスクトップとモバイルの状態定義は一致します。">手機分步是寬度限制，不是分步本身比較安全。手機版保留三步進度與確認勾選，總額固定在底部動作列，讓取捨與層級在小螢幕上經得起壓縮。同一套元件與狀態規格跨裝置共用，桌面與手機的狀態定義一致。</p>
   <div class="board"><a href="../assets/img/design100-01/board-final.png"><img src="../assets/img/design100-01/board-final.webp" width="3200" height="2320" loading="lazy" alt="Mobile trading order confirmation before/after comparison, with four redesign decisions and button states" data-zh-alt="手機版交易下單確認 Before 與 After 對照圖，含四項改版決策與按鈕狀態" data-ja-alt="モバイル取引注文確認のBefore／After対照図、改版の意思決定4件とボタン状態を含む" decoding="async"></a></div>
-  <p class="cap">手機對照圖可點開全尺寸原圖放大閱讀。按鈕狀態：預設、懸停、按下、停用、載入、送出成功、重複送出錯誤提示；勾選狀態：未勾選確認時送出鈕停用，已勾選後可送出；步進器到下限與購買力上限時停用。</p>
+  <p class="cap" data-en="The mobile comparison opens at full size for reading. Button states: default, hover, pressed, disabled, loading, submitted, duplicate-submit error; checkbox states: submit disabled while unchecked, enabled once checked; the stepper disables at its lower limit and at the buying-power cap." data-ja="モバイル対照図は原寸で開いて読めます。ボタン状態：デフォルト、ホバー、押下、無効、読み込み、送信成功、重複送信エラー。チェック状態：未チェック時は送信無効、チェック後は送信可能。ステッパーは下限と買付余力上限で無効化されます。">手機對照圖可點開全尺寸原圖放大閱讀。按鈕狀態：預設、懸停、按下、停用、載入、送出成功、重複送出錯誤提示；勾選狀態：未勾選確認時送出鈕停用，已勾選後可送出；步進器到下限與購買力上限時停用。</p>
 
   <div class="pair">
     <div class="col">
-      <div class="lbl b">Before，常見問題版</div>
+      <div class="lbl b" data-en="Before, the common-problem version" data-ja="Before、よくある問題版">Before，常見問題版</div>
       <div class="frame"><img src="../assets/img/design100-01/before.webp" width="780" height="1688" loading="lazy" alt="Before: fees hidden behind a link, two buttons with equal weight, numbers not aligned" data-zh-alt="改版前：費用藏在連結後、雙按鈕同權重、數字未對齊" data-ja-alt="改版前：費用はリンクの後ろに隠れ、2つのボタンは同等の重み、数字は未整列" decoding="async"></div>
     </div>
     <div class="col">
-      <div class="lbl a">After，理解後送出</div>
+      <div class="lbl a" data-en="After, submit after understanding" data-ja="After、理解してから送信">After，理解後送出</div>
       <div class="frame"><img src="../assets/img/design100-01/after.webp" width="780" height="1822" loading="lazy" alt="After: three-step progress, ledger-style fee rows, confirmation checkbox, single primary action" data-zh-alt="改版後：三步進度、帳本式費用列、確認勾選、單一主動作" data-ja-alt="改版後：3ステップの進捗、帳簿式の費用行、確認チェック、単一の主アクション" decoding="async"></div>
     </div>
   </div>
 
-  <h2>四個改版決策</h2>
+  <h2 data-en="Four redesign decisions" data-ja="改版の意思決定4件">四個改版決策</h2>
   <div class="notes">
-    <div class="note"><span class="n">1</span><div><b>裝置分化，不做大小版</b><p>桌面同屏照合欄位矛盾，手機分步承載寬度限制；主裝置依查證的主用戶分布決定，不預設手機優先。</p></div></div>
-    <div class="note"><span class="n">2</span><div><b>風險衝擊三欄對照</b><p>成交金額、買付余力、保證金使用率以現在、變化、成交後同屏呈現，後果在送出前可見。</p></div></div>
-    <div class="note"><span class="n">3</span><div><b>勾選留給異常</b><p>常態訂單不出現勾選；偏離超門檻時勾選文案寫出異常本身，超硬上限直接停用送出。</p></div></div>
-    <div class="note"><span class="n">4</span><div><b>按鈕寫明動作與金額</b><p>送出鈕寫「買入 100 股 · ¥285,350」（含手續費），摘要句複述價格、股數與有效期；Enter 不等於送出，警告出現時以即時播報提醒且不劫持輸入焦點，送出後焦點落狀態訊息。</p></div></div>
+    <div class="note"><span class="n">1</span><div><b data-en="Devices diverge; no size variants" data-ja="端末で分化し、大小版にしない">裝置分化，不做大小版</b><p data-en="Desktop reconciles field contradictions on one screen; mobile steps carry the width constraint. The primary device follows researched user distribution, not a mobile-first assumption." data-ja="デスクトップは同画面で項目の矛盾を照合し、モバイルの段階表示は幅の制約を担います。主端末は調査した利用者分布で決め、モバイル優先を前提にしません。">桌面同屏照合欄位矛盾，手機分步承載寬度限制；主裝置依查證的主用戶分布決定，不預設手機優先。</p></div></div>
+    <div class="note"><span class="n">2</span><div><b data-en="Risk impact in three columns" data-ja="リスク影響の3カラム対照">風險衝擊三欄對照</b><p data-en="Execution amount, buying power and margin usage shown as now, change, and after execution on one screen, so consequences are visible before submission." data-ja="約定金額・買付余力・証拠金使用率を現在・変化・約定後で同画面に示し、結果を送信前に見えるようにします。">成交金額、買付余力、保證金使用率以現在、變化、成交後同屏呈現，後果在送出前可見。</p></div></div>
+    <div class="note"><span class="n">3</span><div><b data-en="Checkbox reserved for anomalies" data-ja="チェックは異常専用">勾選留給異常</b><p data-en="Normal orders show no checkbox; when deviation crosses the threshold the checkbox copy names the anomaly itself, and exceeding the hard limit disables submission outright." data-ja="通常の注文ではチェックを表示しません。乖離が閾値を超えるとチェック文言が異常そのものを書き、ハード上限を超えると送信を直接無効化します。">常態訂單不出現勾選；偏離超門檻時勾選文案寫出異常本身，超硬上限直接停用送出。</p></div></div>
+    <div class="note"><span class="n">4</span><div><b data-en="Button states action and amount" data-ja="ボタンに動作と金額を明記">按鈕寫明動作與金額</b><p data-en="The submit button reads “Buy 100 shares · ¥285,350” (fees included), and the summary line repeats price, shares and validity; Enter does not submit, warnings are announced live without hijacking input focus, and after submission focus lands on the status message." data-ja="送信ボタンには「100株を買う · ¥285,350」（手数料込み）と書き、要約文が価格・株数・有効期限を繰り返します。Enterでは送信されず、警告は入力フォーカスを奪わずにライブ通知され、送信後はフォーカスが状態メッセージへ移ります。">送出鈕寫「買入 100 股 · ¥285,350」（含手續費），摘要句複述價格、股數與有效期；Enter 不等於送出，警告出現時以即時播報提醒且不劫持輸入焦點，送出後焦點落狀態訊息。</p></div></div>
   </div>
 
   
-<section class="recruiter-card" aria-label="Summary" data-zh-label="摘要" data-ja-label="概要"><h2>Summary</h2><dl class="recruiter-grid"><div><dt>Problem</dt><dd>Order confirmation is where trading errors happen: fees hidden behind links, two equal-weight buttons, unaligned numbers, so users submit without understanding what they are buying.</dd></div><div><dt>My responsibility</dt><dd>Solo concept redesign. Device strategy was researched first: desktop carries the evidence where field contradictions must be seen together, mobile keeps steps.</dd></div><div><dt>Key decision</dt><dd>Steps stay on mobile, same-screen comparison stays on desktop, checkboxes appear only for anomalies, and hard limits block submission without override.</dd></div><div><dt>Verified result</dt><dd>Concept work, not a client project. Desktop terminal and mobile flow share one component and state specification, with anomaly, margin and hard-limit states shown live.</dd></div></dl><p lang="ja">日本語要約：注文確認は取引の誤りが起きやすい画面です。デスクトップでは価格乖離、総額、証拠金への影響を同画面で比較し、モバイルでは段階表示を維持しました。確認チェックは異常時のみに表示し、上限超過は送信自体を止めます。概念改版であり、クライアント案件ではありません。</p></section>
-<section class="chap reflection"><div class="wrap chap-grid"><div class="rail mono">Reflection</div><div class="body"><p class="big">What this concept does not yet prove is behaviour under pressure. The next evidence is a five-person task test on the anomaly state: whether traders read the checkbox text as their own intent or click through it. If they click through, the threshold moves, not the wording.</p></div></div></section>
-<p class="foot">概念改版，練習作品，非客戶專案。Before 為依常見缺陷重建的對照版，金額與費用為示範數字。裝置策略查證：全球 FX/CFD 手機交易占比 64.6%（Finance Magnates Intelligence 2025），日本股票 PC/平板 53.6%（日本証券業協会 2026），硬攔截門檻量級參照 IBKR 公開的 10%。回到 <a href="../index.html">作品集首頁</a>。</p>
+<section class="recruiter-card" aria-label="Summary" data-zh-label="摘要" data-ja-label="概要"><h2 data-zh="摘要" data-ja="概要">Summary</h2><dl class="recruiter-grid"><div><dt data-zh="問題" data-ja="課題">Problem</dt><dd data-zh="下單確認是交易出錯的地方：費用藏在連結後面、兩個按鈕同等權重、數字沒有對齊，使用者沒看懂自己在買什麼就送出。" data-ja="注文確認は取引の誤りが起きる場所です。費用はリンクの後ろに隠れ、2つのボタンは同等の重みで、数字は整列しておらず、利用者は何を買うのか理解しないまま送信します。">Order confirmation is where trading errors happen: fees hidden behind links, two equal-weight buttons, unaligned numbers, so users submit without understanding what they are buying.</dd></div><div><dt data-zh="我的責任" data-ja="担当範囲">My responsibility</dt><dd data-zh="獨立概念改版。先查裝置策略：桌面承載必須同屏看見的欄位矛盾證據，手機保留分步。" data-ja="単独の概念改版です。まず端末戦略を調査しました。デスクトップは同画面で見るべき項目矛盾の証拠を担い、モバイルは段階表示を維持します。">Solo concept redesign. Device strategy was researched first: desktop carries the evidence where field contradictions must be seen together, mobile keeps steps.</dd></div><div><dt data-zh="關鍵決策" data-ja="重要な意思決定">Key decision</dt><dd data-zh="手機保留分步，桌面保留同屏對照；勾選只在異常時出現，硬上限直接攔截送出、不給覆寫。" data-ja="モバイルは段階表示、デスクトップは同画面対照を維持します。チェックは異常時のみに現れ、ハード上限は覆写なしで送信を止めます。">Steps stay on mobile, same-screen comparison stays on desktop, checkboxes appear only for anomalies, and hard limits block submission without override.</dd></div><div><dt data-zh="已驗證結果" data-ja="検証済みの結果">Verified result</dt><dd data-zh="概念作品，非客戶專案。桌面終端與手機流程共用一套元件與狀態規格，異常、保證金與硬上限狀態皆即時呈現。" data-ja="概念作品であり、クライアント案件ではありません。デスクトップ端末とモバイルフローは同一のコンポーネントと状態仕様を共有し、異常・証拠金・ハード上限の状態をリアルタイムに示します。">Concept work, not a client project. Desktop terminal and mobile flow share one component and state specification, with anomaly, margin and hard-limit states shown live.</dd></div></dl><p lang="ja" data-orig="ja" data-zh="摘要：下單確認是交易最容易出錯的畫面。桌面同屏對照價格偏離、總額與保證金影響，手機保留分步。勾選只在異常時出現，超過上限直接停用送出。概念改版，非客戶專案。" data-en="Summary: order confirmation is where trading errors happen. Desktop compares price deviation, total and margin impact on one screen; mobile keeps steps. The checkbox appears only for anomalies, and exceeding the limit stops submission itself. Concept redesign, not a client project." data-ja="日本語要約：注文確認は取引の誤りが起きやすい画面です。デスクトップでは価格乖離、総額、証拠金への影響を同画面で比較し、モバイルでは段階表示を維持しました。確認チェックは異常時のみに表示し、上限超過は送信自体を止めます。概念改版であり、クライアント案件ではありません。">日本語要約：注文確認は取引の誤りが起きやすい画面です。デスクトップでは価格乖離、総額、証拠金への影響を同画面で比較し、モバイルでは段階表示を維持しました。確認チェックは異常時のみに表示し、上限超過は送信自体を止めます。概念改版であり、クライアント案件ではありません。</p></section>
+<section class="chap reflection"><div class="wrap chap-grid"><div class="rail mono" data-zh="反思" data-ja="振り返り">Reflection</div><div class="body"><p class="big" data-zh="這個概念還沒證明的是壓力下的行為。下一步證據是針對異常狀態做五人任務測試：交易者會把勾選文案讀成自己的意圖，還是直接點穿。若點穿，調整的是門檻，不是文案。" data-ja="この概念がまだ証明していないのは、圧力下での行動です。次の証拠は異常状態に対する5人のタスクテストです。取引者がチェック文言を自分の意図として読むか、押し切るか。押し切るなら、変えるのは文言ではなく閾値です。">What this concept does not yet prove is behaviour under pressure. The next evidence is a five-person task test on the anomaly state: whether traders read the checkbox text as their own intent or click through it. If they click through, the threshold moves, not the wording.</p></div></div></section>
+<p class="foot" data-en="Concept redesign, practice work, not a client project. The Before is rebuilt from common defects; amounts and fees are illustrative. Device strategy sources: mobile share of global FX/CFD trading 64.6% (Finance Magnates Intelligence 2025), Japanese equities PC/tablet 53.6% (Japan Securities Dealers Association 2026), hard-block threshold magnitude referencing IBKR’s published 10%. Back to the &lt;a href=&quot;../index.html&quot;&gt;portfolio home&lt;/a&gt;." data-ja="概念改版、練習作品であり、クライアント案件ではありません。Beforeはよくある欠陥から再構成した対照版で、金額と手数料は例示です。端末戦略の出典：世界のFX/CFD取引におけるモバイル比率64.6%（Finance Magnates Intelligence 2025）、日本株のPC/タブレット53.6%（日本証券業協会 2026）、ハードブロック閾値の水準はIBKR公表の10%を参照。&lt;a href=&quot;../index.html&quot;&gt;ポートフォリオのホーム&lt;/a&gt;へ戻る。">概念改版，練習作品，非客戶專案。Before 為依常見缺陷重建的對照版，金額與費用為示範數字。裝置策略查證：全球 FX/CFD 手機交易占比 64.6%（Finance Magnates Intelligence 2025），日本股票 PC/平板 53.6%（日本証券業協会 2026），硬攔截門檻量級參照 IBKR 公開的 10%。回到 <a href="../index.html">作品集首頁</a>。</p>
 </div>
 <section class="chap project-cta" aria-label="More case studies" data-zh-label="更多案例" data-ja-label="その他のケース"><div class="wrap chap-grid"><div class="body"><h2 data-zh="更多案例" data-ja="その他のケース">More case studies</h2><div class="hero-cta"><a class="btn" href="../works.html"><span data-zh="看全部作品" data-ja="実績を見る">All works</span></a></div></div></div></section>
 </main>
+
+<script>
+(function(){
+  var TITLES={zh:'交易下單確認 Before / After — Roy Xiong',en:'Order Confirmation Before / After — Roy Xiong',ja:'注文確認 Before / After — Roy Xiong'};
+  var els=[].slice.call(document.querySelectorAll('[data-en],[data-zh],[data-ja]'));
+  els.forEach(function(el){
+    el._orig=el.innerHTML;
+    el._origLang=el.dataset.orig||((el.dataset.zh&&!el.dataset.en)?'en':'zh');
+  });
+  var imgs=[].slice.call(document.querySelectorAll('img[data-zh-alt]'));
+  imgs.forEach(function(im){im._enAlt=im.alt;});
+  var labs=[].slice.call(document.querySelectorAll('[data-zh-label]'));
+  labs.forEach(function(el){el._enLabel=el.getAttribute('aria-label');});
+  function setLang(l){
+    if(l!=='en'&&l!=='ja')l='zh';
+    els.forEach(function(el){
+      el.innerHTML=(l===el._origLang)?el._orig:(el.dataset[l]||el._orig);
+    });
+    imgs.forEach(function(im){
+      im.alt=l==='zh'?(im.dataset.zhAlt||im._enAlt):l==='ja'?(im.dataset.jaAlt||im._enAlt):im._enAlt;
+    });
+    labs.forEach(function(el){
+      el.setAttribute('aria-label',l==='zh'?(el.dataset.zhLabel||el._enLabel):l==='ja'?(el.dataset.jaLabel||el._enLabel):el._enLabel);
+    });
+    document.documentElement.lang=l==='zh'?'zh-Hant':l;
+    document.title=TITLES[l];
+    [].slice.call(document.querySelectorAll('[data-lang]')).forEach(function(b){
+      b.setAttribute('aria-pressed',String(b.dataset.lang===l));
+    });
+    try{localStorage.setItem('v4lang',l);}catch(e){}
+  }
+  [].slice.call(document.querySelectorAll('[data-lang]')).forEach(function(b){
+    b.addEventListener('click',function(){setLang(b.dataset.lang);});
+  });
+  var q=location.search, stored=null;
+  try{stored=localStorage.getItem('v4lang');}catch(e){}
+  if(/lang=en/.test(q))setLang('en');
+  else if(/lang=ja/.test(q))setLang('ja');
+  else if(/lang=zh/.test(q))setLang('zh');
+  else if(stored==='en'||stored==='ja')setLang(stored);
+})();
+</script>
 </body>
 </html>
