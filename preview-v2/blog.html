@@ -340,15 +340,15 @@ footer{padding-bottom:110px}
     <h1 class="page-title"><span class="mask"><span>BLOG</span></span></h1>
     <p class="page-claim fade">Notes on trading products, design systems and UX review.</p></div><section class="inset"><div class="blog-grid"><article class="post fade"><a href="blog/ai-era-design.html"><div class="ph"><img loading="lazy" src="assets/hero-vt-chart.jpg" alt=""></div>
 <time>2026.12.10</time><h3 class="jp">AI時代にプロダクトデザインは必要？自作とプロ制作の違い</h3><ul class="hash"><li>#ProductDesign</li><li>#AI</li><li>#Fintech</li></ul></a></article><article class="post fade"><a href="blog/design-system-governance.html"><div class="ph"><img loading="lazy" src="assets/vt-inner-1-layers.jpg" alt=""></div>
-<time>2026.12.08</time><h3 class="jp">274コンポーネントのデザインシステムをどう統治するか</h3><ul class="hash"><li>#DesignSystems</li><li>#Tokens</li><li>#Figma</li></ul></a></article><article class="post fade"><a href="blog/ux-review-hour.html"><div class="ph"><img loading="lazy" src="assets/vantage-inner-1-order.jpg" alt=""></div>
-<time>2026.12.05</time><h3 class="jp">1時間UXレビューで何が見えるか — 摩擦の名指し方</h3><ul class="hash"><li>#UXReview</li><li>#TradingUI</li><li>#UIUX</li></ul></a></article></div></section>
-    <div class="finale"><h2>Your trading product,<br>designed as a system.</h2>
-    <a class="btn" href="contact.html">START A PROJECT</a></div></main>
+<time>2026.12.08</time><h3 class="jp">デザインシステム統治の実務</h3><ul class="hash"><li>#DesignSystems</li><li>#Tokens</li><li>#Figma</li></ul></a></article><article class="post fade"><a href="blog/ux-review-hour.html"><div class="ph"><img loading="lazy" src="assets/vantage-inner-1-order.jpg" alt=""></div>
+<time>2026.12.05</time><h3 class="jp">UXレビューで見える摩擦の見つけ方</h3><ul class="hash"><li>#UXReview</li><li>#TradingUI</li><li>#UIUX</li></ul></a></article></div></section>
+    <div class="finale"><h2>Contact</h2>
+    <a class="btn" href="contact.html">CONTACT →</a></div></main>
 <footer><div class="inset-inner foot-flex"><div>
 <div class="foot-logo-sm">ROY XIONG</div>
-<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>SENIOR PRODUCT DESIGNER — TOKYO, JAPAN</p></div>
+<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>PRODUCT DESIGNER — KAWASAKI, JAPAN</p></div>
 <button id="to-top"><span>BACK TO TOP</span></button></div></footer>
-<div id="hud-coords" class="mono">35.6762° N, 139.6503° E — TOKYO</div>
+<div id="hud-coords" class="mono">35.5342° N, 139.7308° E — KAWASAKI</div>
 <div id="hud-clock" class="mono">----/--/-- --:--:-- JST</div>
 <div id="scanlines"></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -358,7 +358,7 @@ footer{padding-bottom:110px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('static');
 const fine=matchMedia('(pointer: fine)').matches;
-function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));const p=n=>String(n).padStart(2,'0');
+function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kawasaki'}));const p=n=>String(n).padStart(2,'0');
 $('#hud-clock').textContent=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' JST';}
 clock();setInterval(clock,1000);
 if(fine){const dot=$('#cursor-dot'),ring=$('#cursor-ring');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;

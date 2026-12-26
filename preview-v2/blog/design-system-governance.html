@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>274コンポーネントのデザインシステムをどう統治するか — ROY XIONG</title><meta name="description" content="コンポーネントは作るより統治する方が難しい。274個を超えると、命名・バージョニング・採用ルールがなければ、システムはただの部品置き場になります。">
+<title>デザインシステム統治の実務 — ROY XIONG</title><meta name="description" content="コンポーネントは作るより統治する方が難しい。数が増えると、命名・バージョニング・採用ルールがなければ、システムはただの部品置き場になります。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -337,16 +337,16 @@ footer{padding-bottom:110px}
 <main>
     <div class="page-hero"><div class="bg"><img src="../assets/vt-inner-1-layers.jpg" alt=""></div>
     <p class="crumb"><a href="../blog.html">BLOG</a> / 2026.12.08</p>
-    <h1 class="page-title jp" style="font-size:clamp(30px,4.6vw,58px);line-height:1.35"><span class="mask"><span>274コンポーネントのデザインシステムをどう統治するか</span></span></h1>
+    <h1 class="page-title jp" style="font-size:clamp(30px,4.6vw,58px);line-height:1.35"><span class="mask"><span>デザインシステム統治の実務</span></span></h1>
     <p class="page-claim mono" style="font-size:12px;letter-spacing:.25em">#DesignSystems #Tokens #Figma</p></div>
-    <section><div class="prose jp fade"><p>コンポーネントは作るより統治する方が難しい。274個を超えると、命名・バージョニング・採用ルールがなければ、システムはただの部品置き場になります。</p><p>四層のカラーアーキテクチャ、状態をすべて描く規律、二言語ドキュメント。この三つが、画面が増えても崩れない理由です。</p></div></section>
-    <div class="finale"><h2>Your trading product,<br>designed as a system.</h2>
-    <a class="btn" href="../contact.html">START A PROJECT</a></div></main>
+    <section><div class="prose jp fade"><p>コンポーネントは作るより統治する方が難しい。数が増えると、命名・バージョニング・採用ルールがなければ、システムはただの部品置き場になります。</p><p>四層のカラーアーキテクチャ、状態をすべて描く規律、二言語ドキュメント。この三つが、画面が増えても崩れない理由です。</p></div></section>
+    <div class="finale"><h2>Contact</h2>
+    <a class="btn" href="../contact.html">CONTACT →</a></div></main>
 <footer><div class="inset-inner foot-flex"><div>
 <div class="foot-logo-sm">ROY XIONG</div>
-<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>SENIOR PRODUCT DESIGNER — TOKYO, JAPAN</p></div>
+<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>PRODUCT DESIGNER — KAWASAKI, JAPAN</p></div>
 <button id="to-top"><span>BACK TO TOP</span></button></div></footer>
-<div id="hud-coords" class="mono">35.6762° N, 139.6503° E — TOKYO</div>
+<div id="hud-coords" class="mono">35.5342° N, 139.7308° E — KAWASAKI</div>
 <div id="hud-clock" class="mono">----/--/-- --:--:-- JST</div>
 <div id="scanlines"></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -356,7 +356,7 @@ footer{padding-bottom:110px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('static');
 const fine=matchMedia('(pointer: fine)').matches;
-function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));const p=n=>String(n).padStart(2,'0');
+function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kawasaki'}));const p=n=>String(n).padStart(2,'0');
 $('#hud-clock').textContent=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' JST';}
 clock();setInterval(clock,1000);
 if(fine){const dot=$('#cursor-dot'),ring=$('#cursor-ring');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;

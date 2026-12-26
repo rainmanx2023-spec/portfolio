@@ -340,13 +340,13 @@ footer{padding-bottom:110px}
     <h1 class="page-title jp" style="font-size:clamp(30px,4.6vw,58px);line-height:1.35"><span class="mask"><span>AI時代にプロダクトデザインは必要？自作とプロ制作の違い</span></span></h1>
     <p class="page-claim mono" style="font-size:12px;letter-spacing:.25em">#ProductDesign #AI #Fintech</p></div>
     <section><div class="prose jp fade"><p>AIは画面を速く生成できます。しかし「速い」と「製品として成立する」は別物です。取引画面では、コストの見せ方ひとつでユーザーのお金が動きます。</p><p>プロの仕事は、生成された画面の中から、状態・例外・空画面・エラーまで含めて「壊れない流れ」を選び、数字で検証することです。自作とプロ制作の違いは、見た目ではなく、失敗したときの設計にあります。</p></div></section>
-    <div class="finale"><h2>Your trading product,<br>designed as a system.</h2>
-    <a class="btn" href="../contact.html">START A PROJECT</a></div></main>
+    <div class="finale"><h2>Contact</h2>
+    <a class="btn" href="../contact.html">CONTACT →</a></div></main>
 <footer><div class="inset-inner foot-flex"><div>
 <div class="foot-logo-sm">ROY XIONG</div>
-<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>SENIOR PRODUCT DESIGNER — TOKYO, JAPAN</p></div>
+<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>PRODUCT DESIGNER — KAWASAKI, JAPAN</p></div>
 <button id="to-top"><span>BACK TO TOP</span></button></div></footer>
-<div id="hud-coords" class="mono">35.6762° N, 139.6503° E — TOKYO</div>
+<div id="hud-coords" class="mono">35.5342° N, 139.7308° E — KAWASAKI</div>
 <div id="hud-clock" class="mono">----/--/-- --:--:-- JST</div>
 <div id="scanlines"></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -356,7 +356,7 @@ footer{padding-bottom:110px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('static');
 const fine=matchMedia('(pointer: fine)').matches;
-function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));const p=n=>String(n).padStart(2,'0');
+function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kawasaki'}));const p=n=>String(n).padStart(2,'0');
 $('#hud-clock').textContent=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' JST';}
 clock();setInterval(clock,1000);
 if(fine){const dot=$('#cursor-dot'),ring=$('#cursor-ring');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;

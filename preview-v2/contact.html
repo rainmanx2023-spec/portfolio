@@ -358,7 +358,7 @@ footer{padding-bottom:110px}
 <button type="button">プロダクトデザインのご依頼</button>
 <button type="button">デザインシステムのご依頼</button>
 <button type="button">UXレビューのご依頼</button>
-<button type="button">AIデザイン評価のご依頼</button>
+
 <button type="button">その他お問い合わせ</button>
 </div>
 </div>
@@ -367,7 +367,7 @@ footer{padding-bottom:110px}
 <div class="field"><label for="f-email">メール <span class="req">＊</span></label><input id="f-email" type="email" autocomplete="email"><div class="underline"></div></div>
 <div class="field"><label for="f-tel">電話番号 <span class="req">＊</span></label><input id="f-tel" type="tel" autocomplete="tel"><div class="underline"></div></div>
 <div class="field"><label for="f-company">貴社名</label><input id="f-company" type="text" autocomplete="organization"><div class="underline"></div></div>
-<div class="field"><label for="f-budget">ご予算</label><input id="f-budget" type="text" placeholder="例：US$15–25/hr、UXレビュー US$50"><div class="underline"></div></div>
+<div class="field"><label for="f-budget">ご予算</label><input id="f-budget" type="text" placeholder="例：、UXレビュー "><div class="underline"></div></div>
 <div class="field"><label for="f-msg">ご相談内容 <span class="req">＊</span></label><textarea id="f-msg" rows="5"></textarea><div class="underline"></div></div>
 <div class="privacy jp" tabindex="0">
 <h4>個人情報の取り扱いについて</h4>
@@ -400,9 +400,9 @@ location.href='mailto:harry61033@gmail.com?subject='+encodeURIComponent(''+topic
 </script></main>
 <footer><div class="inset-inner foot-flex"><div>
 <div class="foot-logo-sm">ROY XIONG</div>
-<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>SENIOR PRODUCT DESIGNER — TOKYO, JAPAN</p></div>
+<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>PRODUCT DESIGNER — KAWASAKI, JAPAN</p></div>
 <button id="to-top"><span>BACK TO TOP</span></button></div></footer>
-<div id="hud-coords" class="mono">35.6762° N, 139.6503° E — TOKYO</div>
+<div id="hud-coords" class="mono">35.5342° N, 139.7308° E — KAWASAKI</div>
 <div id="hud-clock" class="mono">----/--/-- --:--:-- JST</div>
 <div id="scanlines"></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -412,7 +412,7 @@ location.href='mailto:harry61033@gmail.com?subject='+encodeURIComponent(''+topic
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('static');
 const fine=matchMedia('(pointer: fine)').matches;
-function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));const p=n=>String(n).padStart(2,'0');
+function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kawasaki'}));const p=n=>String(n).padStart(2,'0');
 $('#hud-clock').textContent=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' JST';}
 clock();setInterval(clock,1000);
 if(fine){const dot=$('#cursor-dot'),ring=$('#cursor-ring');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;

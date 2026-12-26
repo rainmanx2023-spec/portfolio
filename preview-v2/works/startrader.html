@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STARTRADER — ROY XIONG</title><meta name="description" content="One chart. 13 languages.">
+<title>STARTRADER — ROY XIONG</title><meta name="description" content="One chart. multiple languages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -338,14 +338,14 @@ footer{padding-bottom:110px}
     <div class="page-hero"><div class="bg"><img src="../assets/hero-startrader.jpg" alt="STARTRADER"></div>
     <p class="crumb"><a href="../index.html#works">WORKS</a> / STARTRADER</p>
     <h1 class="page-title"><span class="mask"><span>STARTRADER</span></span></h1>
-    <p class="page-claim fade">One chart. 13 languages.</p>
+    <p class="page-claim fade">One chart. multiple languages.</p>
     <div class="meta-grid fade">
     <div><small>ROLE</small>Chart screen — localization</div><div><small>YEAR</small>2026</div>
-    <div><small>SCOPE</small>Live tick chart, OHLC detail, seven timeframes, 13 locales</div><div><small>BASE</small>Tokyo, Japan — remote worldwide</div></div></div>
+    <div><small>SCOPE</small>Live tick chart, OHLC detail, seven timeframes, 13 locales</div><div><small>BASE</small>Kawasaki, Japan — remote worldwide</div></div></div>
     <section><div class="sec-head"><span class="idx">OVERVIEW</span><span class="idx">STARTRADER</span></div>
-    <div class="prose fade"><p>The chart screen of the STARTRADER app: a live tick chart with OHLC detail on touch, seven timeframes, and buy and sell anchored at the bottom. One interface, localized into 13 languages — the chart a trader learns once works the same in every market.</p></div></section>
+    <div class="prose fade"><p>The chart screen of the STARTRADER app: a live tick chart with OHLC detail on touch, seven timeframes, and buy and sell anchored at the bottom. One interface, localized into multiple languages — the chart a trader learns once works the same in every market.</p></div></section>
     <section style="padding-top:0"><div class="sec-head"><span class="idx">THE CHALLENGE</span></div>
-    <div class="prose fade"><p>Localization usually breaks trading UI: longer words, mirrored layouts, numbers that shift. The chart had to stay pixel-stable across 13 languages.</p></div></section>
+    <div class="prose fade"><p>Localization usually breaks trading UI: longer words, mirrored layouts, numbers that shift. The chart had to stay pixel-stable across multiple languages.</p></div></section>
     <section style="padding-top:0"><div class="sec-head"><span class="idx">KEY DECISIONS</span><span class="idx">01 — 03</span></div>
     <div class="decisions"><div class="decision fade"><p class="no">01</p><h3>Anchored actions</h3><p>Buy and sell fixed at the thumb in every locale — muscle memory survives translation.</p></div><div class="decision fade"><p class="no">02</p><h3>Tabular numerals</h3><p>Prices in tabular figures so digits never jitter as ticks update.</p></div><div class="decision fade"><p class="no">03</p><h3>Seven timeframes, one gesture</h3><p>Timeframe switching keeps chart context; OHLC appears on touch, disappears on release.</p></div></div></section>
     
@@ -361,16 +361,16 @@ footer{padding-bottom:110px}
     <figcaption><span>05 — LANGUAGES</span><span>13 locales, one layout</span></figcaption></figure></section>
     <section class="chapter"><figure class="fade"><img loading="lazy" src="../assets/mockup-startrader.jpg" alt="STARTRADER chart screen mockup, dark gallery presentation">
 <figcaption><span>06 — PRESENTATION</span><span>Chart screen in context</span></figcaption></figure></section>
-<section style="padding-top:0"><div class="numbers fade"><div><b>13</b><span>LANGUAGES</span></div><div><b>7</b><span>TIMEFRAMES</span></div><div><b>1</b><span>CHART</span></div><div><b>6</b><span>CHAPTERS</span></div></div>
+<section style="padding-top:0">
     <div class="prose fade" style="margin-top:56px"><p>A chart that reads the same in every market — localization treated as a design constraint, not an afterthought.</p></div></section>
     <a class="next-case" href="daex.html"><small>NEXT CASE ⟶</small><div class="t">DAEX</div></a>
-    <div class="finale"><h2>Your trading product,<br>designed as a system.</h2>
-    <a class="btn" href="../contact.html">START A PROJECT</a></div></main>
+    <div class="finale"><h2>Contact</h2>
+    <a class="btn" href="../contact.html">CONTACT →</a></div></main>
 <footer><div class="inset-inner foot-flex"><div>
 <div class="foot-logo-sm">ROY XIONG</div>
-<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>SENIOR PRODUCT DESIGNER — TOKYO, JAPAN</p></div>
+<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>PRODUCT DESIGNER — KAWASAKI, JAPAN</p></div>
 <button id="to-top"><span>BACK TO TOP</span></button></div></footer>
-<div id="hud-coords" class="mono">35.6762° N, 139.6503° E — TOKYO</div>
+<div id="hud-coords" class="mono">35.5342° N, 139.7308° E — KAWASAKI</div>
 <div id="hud-clock" class="mono">----/--/-- --:--:-- JST</div>
 <div id="scanlines"></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -380,7 +380,7 @@ footer{padding-bottom:110px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('static');
 const fine=matchMedia('(pointer: fine)').matches;
-function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));const p=n=>String(n).padStart(2,'0');
+function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kawasaki'}));const p=n=>String(n).padStart(2,'0');
 $('#hud-clock').textContent=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' JST';}
 clock();setInterval(clock,1000);
 if(fine){const dot=$('#cursor-dot'),ring=$('#cursor-ring');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;

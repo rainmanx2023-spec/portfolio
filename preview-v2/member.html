@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEMBER — ROY XIONG</title><meta name="description" content="One designer, four disciplines.">
+<title>MEMBER — ROY XIONG</title><meta name="description" content="Profile — Roy Xiong">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -338,19 +338,19 @@ footer{padding-bottom:110px}
     <div class="page-hero"><div class="bg"><img src="assets/portrait.jpg" alt=""></div>
     <p class="crumb"><a href="index.html">HOME</a> / MEMBER</p>
     <h1 class="page-title"><span class="mask"><span>MEMBER</span></span></h1>
-    <p class="page-claim fade">One designer, four disciplines.</p></div><section class="inset"><div class="member-grid">
-<article class="member fade"><div class="ph"><img loading="lazy" src="assets/portrait.jpg" alt="Roy Xiong"></div><p class="role">FOUNDER, SENIOR PRODUCT DESIGNER</p><h3>ROY XIONG</h3><p class="jp">金融プロダクトのUI/UXとデザインシステムを10年。座右の銘は「数字で語れる仕事だけを」。</p></article>
-<article class="member fade"><div class="ph"><img loading="lazy" src="assets/vt-inner-5-library.jpg" alt=""></div><p class="role">DESIGN SYSTEMS ARCHITECT</p><h3>SYSTEMS</h3><p class="jp">274コンポーネント、トークン階層、ライト／ダーク両テーマ。</p></article>
-<article class="member fade"><div class="ph"><img loading="lazy" src="assets/moneta-inner-2-margin.jpg" alt=""></div><p class="role">UX REVIEWER</p><h3>DIAGNOSIS</h3><p class="jp">1時間レビューと優先順位付き書面サマリー。</p></article>
+    <p class="page-claim fade">Profile — Roy Xiong</p></div><section class="inset"><div class="member-grid">
+<article class="member fade"><div class="ph"><img loading="lazy" src="assets/portrait.jpg" alt="Roy Xiong"></div><p class="role">PRODUCT DESIGNER, PRODUCT DESIGNER</p><h3>ROY XIONG</h3><p class="jp">金融プロダクトのUI/UXとデザインシステムを10年。座右の銘は「数字で語れる仕事だけを」。</p></article>
+<article class="member fade"><div class="ph"><img loading="lazy" src="assets/vt-inner-5-library.jpg" alt=""></div><p class="role">DESIGN SYSTEMS ARCHITECT</p><h3>SYSTEMS</h3><p class="jp">コンポーネント、トークン階層、ライト／ダーク両テーマ。</p></article>
+<article class="member fade"><div class="ph"><img loading="lazy" src="assets/moneta-inner-2-margin.jpg" alt=""></div><p class="role">UX REVIEWER</p><h3>DIAGNOSIS</h3><p class="jp">優先順位付き書面サマリー。</p></article>
 <article class="member fade"><div class="ph"><img loading="lazy" src="assets/daex-inner-2-trend.jpg" alt=""></div><p class="role">AI DESIGN EVALUATOR</p><h3>EVALUATION</h3><p class="jp">AI生成デザインの品質評価とルーブリック設計。</p></article>
 </div></section>
-    <div class="finale"><h2>Your trading product,<br>designed as a system.</h2>
-    <a class="btn" href="contact.html">START A PROJECT</a></div></main>
+    <div class="finale"><h2>Contact</h2>
+    <a class="btn" href="contact.html">CONTACT →</a></div></main>
 <footer><div class="inset-inner foot-flex"><div>
 <div class="foot-logo-sm">ROY XIONG</div>
-<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>SENIOR PRODUCT DESIGNER — TOKYO, JAPAN</p></div>
+<p class="mono" style="color:var(--mut2);font-size:11px;letter-spacing:.18em;margin-top:16px">© 2026 ROY XIONG. ALL RIGHTS RESERVED.<br>PRODUCT DESIGNER — KAWASAKI, JAPAN</p></div>
 <button id="to-top"><span>BACK TO TOP</span></button></div></footer>
-<div id="hud-coords" class="mono">35.6762° N, 139.6503° E — TOKYO</div>
+<div id="hud-coords" class="mono">35.5342° N, 139.7308° E — KAWASAKI</div>
 <div id="hud-clock" class="mono">----/--/-- --:--:-- JST</div>
 <div id="scanlines"></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -360,7 +360,7 @@ footer{padding-bottom:110px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('static');
 const fine=matchMedia('(pointer: fine)').matches;
-function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));const p=n=>String(n).padStart(2,'0');
+function clock(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kawasaki'}));const p=n=>String(n).padStart(2,'0');
 $('#hud-clock').textContent=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' JST';}
 clock();setInterval(clock,1000);
 if(fine){const dot=$('#cursor-dot'),ring=$('#cursor-ring');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
