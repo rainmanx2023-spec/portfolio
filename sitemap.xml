@@ -227,7 +227,11 @@
   </url>
   <url>
     <loc>https://rainmanx2023-spec.github.io/portfolio/work/design100-01.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainmanx2023-spec.github.io/portfolio/work/design100-01.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rainmanx2023-spec.github.io/portfolio/work/design100-01.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rainmanx2023-spec.github.io/portfolio/work/design100-01.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainmanx2023-spec.github.io/portfolio/work/design100-01.html"/>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
