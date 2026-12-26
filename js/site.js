@@ -100,4 +100,15 @@ if(err){msg.textContent=err;msg.className='msg err';const el=bad==='pills'?$('#p
 msg.textContent=window.__t('ok_mail');msg.className='msg ok';
 const tp=window.__t(topic);
 if(!location.search.includes('nomail'))location.href=`mailto:harry61033@gmail.com?subject=${encodeURIComponent(tp+' — '+g('f-name'))}&body=${encodeURIComponent(`${tp}\n${g('f-name')} / ${g('f-mail')} / ${g('f-co')}\n\n${g('f-msg')}`)}`})}
+
+/* case board tap-to-zoom 2026-12-26: original image, pinch/double-tap native in overlay scroll */
+$$('.chap img').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label',(im.alt||'case image')+' — tap to enlarge');
+const open=()=>{const ov=document.createElement('div');ov.className='img-lb';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',im.alt||'case image');
+ov.innerHTML='<button type="button" class="img-lb-x" aria-label="Close">\u00d7</button><div class="img-lb-scroll"><img alt=""></div>';
+const big=ov.querySelector('img');big.src=im.currentSrc||im.src;big.alt=im.alt||'';
+const close=()=>{document.removeEventListener('keydown',esc);ov.remove();document.body.style.overflow='';im.focus()};const esc=e=>{if(e.key==='Escape')close()};
+ov.querySelector('.img-lb-x').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});
+ov.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();ov.querySelector('.img-lb-x').focus()}});document.addEventListener('keydown',esc);
+document.body.appendChild(ov);document.body.style.overflow='hidden';ov.querySelector('.img-lb-x').focus()};
+im.addEventListener('click',open);im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
 })();
