@@ -99,7 +99,7 @@ const err=bad?window.__t(bad==='pills'?'err_topic':bad==='f-name'?'err_name':bad
 if(err){msg.textContent=err;msg.className='msg err';const el=bad==='pills'?$('#pills button'):$('#'+bad);if(bad!=='pills'){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','msg')}el.focus();return}
 msg.textContent=window.__t('ok_mail');msg.className='msg ok';
 const tp=window.__t(topic);
-if(!location.search.includes('nomail'))location.href=`mailto:harry61033@gmail.com?subject=${encodeURIComponent(tp+' — '+g('f-name'))}&body=${encodeURIComponent(`${tp}\n${g('f-name')} / ${g('f-mail')} / ${g('f-co')}\n\n${g('f-msg')}`)}`})}
+if(!location.search.includes('nomail'))location.href=`mailto:roy@royxiong.com?subject=${encodeURIComponent(tp+' — '+g('f-name'))}&body=${encodeURIComponent(`${tp}\n${g('f-name')} / ${g('f-mail')} / ${g('f-co')}\n\n${g('f-msg')}`)}`})}
 
 /* case board tap-to-zoom 2026-12-26: original image, pinch/double-tap native in overlay scroll */
 $$('.chap img').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label',(im.alt||'case image')+' — tap to enlarge');

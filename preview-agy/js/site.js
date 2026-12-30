@@ -90,5 +90,5 @@ const err=!topic?window.__t('err_topic'):!g('f-name')?window.__t('err_name'):!/^
 if(err){msg.textContent=err;msg.className='msg err';return}
 msg.textContent=window.__t('ok_mail');msg.className='msg ok';
 const tp=window.__t(topic);
-if(!location.search.includes('nomail'))location.href=`mailto:harry61033@gmail.com?subject=${encodeURIComponent(tp+' — '+g('f-name'))}&body=${encodeURIComponent(`${tp}\n${g('f-name')} / ${g('f-mail')} / ${g('f-co')}\n\n${g('f-msg')}`)}`})}
+if(!location.search.includes('nomail'))location.href=`mailto:roy@royxiong.com?subject=${encodeURIComponent(tp+' — '+g('f-name'))}&body=${encodeURIComponent(`${tp}\n${g('f-name')} / ${g('f-mail')} / ${g('f-co')}\n\n${g('f-msg')}`)}`})}
 })();
