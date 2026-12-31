@@ -695,3 +695,7 @@ html[lang="zh-Hant"] body,html[lang="ja"] body{line-height:1.75}
 .stage--full .ph:has(>.img3d){aspect-ratio:auto}
 .stage--full .ph img.img3d{height:auto;object-fit:contain}
 .board:has(>.img3d){width:100%;display:flex;justify-content:center}
+
+/* showcase size cap 2026-12-31 Roy: too big */
+.chap figure{max-width:860px;margin-inline:auto}
+.chap figure img,.board img,figure img[src*="/3d/"]{display:block;width:100%;max-width:860px;height:auto;margin-inline:auto}
