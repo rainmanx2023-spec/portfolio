@@ -688,3 +688,10 @@ html[lang="zh-Hant"] body,html[lang="ja"] body{line-height:1.75}
 .stage--full .phones{gap:0;align-items:stretch}
 .stage--full .ph{width:auto;flex:1 1 0;aspect-ratio:1016/2236;transform:none;border-radius:0;outline:none}
 .stage--full .ph img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 3D showcase boards 2026-12-31 Roy approved */
+.img3d{display:block;width:100%;height:auto}
+.ph:has(>.img3d){width:auto;flex:1 1 0;transform:none}
+.stage--full .ph:has(>.img3d){aspect-ratio:auto}
+.stage--full .ph img.img3d{height:auto;object-fit:contain}
+.board:has(>.img3d){width:100%}
