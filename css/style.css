@@ -690,8 +690,8 @@ html[lang="zh-Hant"] body,html[lang="ja"] body{line-height:1.75}
 .stage--full .ph img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* 3D showcase boards 2026-12-31 Roy approved */
-.img3d{display:block;width:100%;height:auto}
+.img3d{display:block;width:100%;max-width:1100px;height:auto;margin-inline:auto}
 .ph:has(>.img3d){width:auto;flex:1 1 0;transform:none}
 .stage--full .ph:has(>.img3d){aspect-ratio:auto}
 .stage--full .ph img.img3d{height:auto;object-fit:contain}
-.board:has(>.img3d){width:100%}
+.board:has(>.img3d){width:100%;display:flex;justify-content:center}
