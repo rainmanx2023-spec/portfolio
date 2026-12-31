@@ -249,3 +249,10 @@ body{-webkit-tap-highlight-color:transparent}
  #hud-l{display:none}
 }
 @media(max-width:900px){#about canvas{width:100%;right:0;opacity:.35}}
+
+/* case presentation rhythm 2026-12-31: text 760, boards 860 centered, cover 1020 */
+.chap figure{max-width:860px;margin-inline:auto}
+.chap:first-of-type figure{max-width:1020px}
+.chap figcaption{max-width:860px;margin-inline:auto}
+.chap{padding-bottom:clamp(56px,7vw,96px)}
+@media(max-width:720px){.chap figure,.chap:first-of-type figure{max-width:100%}}
