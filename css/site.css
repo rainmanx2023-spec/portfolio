@@ -256,3 +256,7 @@ body{-webkit-tap-highlight-color:transparent}
 .chap figcaption{max-width:860px;margin-inline:auto}
 .chap{padding-bottom:clamp(56px,7vw,96px)}
 @media(max-width:720px){.chap figure,.chap:first-of-type figure{max-width:100%}}
+
+/* showcase size cap 2026-12-31 Roy: too big */
+.chap figure{max-width:860px;margin-inline:auto}
+.chap figure img,.board img,figure img[src*="/3d/"]{display:block;width:100%;max-width:860px;height:auto;margin-inline:auto}
